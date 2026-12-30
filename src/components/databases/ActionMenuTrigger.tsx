@@ -14,7 +14,7 @@ import {
 } from "../ui/shadcn/dropdown-menu";
 
 const ICON_SIZE = "var(--icon-sm)";
-const ICON_CLASS = "glyphMenuItemIcon";
+const ICON_CLASS = "atlasMenuItemIcon";
 
 function renderMenuIcon(iconKey: ActionMenuIconKey): ReactNode {
 	switch (iconKey) {
@@ -86,7 +86,7 @@ export function ActionMenuTrigger({
 							onClick={item.onClick}
 						>
 							{item.iconKey ? renderMenuIcon(item.iconKey) : null}
-							<span className="glyphMenuItemLabel">{item.label}</span>
+							<span className="atlasMenuItemLabel">{item.label}</span>
 							{item.checked ? <DropdownMenuItemCheck /> : null}
 						</DropdownMenuItem>
 					);

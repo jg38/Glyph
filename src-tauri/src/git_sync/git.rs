@@ -7,8 +7,8 @@ use std::time::{Duration, Instant};
 use super::types::{AttachmentStorageMode, GitSyncContext, GitSyncInclusionSettings};
 use crate::io_atomic;
 
-const GLYPH_GITIGNORE_START: &str = "# >>> Glyph Git Sync >>>";
-const GLYPH_GITIGNORE_END: &str = "# <<< Glyph Git Sync <<<";
+const ATLAS_GITIGNORE_START: &str = "# >>> Atlas Git Sync >>>";
+const ATLAS_GITIGNORE_END: &str = "# <<< Atlas Git Sync <<<";
 const GIT_COMMAND_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// Maximum number of commits returned by `file_history`. Shared so callers that
@@ -24,6 +24,9 @@ pub enum RepoInspection {
     },
     Nested {
         repo_root: String,
+        prefix: String,
+        branch: Option<String>,
+        primary_remote: Option<String>,
     },
 }
 
@@ -31,14 +34,18 @@ fn run_command(command: Command) -> Result<(bool, String, String), String> {
     let (success, stdout, stderr) = run_command_raw(command)?;
     Ok((
         success,
-        String::from_utf8_lossy(&stdout).trim().to_string(),
+        String::from_utf8_lossy(&stdout).trim_end_matches(['\n', '\r']).to_string(),
         stderr,
     ))
 }
 
 /// Like `run_command`, but keeps stdout byte-for-byte (no trimming).
-fn run_command_raw(mut command: Command) -> Result<(bool, Vec<u8>, String), String> {
+pub(super) fn run_command_raw(mut command: Command) -> Result<(bool, Vec<u8>, String), String> {
     let mut child = command
+        .env("GIT_OPTIONAL_LOCKS", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
         .env("GIT_TERMINAL_PROMPT", "0")
         .env("GCM_INTERACTIVE", "never")
         .env_remove("GIT_ASKPASS")
@@ -105,7 +112,7 @@ fn run_command_raw(mut command: Command) -> Result<(bool, Vec<u8>, String), Stri
 }
 
 pub fn git_is_installed() -> bool {
-    // Only a positive probe is cached so installing git while Glyph runs is still detected.
+    // Only a positive probe is cached so installing git while Atlas runs is still detected.
     static INSTALLED: std::sync::OnceLock<()> = std::sync::OnceLock::new();
     if INSTALLED.get().is_some() {
         return true;
@@ -124,7 +131,7 @@ pub fn git_is_installed() -> bool {
     installed
 }
 
-fn run_git(space_root: &Path, args: &[&str]) -> Result<String, String> {
+pub(super) fn run_git(space_root: &Path, args: &[&str]) -> Result<String, String> {
     let (success, stdout, stderr) = run_command({
         let mut command = Command::new("git");
         command.current_dir(space_root).args(args);
@@ -139,7 +146,7 @@ fn run_git(space_root: &Path, args: &[&str]) -> Result<String, String> {
     }
 }
 
-fn run_git_owned(space_root: &Path, args: Vec<String>) -> Result<String, String> {
+pub(super) fn run_git_owned(space_root: &Path, args: Vec<String>) -> Result<String, String> {
     let (success, stdout, stderr) = run_command({
         let mut command = Command::new("git");
         command.current_dir(space_root).args(args.iter());
@@ -154,7 +161,7 @@ fn run_git_owned(space_root: &Path, args: Vec<String>) -> Result<String, String>
     }
 }
 
-fn run_git_maybe(space_root: &Path, args: &[&str]) -> Result<Option<String>, String> {
+pub(super) fn run_git_maybe(space_root: &Path, args: &[&str]) -> Result<Option<String>, String> {
     let (success, stdout, _) = run_command({
         let mut command = Command::new("git");
         command.current_dir(space_root).args(args);
@@ -183,6 +190,9 @@ pub fn inspect_repo(space_root: &Path) -> Result<RepoInspection, String> {
     let normalized_repo = canonical_string(Path::new(&top_level))?;
     if normalized_repo != normalized_space {
         return Ok(RepoInspection::Nested {
+            prefix: run_git(space_root, &["rev-parse", "--show-prefix"])?,
+            branch: current_branch(space_root)?,
+            primary_remote: primary_remote_url(space_root)?,
             repo_root: normalized_repo,
         });
     }
@@ -196,7 +206,7 @@ pub fn inspect_repo(space_root: &Path) -> Result<RepoInspection, String> {
 }
 
 pub fn current_branch(space_root: &Path) -> Result<Option<String>, String> {
-    let branch = run_git_maybe(space_root, &["rev-parse", "--abbrev-ref", "HEAD"])?;
+    let branch = run_git_maybe(space_root, &["symbolic-ref", "--short", "HEAD"])?;
     Ok(branch.and_then(|value| {
         let trimmed = value.trim();
         if trimmed.is_empty() || trimmed == "HEAD" {
@@ -207,41 +217,20 @@ pub fn current_branch(space_root: &Path) -> Result<Option<String>, String> {
     }))
 }
 
-fn primary_remote_name(space_root: &Path) -> Result<Option<String>, String> {
-    let remotes = run_git_maybe(space_root, &["remote"])?;
-    Ok(remotes.and_then(|raw| {
-        raw.lines()
-            .map(str::trim)
-            .find(|line| !line.is_empty())
-            .map(ToOwned::to_owned)
-    }))
-}
-
 pub fn primary_remote_url(space_root: &Path) -> Result<Option<String>, String> {
-    let Some(remote_name) = primary_remote_name(space_root)? else {
-        return Ok(None);
-    };
-    let url = run_git_maybe(space_root, &["remote", "get-url", &remote_name])?;
-    Ok(url.and_then(|value| {
-        let trimmed = value.trim();
-        if trimmed.is_empty() {
-            None
-        } else {
-            Some(trimmed.to_string())
-        }
-    }))
-}
-
-pub fn has_remote_named(space_root: &Path, remote_name: &str) -> Result<bool, String> {
-    Ok(run_git_maybe(space_root, &["remote", "get-url", remote_name])?.is_some())
+    let url = run_git_maybe(space_root, &["remote", "get-url", "origin"])?;
+    if let Some(value) = &url {
+        super::setup::check_remote_format(value)?;
+    }
+    Ok(url)
 }
 
 pub fn has_head_commit(space_root: &Path) -> Result<bool, String> {
     Ok(run_git_maybe(space_root, &["rev-parse", "--verify", "HEAD"])?.is_some())
 }
 
-pub fn working_tree_dirty(space_root: &Path) -> Result<bool, String> {
-    let status = run_git(space_root, &["status", "--porcelain"])?;
+pub fn has_staged_changes(space_root: &Path) -> Result<bool, String> {
+    let status = run_git(space_root, &["diff", "--cached", "--name-only", "-z"])?;
     Ok(!status.trim().is_empty())
 }
 
@@ -254,7 +243,7 @@ pub fn working_tree_change_count(space_root: &Path) -> Result<u32, String> {
 }
 
 pub fn fetch_remote(space_root: &Path, remote_name: &str, branch: &str) -> Result<(), String> {
-    run_git(space_root, &["fetch", remote_name, branch])?;
+    run_git(space_root, &["fetch", "--no-tags", "--no-recurse-submodules", remote_name, &format!("refs/heads/{branch}:refs/remotes/{remote_name}/{branch}")]).map_err(|_| "Fetch failed. Check the branch, network and credentials.")?;
     Ok(())
 }
 
@@ -272,7 +261,7 @@ pub fn ahead_behind_counts(
     remote_name: &str,
     branch: &str,
 ) -> Result<(u32, u32), String> {
-    let ref_name = format!("{remote_name}/{branch}");
+    let ref_name = format!("refs/remotes/{remote_name}/{branch}");
     if !remote_branch_exists(space_root, remote_name, branch)? {
         return Ok((0, 0));
     }
@@ -302,7 +291,7 @@ pub fn overlapping_change_risk(
     remote_name: &str,
     branch: &str,
 ) -> Result<Option<String>, String> {
-    let ref_name = format!("{remote_name}/{branch}");
+    let ref_name = format!("refs/remotes/{remote_name}/{branch}");
     if !remote_branch_exists(space_root, remote_name, branch)? {
         return Ok(None);
     }
@@ -312,17 +301,15 @@ pub fn overlapping_change_risk(
         return Ok(None);
     }
 
-    let local = run_git(space_root, &["diff", "--name-only", base, "HEAD"])?;
-    let remote = run_git(space_root, &["diff", "--name-only", base, &ref_name])?;
+    let local = run_git(space_root, &["diff", "--no-renames", "--name-only", "-z", base, "HEAD"])?;
+    let remote = run_git(space_root, &["diff", "--no-renames", "--name-only", "-z", base, &ref_name])?;
 
     let local_files = local
-        .lines()
-        .map(str::trim)
+        .split('\0')
         .filter(|line| !line.is_empty())
         .collect::<std::collections::BTreeSet<_>>();
     let remote_files = remote
-        .lines()
-        .map(str::trim)
+        .split('\0')
         .filter(|line| !line.is_empty())
         .collect::<std::collections::BTreeSet<_>>();
 
@@ -348,14 +335,12 @@ pub fn merge_remote(
     space_root: &Path,
     remote_name: &str,
     branch: &str,
-    favor_local: bool,
 ) -> Result<(), String> {
     let ref_name = format!("refs/remotes/{remote_name}/{branch}");
-    let strategy = if favor_local { "ours" } else { "theirs" };
-    run_git(
-        space_root,
-        &["merge", "--no-edit", "-X", strategy, &ref_name],
-    )?;
+    if let Some(issue) = overlapping_change_risk(space_root, remote_name, branch)? {
+        return Err(format!("{issue}. Sync stopped. Resolve the changes in Git before retrying."));
+    }
+    run_git(space_root, &["merge", "--no-edit", "--no-autostash", "--no-overwrite-ignore", &ref_name])?;
     Ok(())
 }
 
@@ -365,11 +350,13 @@ pub fn push_remote(
     branch: &str,
     set_upstream: bool,
 ) -> Result<(), String> {
+    let target = format!("refs/heads/{branch}:refs/heads/{branch}");
+    let mut args = vec!["push", "--no-follow-tags", "--recurse-submodules=no"];
     if set_upstream {
-        run_git(space_root, &["push", "-u", remote_name, branch])?;
-    } else {
-        run_git(space_root, &["push", remote_name, branch])?;
+        args.push("-u");
     }
+    args.extend([remote_name, &target]);
+    run_git(space_root, &args).map_err(|_| "Push failed. Local commits are safe. Check access and retry.")?;
     Ok(())
 }
 
@@ -419,7 +406,7 @@ pub fn render_managed_gitignore(
     inclusions: &GitSyncInclusionSettings,
     context: &GitSyncContext,
 ) -> String {
-    let mut lines = vec![GLYPH_GITIGNORE_START.to_string(), ".glyph/".to_string()];
+    let mut lines = vec![ATLAS_GITIGNORE_START.to_string()];
 
     if !inclusions.include_non_markdown_files {
         lines.extend([
@@ -461,7 +448,8 @@ pub fn render_managed_gitignore(
         }
     }
 
-    lines.push(GLYPH_GITIGNORE_END.to_string());
+    lines.extend([".atlas/", ".glyph/", ".env", ".env.*", ".DS_Store", "*.pem", "*.key"].map(String::from));
+    lines.push(ATLAS_GITIGNORE_END.to_string());
     lines.join("\n")
 }
 
@@ -471,6 +459,9 @@ pub fn upsert_managed_gitignore(
     context: &GitSyncContext,
 ) -> Result<(), String> {
     let path = space_root.join(".gitignore");
+    if path.is_symlink() {
+        return Err("Refusing to modify a linked .gitignore.".into());
+    }
     let block = render_managed_gitignore(inclusions, context);
     let existing = match std::fs::read_to_string(&path) {
         Ok(contents) => contents,
@@ -478,11 +469,11 @@ pub fn upsert_managed_gitignore(
         Err(error) => return Err(error.to_string()),
     };
     let next = if let (Some(start), Some(end)) = (
-        existing.find(GLYPH_GITIGNORE_START),
-        existing.find(GLYPH_GITIGNORE_END),
+        existing.find(ATLAS_GITIGNORE_START),
+        existing.find(ATLAS_GITIGNORE_END),
     ) {
         let before = existing[..start].trim_end();
-        let after = existing[end + GLYPH_GITIGNORE_END.len()..].trim_start();
+        let after = existing[end + ATLAS_GITIGNORE_END.len()..].trim_start();
         match (before.is_empty(), after.is_empty()) {
             (true, true) => format!("{block}\n"),
             (true, false) => format!("{block}\n\n{after}\n"),
@@ -494,18 +485,30 @@ pub fn upsert_managed_gitignore(
     } else {
         format!("{}\n\n{block}\n", existing.trim_end())
     };
+    if existing == next {
+        return Ok(());
+    }
     io_atomic::write_atomic(&path, next.as_bytes()).map_err(|error| error.to_string())
 }
 
-pub fn stage_for_sync(space_root: &Path) -> Result<(), String> {
-    run_git(space_root, &["add", "-A", "."])?;
-    Ok(())
+pub fn stage_for_sync(root: &Path, paths: &[String]) -> Result<(), String> {
+    if paths.is_empty() {
+        return Ok(());
+    }
+    let dir = crate::atlas_paths::ensure_atlas_dir(root)?;
+    let file = dir.join(format!("stage-{}", uuid::Uuid::new_v4()));
+    io_atomic::write_atomic(&file, paths.join("\0").as_bytes()).map_err(|e| e.to_string())?;
+    let input = format!("--pathspec-from-file={}", file.display());
+    let result = run_git(root, &["--literal-pathspecs", "add", "-A", "--pathspec-file-nul", &input]);
+    std::fs::remove_file(file).map_err(|e| e.to_string())?;
+    result.map(|_| ())
 }
 
 pub fn file_history(space_root: &Path, rel_path: &str, limit: u32) -> Result<String, String> {
     run_git_owned(
         space_root,
         vec![
+            "--literal-pathspecs".to_string(),
             "log".to_string(),
             "-z".to_string(),
             "--follow".to_string(),
@@ -523,6 +526,7 @@ pub fn commit_file_diff(space_root: &Path, commit: &str, rel_path: &str) -> Resu
     run_git_owned(
         space_root,
         vec![
+            "--literal-pathspecs".to_string(),
             "show".to_string(),
             "--format=".to_string(),
             "--no-ext-diff".to_string(),
@@ -575,7 +579,7 @@ mod tests {
                 attachment_folder: Some("assets/images".to_string()),
             },
         );
-        assert!(block.contains(".glyph/"));
+        assert!(block.contains(".atlas/"));
         assert!(block.contains("!*.md"));
         assert!(block.contains("assets/images/"));
     }
@@ -640,7 +644,7 @@ mod tests {
             return;
         }
         let root =
-            std::env::temp_dir().join(format!("glyph-git-sync-inspect-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("atlas-git-sync-inspect-{}", uuid::Uuid::new_v4()));
         let child = root.join("child");
         std::fs::create_dir_all(&child).expect("create child");
         super::run_git(&root, &["init"]).expect("init repo");

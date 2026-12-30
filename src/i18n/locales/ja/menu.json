@@ -1,6 +1,6 @@
 {
 	"app": {
-		"about": "Glyph について",
+		"about": "{{appName}} について",
 		"settings": "設定…"
 	},
 	"submenus": {

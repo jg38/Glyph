@@ -1,4 +1,4 @@
-/** Canonical `glyph://` types and builders. Keep this module dependency-free. */
+/** Canonical `atlas-notes://` types and builders. Keep this module dependency-free. */
 
 export type DeeplinkAction =
 	| { kind: "open_note"; space: string; path: string }
@@ -40,11 +40,11 @@ export function buildNoteDeeplink(spacePath: string, relPath: string): string {
 	if (!path) {
 		throw new Error("Note path is empty.");
 	}
-	return `glyph://open/note?${buildQuery({ space, path })}`;
+	return `atlas-notes://open/note?${buildQuery({ space, path })}`;
 }
 
-export function isGlyphDeeplink(href: string): boolean {
-	return /^glyph:/i.test(href.trim());
+export function isAtlasDeeplink(href: string): boolean {
+	return /^atlas-notes:/i.test(href.trim());
 }
 
 /**

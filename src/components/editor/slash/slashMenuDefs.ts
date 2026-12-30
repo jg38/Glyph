@@ -42,7 +42,7 @@ import type { SlashCommandDef, SlashCommandGroupDef } from "./slashMenuItems";
 
 type SlashCommandMeta = Omit<SlashCommandDef, "command">;
 
-const SWATCH_GLYPH = "A";
+const SWATCH_SYMBOL = "A";
 
 function capitalize(value: string): string {
 	return `${value[0].toUpperCase()}${value.slice(1)}`;
@@ -297,7 +297,7 @@ export const SLASH_MENU: (SlashCommandDef | SlashCommandGroupDef)[] = [
 				keywords: ["svg", "vector", "graphic", "embed", "preview"],
 				language: "svg",
 				starterText:
-					'<svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">\n  <rect width="200" height="80" rx="12" fill="tomato" />\n  <text x="100" y="48" text-anchor="middle">Glyph</text>\n</svg>',
+					'<svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">\n  <rect width="200" height="80" rx="12" fill="tomato" />\n  <text x="100" y="48" text-anchor="middle">Atlas</text>\n</svg>',
 			}),
 		],
 	},
@@ -309,7 +309,7 @@ export const SLASH_MENU: (SlashCommandDef | SlashCommandGroupDef)[] = [
 			...EDITOR_TEXT_COLORS.map((color) =>
 				actionCommand({
 					id: `color${capitalize(color.id)}`,
-					icon: SWATCH_GLYPH,
+					icon: SWATCH_SYMBOL,
 					tone: { color: `var(${color.cssVar}, ${color.fallbackHex})` },
 					keywords: ["color", "text", color.id],
 					action: `color_${color.id}`,
@@ -330,7 +330,7 @@ export const SLASH_MENU: (SlashCommandDef | SlashCommandGroupDef)[] = [
 			...EDITOR_TEXT_HIGHLIGHTS.map((highlight) =>
 				actionCommand({
 					id: `highlight${capitalize(highlight.id)}`,
-					icon: SWATCH_GLYPH,
+					icon: SWATCH_SYMBOL,
 					tone: {
 						background: `var(${highlight.backgroundCssVar}, ${highlight.backgroundFallback})`,
 					},

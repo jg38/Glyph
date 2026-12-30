@@ -3,7 +3,6 @@ import { LazyMotion, domMax } from "motion/react";
 import { Suspense, lazy, useState } from "react";
 import { AIConversationProvider } from "./components/ai/hooks/useRigChat";
 import { AppShell } from "./components/app/AppShell";
-import { LicenseGate } from "./components/licensing/LicenseGate";
 import { AppProviders, useSpace } from "./contexts";
 import type { InitialSpace } from "./lib/initialSpace";
 import { holdStartupReveal } from "./lib/startupReveal";
@@ -16,12 +15,12 @@ const Onboarding = lazy(() =>
 	),
 );
 
-interface LicensedAppProps {
+interface WorkspaceProps {
 	onboarding: boolean;
 	onOnboardingChange: (onboarding: boolean) => void;
 }
 
-function LicensedApp({ onboarding, onOnboardingChange }: LicensedAppProps) {
+function Workspace({ onboarding, onOnboardingChange }: WorkspaceProps) {
 	const { spacePath } = useSpace();
 	return (
 		<>
@@ -49,9 +48,7 @@ function App({ initialSpace }: { initialSpace: InitialSpace }) {
 	return (
 		<LazyMotion features={domMax}>
 			<AppProviders initialSpace={initialSpace}>
-				<LicenseGate>
-					<LicensedApp onboarding={onboarding} onOnboardingChange={setOnboarding} />
-				</LicenseGate>
+				<Workspace onboarding={onboarding} onOnboardingChange={setOnboarding} />
 			</AppProviders>
 		</LazyMotion>
 	);

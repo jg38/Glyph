@@ -51,13 +51,13 @@
 		"general-language": {
 			"title": "Idioma",
 			"section": "Idioma e região",
-			"description": "Escolha o idioma de exibição do Glyph.",
+			"description": "Escolha o idioma de exibição do Atlas.",
 			"keywords": ["locale", "tradução", "i18n", "idioma", "language", "translation"]
 		},
 		"general-date-format": {
 			"title": "Formato de data",
 			"section": "Idioma e região",
-			"description": "Escolha como as datas completas são exibidas no Glyph.",
+			"description": "Escolha como as datas completas são exibidas no Atlas.",
 			"keywords": ["data", "formato", "calendário", "US", "European", "Friendly", "ISO", "exibição"]
 		},
 		"general-resume-last-session": {
@@ -108,13 +108,13 @@
 		"appearance-light-theme": {
 			"title": "Tema claro",
 			"section": "Aparência",
-			"description": "Escolha a paleta que o Glyph usa no modo claro.",
+			"description": "Escolha a paleta que o Atlas usa no modo claro.",
 			"keywords": ["tema", "cor", "claro", "theme", "color", "light"]
 		},
 		"appearance-dark-theme": {
 			"title": "Tema escuro",
 			"section": "Aparência",
-			"description": "Escolha a paleta que o Glyph usa no modo escuro.",
+			"description": "Escolha a paleta que o Atlas usa no modo escuro.",
 			"keywords": ["tema", "cor", "escuro", "theme", "color", "dark"]
 		},
 		"appearance-translucent-app": {
@@ -442,12 +442,6 @@
 				"files",
 				"order"
 			]
-		},
-		"about-community-invite": {
-			"title": "Convite para a comunidade",
-			"section": "Comunidade",
-			"description": "Ativar ou desativar o convite do GitHub e do Discord.",
-			"keywords": ["github", "estrela", "discord", "comunidade", "código aberto", "apoiar"]
 		},
 		"space-show-non-markdown-files": {
 			"title": "Mostrar arquivos que não são Markdown",

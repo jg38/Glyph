@@ -145,7 +145,7 @@
 	background: var(--bg-active);
 }
 
-/* Folder › note path in the slot and ink of the collection header's "Projects › Glyph":
+/* Folder › note path in the slot and ink of the collection header's "Projects › Atlas":
    13px, folders tertiary, the note primary. Folders shrink first, so the note name stays. */
 .mainTabsBreadcrumb {
 	display: flex;

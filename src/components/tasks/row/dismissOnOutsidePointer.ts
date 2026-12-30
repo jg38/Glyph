@@ -1,7 +1,7 @@
 const FLOATING_UI_SELECTOR = [
 	'[data-slot="popover-content"]',
-	".glyphMenuPositioner",
-	".glyphMenuPopup",
+	".atlasMenuPositioner",
+	".atlasMenuPopup",
 	"[data-sileo-viewport]",
 ].join(", ");
 

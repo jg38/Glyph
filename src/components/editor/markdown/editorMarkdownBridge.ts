@@ -86,18 +86,18 @@ function encodeMarkdownImageDestinations(input: string): string {
 	);
 }
 
-const GLYPH_COLOR_HTML_RE =
-	/<span\b(?=[^>]*\bdata-glyph-color=(?:"([^"]+)"|'([^']+)'))(?=[^>]*\bstyle=(?:"[^"]*"|'[^']*'))[^>]*>([\s\S]*?)<\/span>/gi;
+const ATLAS_COLOR_HTML_RE =
+	/<span\b(?=[^>]*\bdata-atlas-color=(?:"([^"]+)"|'([^']+)'))(?=[^>]*\bstyle=(?:"[^"]*"|'[^']*'))[^>]*>([\s\S]*?)<\/span>/gi;
 
-const GLYPH_COLOR_BRIDGE_RE = /\{\{glyph-color:([a-z]+)\}\}([\s\S]*?)\{\{\/glyph-color\}\}/gi;
-const GLYPH_HIGHLIGHT_HTML_RE =
-	/<mark\b(?=[^>]*\bdata-glyph-highlight=(?:"([^"]+)"|'([^']+)'))(?=[^>]*\bstyle=(?:"[^"]*"|'[^']*'))[^>]*>([\s\S]*?)<\/mark>/gi;
-const GLYPH_HIGHLIGHT_BRIDGE_RE =
-	/\{\{glyph-highlight:([a-z]+)\}\}([\s\S]*?)\{\{\/glyph-highlight\}\}/gi;
+const ATLAS_COLOR_BRIDGE_RE = /\{\{atlas-color:([a-z]+)\}\}([\s\S]*?)\{\{\/atlas-color\}\}/gi;
+const ATLAS_HIGHLIGHT_HTML_RE =
+	/<mark\b(?=[^>]*\bdata-atlas-highlight=(?:"([^"]+)"|'([^']+)'))(?=[^>]*\bstyle=(?:"[^"]*"|'[^']*'))[^>]*>([\s\S]*?)<\/mark>/gi;
+const ATLAS_HIGHLIGHT_BRIDGE_RE =
+	/\{\{atlas-highlight:([a-z]+)\}\}([\s\S]*?)\{\{\/atlas-highlight\}\}/gi;
 
 function preprocessColoredText(input: string): string {
 	return input.replace(
-		GLYPH_COLOR_HTML_RE,
+		ATLAS_COLOR_HTML_RE,
 		(_match, dqColor: string | undefined, sqColor: string | undefined, text: string) => {
 			const color = (dqColor ?? sqColor ?? "").trim().toLowerCase();
 			if (!isEditorTextColor(color)) return text;
@@ -108,7 +108,7 @@ function preprocessColoredText(input: string): string {
 
 function preprocessHighlightedText(input: string): string {
 	return input.replace(
-		GLYPH_HIGHLIGHT_HTML_RE,
+		ATLAS_HIGHLIGHT_HTML_RE,
 		(_match, dqColor: string | undefined, sqColor: string | undefined, text: string) => {
 			const color = (dqColor ?? sqColor ?? "").trim().toLowerCase();
 			if (!isEditorTextHighlight(color)) return text;
@@ -118,14 +118,14 @@ function preprocessHighlightedText(input: string): string {
 }
 
 function postprocessColoredText(input: string): string {
-	return input.replace(GLYPH_COLOR_BRIDGE_RE, (_match, rawColor: string, text: string) => {
+	return input.replace(ATLAS_COLOR_BRIDGE_RE, (_match, rawColor: string, text: string) => {
 		if (!isEditorTextColor(rawColor)) return text;
 		return `${getEditorTextColorMarkdownOpenTag(rawColor)}${text}</span>`;
 	});
 }
 
 function postprocessHighlightedText(input: string): string {
-	return input.replace(GLYPH_HIGHLIGHT_BRIDGE_RE, (_match, rawColor: string, text: string) => {
+	return input.replace(ATLAS_HIGHLIGHT_BRIDGE_RE, (_match, rawColor: string, text: string) => {
 		if (!isEditorTextHighlight(rawColor)) return text;
 		// Text containing `=` or line breaks would not parse back as `==…==`, so it keeps the HTML form.
 		if (rawColor === EQUALS_HIGHLIGHT_COLOR && canWriteEqualsHighlight(text)) return `==${text}==`;

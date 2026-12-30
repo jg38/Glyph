@@ -93,8 +93,8 @@
 	transform: translate(50%, 50%);
 }
 
-.tiptapContentInline img[data-glyph-hydration-state="pending"],
-.tiptapContentInline img[data-glyph-hydration-state="loading"] {
+.tiptapContentInline img[data-atlas-hydration-state="pending"],
+.tiptapContentInline img[data-atlas-hydration-state="loading"] {
 	min-height: 120px;
 	background: color-mix(in srgb, var(--bg-secondary) 82%, var(--bg-primary));
 	color: transparent;
@@ -329,7 +329,7 @@
 	margin-top: var(--space-8);
 }
 
-/* The large H1's side bearing pushes its first glyph off the text column. */
+/* The large H1's side bearing pushes its first symbol off the text column. */
 .tiptapContentInline h1 {
 	margin-left: -0.03em;
 	font-size: var(--editor-h1-font-size);
@@ -742,36 +742,36 @@
 	-webkit-box-decoration-break: clone;
 }
 
-.tiptapContentInline span[data-glyph-color="gray"] {
-	color: var(--glyph-inline-color-gray);
+.tiptapContentInline span[data-atlas-color="gray"] {
+	color: var(--atlas-inline-color-gray);
 }
 
-.tiptapContentInline span[data-glyph-color="brown"] {
-	color: var(--glyph-inline-color-brown);
+.tiptapContentInline span[data-atlas-color="brown"] {
+	color: var(--atlas-inline-color-brown);
 }
 
-.tiptapContentInline span[data-glyph-color="orange"] {
-	color: var(--glyph-inline-color-orange);
+.tiptapContentInline span[data-atlas-color="orange"] {
+	color: var(--atlas-inline-color-orange);
 }
 
-.tiptapContentInline span[data-glyph-color="yellow"] {
-	color: var(--glyph-inline-color-yellow);
+.tiptapContentInline span[data-atlas-color="yellow"] {
+	color: var(--atlas-inline-color-yellow);
 }
 
-.tiptapContentInline span[data-glyph-color="green"] {
-	color: var(--glyph-inline-color-green);
+.tiptapContentInline span[data-atlas-color="green"] {
+	color: var(--atlas-inline-color-green);
 }
 
-.tiptapContentInline span[data-glyph-color="blue"] {
-	color: var(--glyph-inline-color-blue);
+.tiptapContentInline span[data-atlas-color="blue"] {
+	color: var(--atlas-inline-color-blue);
 }
 
-.tiptapContentInline span[data-glyph-color="purple"] {
-	color: var(--glyph-inline-color-purple);
+.tiptapContentInline span[data-atlas-color="purple"] {
+	color: var(--atlas-inline-color-purple);
 }
 
-.tiptapContentInline span[data-glyph-color="red"] {
-	color: var(--glyph-inline-color-red);
+.tiptapContentInline span[data-atlas-color="red"] {
+	color: var(--atlas-inline-color-red);
 }
 
 .tiptapContentInline kbd {
@@ -1005,11 +1005,11 @@
 }
 
 .tiptapContentInline ul[data-type="taskList"][data-ordered] > li {
-	counter-increment: glyph-task-number;
+	counter-increment: atlas-task-number;
 }
 
 .tiptapContentInline ul[data-type="taskList"][data-ordered] > li::before {
-	content: counter(glyph-task-number) ".";
+	content: counter(atlas-task-number) ".";
 	flex: 0 0 auto;
 	min-width: 1.2em;
 	color: var(--text-secondary);
@@ -1018,7 +1018,7 @@
 }
 
 .tiptapContentInline ul[data-type="taskList"][data-ordered][data-delimiter=")"] > li::before {
-	content: counter(glyph-task-number) ")";
+	content: counter(atlas-task-number) ")";
 }
 
 .tiptapContentInline ul[data-type="taskList"] > li::marker,

@@ -3,13 +3,13 @@
 		"continue": "Weiter",
 		"back": "Zurück",
 		"skip": "Einrichtung überspringen",
-		"open": "Glyph öffnen",
+		"open": "{{appName}} öffnen",
 		"opening": "Wird geöffnet …",
 		"chooseFolder": "Ordner wählen",
 		"progress": "Einrichtungsschritt {{step}} von {{total}}"
 	},
 	"welcome": {
-		"title": "Willkommen bei Glyph",
+		"title": "Willkommen bei {{appName}}",
 		"body": "Deine Notizen sind einfache Markdown-Dateien in einem Ordner, der dir gehört."
 	},
 	"colors": {
@@ -55,7 +55,7 @@
 	},
 	"folder": {
 		"title": "Wo sollen deine Notizen liegen?",
-		"body": "Glyph arbeitet direkt mit einem Ordner auf deinem Mac.",
+		"body": "{{appName}} arbeitet direkt mit einem Ordner auf deinem Mac.",
 		"groupLabel": "Notizordner",
 		"newTitle": "Neuen Ordner anlegen",
 		"newBody": "In deinen Dokumenten",
@@ -71,8 +71,8 @@
 		"dailyBody": "Jeden Tag eine neue Seite im Ordner „Daily“",
 		"nameTaken": "In „Dokumente“ gibt es bereits einen Ordner „{{name}}“ mit Dateien. Versuche einen anderen Namen.",
 		"nameInvalid": "Verwende einen Namen ohne Schrägstriche und ohne Punkt am Anfang.",
-		"failed": "Glyph konnte den Ordner nicht öffnen. {{message}}",
-		"accessDenied": "Erlaube Glyph den Zugriff auf „Dokumente“ unter Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner und versuche es erneut.",
+		"failed": "{{appName}} konnte den Ordner nicht öffnen. {{message}}",
+		"accessDenied": "Erlaube {{appName}} den Zugriff auf „Dokumente“ unter Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner und versuche es erneut.",
 		"busy": "Es wird noch ein anderer Ordner geöffnet.",
 		"dailyFailed": "Einstellung für die Tagesnotiz konnte nicht gespeichert werden",
 		"inboxFailed": "Eingangsordner konnte nicht eingerichtet werden"

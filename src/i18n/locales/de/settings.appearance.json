@@ -3,7 +3,7 @@
 		"sectionTitle": "Modus",
 		"appearance": {
 			"label": "Farbmodus",
-			"description": "Dem System folgen oder Glyph auf Hell- oder Dunkelmodus festlegen.",
+			"description": "Dem System folgen oder Atlas auf Hell- oder Dunkelmodus festlegen.",
 			"ariaLabel": "Designmodus"
 		},
 		"modes": {
@@ -40,7 +40,7 @@
 		"sectionDescription": "Importiere eine JSON-Palette und nutze sie wie jedes integrierte Theme.",
 		"template": {
 			"label": "Theme-Vorlage",
-			"description": "Basiert auf den hellen und dunklen Standardfarben von Glyph, danach Hex-Codes und Namen anpassen.",
+			"description": "Basiert auf den hellen und dunklen Standardfarben von Atlas, danach Hex-Codes und Namen anpassen.",
 			"copy": "JSON kopieren",
 			"save": "Datei speichern"
 		},
@@ -76,7 +76,7 @@
 			},
 			"default": {
 				"label": "Standard",
-				"description": "Glyphs ausgewogenes Erscheinungsbild."
+				"description": "Ausgewogenes Erscheinungsbild von Atlas."
 			},
 			"round": {
 				"label": "Weich",

@@ -22,7 +22,7 @@ import { PaletteSnippet } from "./CommandPaletteSnippet";
 import type { PaletteResult } from "./paletteResults";
 import { getPaletteSettingIcon } from "./settingsPaletteIcons";
 
-/** Notes, open tabs and content matches share the plain document glyph. */
+/** Notes, open tabs and content matches share the plain document atlas. */
 function resultIconFor(result: PaletteResult) {
 	switch (result.kind) {
 		case "command":

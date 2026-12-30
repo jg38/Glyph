@@ -1,9 +1,9 @@
 import "./secretPaletteReveal.css";
 
 const ASTERISK_COLORS = [
-	"var(--glyph-inline-color-orange)",
-	"var(--glyph-inline-color-blue)",
-	"var(--glyph-inline-color-purple)",
+	"var(--atlas-inline-color-orange)",
+	"var(--atlas-inline-color-blue)",
+	"var(--atlas-inline-color-purple)",
 ] as const;
 
 export function SecretPaletteReveal() {

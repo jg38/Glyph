@@ -10,86 +10,28 @@
 		"searchEmpty": "No hay ajustes que coincidan",
 		"searchResults_one": "{{count}} resultado para «{{query}}»",
 		"searchResults_many": "{{count}} resultados para «{{query}}»",
-		"searchResults_other": "{{count}} resultados para «{{query}}»",
-		"sendFeedback": "Enviar comentarios",
-		"buyLicense": "Comprar licencia oficial"
+		"searchResults_other": "{{count}} resultados para «{{query}}»"
 	},
 	"about": {
 		"developer": {
-			"madeBy": "Creado por",
+			"madeBy": "Proyecto original de",
 			"eyebrow": "Conoce al desarrollador",
-			"bio": "De día, Karat es científico biomédico e investigador. Su labor de investigación lo ha llevado a lugares como Texas A&M University y University of Vermont. Escribe software por el placer de resolver sus propios problemas, y Glyph es una de esas herramientas."
+			"bio": "De día, Karat es científico biomédico e investigador. Su labor de investigación lo ha llevado a lugares como Texas A&M University y University of Vermont. Escribe software por el placer de resolver sus propios problemas, y Atlas es una de esas herramientas."
 		},
 		"tagline": {
 			"first": "Notas que sobreviven a la app",
 			"second": "en la que las escribiste."
 		},
-		"links": {
-			"ariaLabel": "Enlaces de Glyph",
-			"website": "Sitio web",
-			"terms": "Términos",
-			"privacy": "Privacidad"
-		},
 		"errors": {
-			"loadInfoFailed": "No se pudo cargar la información de la app.",
-			"checkFailed": "No se pudieron buscar actualizaciones.",
-			"saveChannelFailed": "No se pudo guardar el canal de versiones."
-		},
-		"updates": {
-			"sectionTitle": "Actualizaciones",
-			"descriptionLoading": "Comprobando si esta compilación puede usar actualizaciones automáticas.",
-			"descriptionUnknown": "Glyph no pudo determinar si esta compilación puede usar actualizaciones automáticas.",
-			"descriptionAuto": "Busca nuevas versiones e instálalas sin salir de Glyph.",
-			"descriptionManual": "Las compilaciones de la comunidad se actualizan manualmente.",
-			"upToDate": "Ya tienes la versión más reciente.",
-			"ready": "v{{version}} se ha descargado y está lista. Haz clic en el botón de actualización para instalarla.",
-			"licenseStatus": {
-				"label": "Estado de la licencia",
-				"description": "Glyph no pudo verificar el estado de la licencia en esta ventana, así que las acciones de actualización no están disponibles ahora.",
-				"unknown": "Estado de la licencia desconocido"
-			},
-			"appUpdates": {
-				"label": "Actualizaciones de la app",
-				"description": "Busca de inmediato y descarga en segundo plano la última versión publicada. Solo se instala cuando tú lo eliges.",
-				"check": "Buscar actualizaciones",
-				"checking": "Buscando…",
-				"install": "Instalar actualización",
-				"installVersion": "Instalar {{version}}"
-			},
-			"alpha": {
-				"label": "Versiones alfa",
-				"description": "Accede antes a las compilaciones alfa. Pueden ser inestables, así que actívalo solo si te sientes cómodo probando versiones sin terminar."
-			},
-			"communityBuild": {
-				"label": "Compilación de la comunidad",
-				"description": "Estás usando la versión comunitaria y de código abierto de Glyph. Compra una licencia oficial para apoyar el desarrollo de Glyph y recibir las actualizaciones automáticamente."
-			},
-			"status": {
-				"label": "Estado",
-				"description": "Actividad reciente del actualizador en esta ventana."
-			},
-			"changelog": {
-				"label": "Registro de cambios",
-				"description": "Abre en el navegador el registro de cambios publicado de Glyph.",
-				"view": "Ver registro de cambios"
-			}
+			"loadInfoFailed": "No se pudo cargar la información de la app."
 		},
 		"copyVersion": "Copiar versión",
 		"versionCopied": "Versión copiada",
-		"copyVersionFailed": "No se pudo copiar la versión",
-		"community": {
-			"sectionTitle": "Comunidad",
-			"description": "Glyph es de código abierto. Cada estrella y cada voz en Discord lo ayudan a crecer.",
-			"invite": {
-				"label": "Invitación a la comunidad",
-				"description": "Invítame de vez en cuando a dar una estrella a Glyph y unirme al Discord. Nunca más de dos veces."
-			}
-		}
+		"copyVersionFailed": "No se pudo copiar la versión"
 	},
 	"language": {
 		"label": "Idioma",
-		"ariaLabel": "Idioma",
-		"communityNotice": "Las traducciones son aportadas por la comunidad y pueden estar incompletas. ¿Preguntas o mejoras? <discord>Únete a Discord</discord>."
+		"ariaLabel": "Idioma"
 	},
 	"region": {
 		"sectionTitle": "Idioma y región"
@@ -111,7 +53,7 @@
 	},
 	"experimental": {
 		"sectionTitle": "Funciones",
-		"sectionDescription": "Funciones experimentales que aún no están del todo definidas. Una versión posterior de Glyph puede cambiarlas o quitarlas.",
+		"sectionDescription": "Funciones experimentales que aún no están del todo definidas. Una versión posterior de Atlas puede cambiarlas o quitarlas.",
 		"noteSidePeek": {
 			"label": "Peek de nota",
 			"description": "Los wiki-enlaces y Todas las notas se abren como un Peek sobre la pestaña actual en lugar de reemplazarla. Amplía el Peek para ir a esa nota, o ciérralo para quedarte. El árbol de archivos y la paleta de comandos siguen abriendo pestañas.",
@@ -267,43 +209,6 @@
 			"found_other": "{{count}} plantillas encontradas"
 		}
 	},
-	"license": {
-		"sectionTitle": "Licencia",
-		"trialStatus": {
-			"label": "Estado de la prueba",
-			"description": "Tiempo restante de la prueba actual en este dispositivo."
-		},
-		"activated": "Activada",
-		"licenseKey": "Clave de licencia",
-		"storedLocally": "Guardada localmente",
-		"officialBuild": {
-			"label": "Compilación oficial",
-			"description": "Gracias por descargar y compilar Glyph tú mismo. Las compilaciones de la comunidad no incluyen actualizaciones automáticas. Para obtener la última versión, vuelve a descargar el código fuente y compílalo, o consigue la compilación oficial con licencia para apoyar Glyph y activar las actualizaciones automáticas."
-		},
-		"buyOfficial": "Comprar licencia oficial",
-		"activate": {
-			"label": "Activar Glyph",
-			"description": "Introduce tu clave de licencia para desbloquear Glyph de forma permanente en este dispositivo.",
-			"action": "Activar",
-			"verifying": "Verificando…",
-			"buy": "Comprar"
-		},
-		"help": {
-			"label": "Ayuda",
-			"description": "Preguntas sobre licencias, claves perdidas o problemas de compra.",
-			"openSupport": "Abrir soporte",
-			"removeActivation": "Quitar activación local"
-		},
-		"errors": {
-			"keyRequired": "Introduce una clave de licencia.",
-			"activateFailed": "No se pudo activar la licencia.",
-			"removeFailed": "No se pudo quitar la activación local."
-		},
-		"messages": {
-			"activated": "Licencia activada.",
-			"removed": "Activación local eliminada."
-		}
-	},
 	"shortcuts": {
 		"searchPlaceholder": "Buscar acciones, categorías o atajos",
 		"pressShortcut": "Pulsa un atajo…",
@@ -385,7 +290,7 @@
 		"confirm": {
 			"title_one": "¿Mover 1 adjunto a la Papelera?",
 			"title_other": "¿Mover {{count}} adjuntos a la Papelera?",
-			"description": "Esto libera {{size}}. Glyph vuelve a comprobar antes y conserva cualquier archivo al que una nota enlace ahora. Puedes recuperar archivos de la Papelera en Finder.",
+			"description": "Esto libera {{size}}. Atlas vuelve a comprobar antes y conserva cualquier archivo al que una nota enlace ahora. Puedes recuperar archivos de la Papelera en Finder.",
 			"more_one": "y 1 más",
 			"more_other": "y {{count}} más",
 			"cancel": "Cancelar",

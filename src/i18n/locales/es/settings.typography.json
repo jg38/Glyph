@@ -3,7 +3,7 @@
 	"sectionDescription": "Ajusta por separado el tipo de la interfaz, el estilo del código y la escala de lectura.",
 	"interfaceFont": {
 		"label": "Fuente de la interfaz",
-		"description": "Se usa en la navegación, los ajustes y la mayor parte del texto de la UI de Glyph."
+		"description": "Se usa en la navegación, los ajustes y la mayor parte del texto de la UI de Atlas."
 	},
 	"editorFont": {
 		"label": "Fuente del editor",

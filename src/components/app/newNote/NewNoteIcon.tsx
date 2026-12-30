@@ -2,9 +2,9 @@ import { useId } from "react";
 import type { HopFrame } from "./hopFrame";
 
 const SPARKS = [
-	{ color: "var(--glyph-inline-color-blue)", degrees: 215 },
-	{ color: "var(--glyph-inline-color-orange)", degrees: 305 },
-	{ color: "var(--glyph-inline-color-red)", degrees: 50 },
+	{ color: "var(--atlas-inline-color-blue)", degrees: 215 },
+	{ color: "var(--atlas-inline-color-orange)", degrees: 305 },
+	{ color: "var(--atlas-inline-color-red)", degrees: 50 },
 ] as const;
 
 export function NewNoteIcon({ frame }: { frame: HopFrame }) {

@@ -79,57 +79,16 @@
 		}
 	},
 	"entries": {
-		"general-license": {
-			"title": "Licencja",
-			"description": "Status wersji próbnej, klucz licencyjny, aktywacja i oficjalna kompilacja.",
-			"keywords": ["wersja próbna", "aktywuj", "aktywacja", "subskrypcja", "zakup"]
-		},
-		"general-trial-status": {
-			"title": "Status wersji próbnej",
-			"section": "Licencja",
-			"description": "Pozostały czas bieżącej wersji próbnej dla tego urządzenia.",
-			"keywords": ["pozostały czas wersji próbnej", "wygasła"]
-		},
-		"general-activated": {
-			"title": "Aktywowano",
-			"section": "Licencja",
-			"description": "Data aktywacji lokalnej licencji Glyph.",
-			"keywords": ["licencjonowana", "data licencji"]
-		},
-		"general-license-key": {
-			"title": "Klucz licencyjny",
-			"section": "Licencja",
-			"description": "Wyświetl zamaskowany klucz licencyjny przechowywany lokalnie.",
-			"keywords": ["seryjny", "klucz aktywacyjny"]
-		},
-		"general-activate-glyph": {
-			"title": "Aktywuj Glyph",
-			"section": "Licencja",
-			"description": "Wprowadź klucz licencyjny, aby trwale odblokować program Glyph.",
-			"keywords": ["aktywuj", "kup", "oficjalna kompilacja"]
-		},
-		"general-official-build": {
-			"title": "Oficjalna kompilacja",
-			"section": "Licencja",
-			"description": "Kup oficjalną licencję zapewniającą pomoc techniczną i automatyczne aktualizacje.",
-			"keywords": ["kompilacja społecznościowa", "kup", "aktualizacje"]
-		},
-		"general-license-help": {
-			"title": "Pomoc",
-			"section": "Licencja",
-			"description": "Uzyskaj pomoc dotyczącą licencji, utraconych kluczy lub problemów z zakupem.",
-			"keywords": ["wsparcie", "usuń lokalną aktywację"]
-		},
 		"general-language": {
 			"title": "Język",
 			"section": "Język i region",
-			"description": "Wybierz język interfejsu dla programu Glyph.",
+			"description": "Wybierz język interfejsu dla programu Atlas.",
 			"keywords": ["lokalizacja", "tłumaczenie", "i18n", "język"]
 		},
 		"general-date-format": {
 			"title": "Format daty",
 			"section": "Język i region",
-			"description": "Wybierz sposób wyświetlania pełnych dat w programie Glyph.",
+			"description": "Wybierz sposób wyświetlania pełnych dat w programie Atlas.",
 			"keywords": [
 				"data",
 				"format",
@@ -193,13 +152,13 @@
 		"appearance-light-theme": {
 			"title": "Motyw jasny",
 			"section": "Wygląd",
-			"description": "Wybierz paletę używaną przez Glyph w trybie jasnym.",
+			"description": "Wybierz paletę używaną przez Atlas w trybie jasnym.",
 			"keywords": ["motyw", "kolor", "jasny"]
 		},
 		"appearance-dark-theme": {
 			"title": "Motyw ciemny",
 			"section": "Wygląd",
-			"description": "Wybierz paletę używaną przez Glyph w trybie ciemnym.",
+			"description": "Wybierz paletę używaną przez Atlas w trybie ciemnym.",
 			"keywords": ["motyw", "kolor", "ciemny"]
 		},
 		"appearance-translucent-app": {
@@ -294,7 +253,7 @@
 		"shortcuts-ai": {
 			"title": "Skróty AI",
 			"section": "AI",
-			"keywords": ["asystent", "czat", "glyph ai"]
+			"keywords": ["asystent", "czat", "atlas ai"]
 		},
 		"shortcuts-editor": {
 			"title": "Skróty edytora",
@@ -304,7 +263,7 @@
 		"ai-features": {
 			"title": "Funkcje AI",
 			"section": "Dostępność",
-			"description": "Włącz lub wyłącz narzędzia AI w programie Glyph.",
+			"description": "Włącz lub wyłącz narzędzia AI w programie Atlas.",
 			"keywords": ["asystent", "czat", "włącz", "wyłącz"]
 		},
 		"ai-configuration": {
@@ -646,69 +605,9 @@
 			"keywords": ["pasek boczny", "foldery", "pliki", "kolejność"]
 		},
 		"about-app": {
-			"title": "Glyph",
-			"description": "Wyświetl nazwę, wersję, autorstwo i szybkie odnośniki aplikacji Glyph.",
+			"title": "Atlas",
+			"description": "Wyświetl nazwę, wersję, autorstwo i szybkie odnośniki aplikacji Atlas.",
 			"keywords": ["o programie", "wersja", "karat sidhu"]
-		},
-		"about-website": {
-			"title": "Witryna",
-			"description": "Otwórz witrynę internetową programu Glyph.",
-			"keywords": ["glyphformac.com", "strona główna"]
-		},
-		"about-discord": {
-			"title": "Discord",
-			"description": "Otwórz społecznościowy serwer Discord programu Glyph.",
-			"keywords": ["społeczność", "wsparcie", "opinie"]
-		},
-		"about-community-invite": {
-			"title": "Zaproszenie do społeczności",
-			"section": "Społeczność",
-			"description": "Włącz lub wyłącz zaproszenie do GitHuba i Discorda.",
-			"keywords": ["github", "gwiazdka", "discord", "społeczność", "open source", "wsparcie"]
-		},
-		"about-terms": {
-			"title": "Regulamin",
-			"description": "Otwórz stronę regulaminu programu Glyph.",
-			"keywords": ["prawne", "regulamin usługi"]
-		},
-		"about-privacy": {
-			"title": "Prywatność",
-			"description": "Otwórz stronę polityki prywatności programu Glyph.",
-			"keywords": ["prawne", "polityka prywatności"]
-		},
-		"about-updates": {
-			"title": "Aktualizacje aplikacji",
-			"section": "Aktualizacje",
-			"keywords": ["wydanie", "wersja", "aktualizacja"]
-		},
-		"about-alpha-releases": {
-			"title": "Wydania alfa",
-			"section": "Aktualizacje",
-			"description": "Otrzymuj kompilacje z wczesnym dostępem przed ich stabilnym wydaniem.",
-			"keywords": ["alfa", "wersja wstępna", "beta", "kanał wydania"]
-		},
-		"about-license-status": {
-			"title": "Status licencji",
-			"section": "Aktualizacje",
-			"description": "Sprawdź, czy ta kompilacja może korzystać z automatycznych aktualizacji.",
-			"keywords": ["oficjalna kompilacja", "kompilacja społecznościowa"]
-		},
-		"about-community-build": {
-			"title": "Kompilacja społecznościowa",
-			"section": "Aktualizacje",
-			"keywords": ["licencja", "kompilacja"]
-		},
-		"about-update-status": {
-			"title": "Status aktualizacji",
-			"section": "Aktualizacje",
-			"description": "Ostatnia aktywność programu aktualizującego z tego okna.",
-			"keywords": ["sprawdzanie", "gotowe", "najnowsza wersja"]
-		},
-		"about-changelog": {
-			"title": "Lista zmian",
-			"section": "Aktualizacje",
-			"description": "Otwórz opublikowaną listę zmian programu Glyph.",
-			"keywords": ["informacje o wydaniu", "wersja", "aktualizacje"]
 		},
 		"space-show-non-markdown-files": {
 			"title": "Pokaż pliki inne niż Markdown",

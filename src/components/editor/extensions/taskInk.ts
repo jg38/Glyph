@@ -4,7 +4,7 @@ import { Mapping } from "@tiptap/pm/transform";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { changedRangesFromTransactions, visitNodesInRanges } from "./changedRanges";
 
-const TASK_INK_KEY = new PluginKey<TaskInkState>("glyph-task-ink");
+const TASK_INK_KEY = new PluginKey<TaskInkState>("atlas-task-ink");
 const TASK_INK_CLASS = "taskInk";
 const FINALE_MIN_TASKS = 3;
 const FINALE_PULSE_MS = 220;

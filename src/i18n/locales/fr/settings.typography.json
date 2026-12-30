@@ -2,7 +2,7 @@
 	"sectionDescription": "Réglez indépendamment la police d’interface, le style du code et l’échelle de lecture.",
 	"interfaceFont": {
 		"label": "Police d’interface",
-		"description": "Utilisée pour la navigation, les réglages et la plupart des textes de l’UI Glyph."
+		"description": "Utilisée pour la navigation, les réglages et la plupart des textes de l’UI Atlas."
 	},
 	"editorFont": {
 		"label": "Police de l’éditeur",

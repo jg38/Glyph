@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-use crate::glyph_paths::ensure_glyph_dir;
+use crate::atlas_paths::ensure_atlas_dir;
 use crate::io_atomic;
 
 use super::types::{GitSyncConfig, GitSyncStore, GIT_SYNC_STORE_VERSION};
@@ -8,7 +8,11 @@ use super::types::{GitSyncConfig, GitSyncStore, GIT_SYNC_STORE_VERSION};
 const GIT_SYNC_STORE_FILE: &str = "git_sync.json";
 
 fn store_path(space_root: &Path) -> Result<PathBuf, String> {
-    Ok(ensure_glyph_dir(space_root)?.join(GIT_SYNC_STORE_FILE))
+    let dir = crate::atlas_paths::atlas_dir(space_root)?;
+    if dir.is_symlink() || dir.join(GIT_SYNC_STORE_FILE).is_symlink() {
+        return Err("Git Sync requires local space metadata.".into());
+    }
+    Ok(ensure_atlas_dir(space_root)?.join(GIT_SYNC_STORE_FILE))
 }
 
 pub fn load_store(space_root: &Path) -> Result<Option<GitSyncConfig>, String> {
@@ -24,6 +28,7 @@ pub fn load_store(space_root: &Path) -> Result<Option<GitSyncConfig>, String> {
                 ));
             }
             store.version = GIT_SYNC_STORE_VERSION;
+            super::setup::check_remote_format(&store.config.remote_url)?;
             Ok(Some(store.config))
         }
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
@@ -53,7 +58,7 @@ mod tests {
 
     fn temp_root() -> PathBuf {
         let root =
-            std::env::temp_dir().join(format!("glyph-git-sync-store-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("atlas-git-sync-store-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&root).expect("create temp dir");
         root
     }
@@ -96,9 +101,9 @@ mod tests {
                 GitSyncRepoMode::ManagedNewRepo,
             ),
         };
-        let glyph_dir = root.join(".glyph");
-        std::fs::create_dir_all(&glyph_dir).expect("glyph dir");
-        let path = glyph_dir.join("git_sync.json");
+        let atlas_dir = root.join(".atlas");
+        std::fs::create_dir_all(&atlas_dir).expect("atlas dir");
+        let path = atlas_dir.join("git_sync.json");
         let bytes = serde_json::to_vec_pretty(&store).expect("serialize store");
         std::fs::write(path, bytes).expect("write store");
 

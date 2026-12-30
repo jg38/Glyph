@@ -74,12 +74,12 @@ function TabRowIcon({
 			<AppearanceIcon
 				iconName={appearance.icon}
 				size={ROW_ICON_SIZE}
-				className="glyphMenuItemIcon"
+				className="atlasMenuItemIcon"
 			/>
 		);
 	}
 	const { Icon } = getFileTypeInfo(tab.target, isMarkdownPath(tab.target));
-	return <Icon size={ROW_ICON_SIZE} className="glyphMenuItemIcon" aria-hidden="true" />;
+	return <Icon size={ROW_ICON_SIZE} className="atlasMenuItemIcon" aria-hidden="true" />;
 }
 
 /** Lists every open tab when the strip overflows, with a check on the active one. */
@@ -121,7 +121,7 @@ export function TabOverflowMenu({
 								tab={tab}
 								appearance={tab.target ? itemAppearance[tab.target] : undefined}
 							/>
-							<span className="glyphMenuItemLabel">{label}</span>
+							<span className="atlasMenuItemLabel">{label}</span>
 							{active ? <DropdownMenuItemCheck /> : null}
 						</DropdownMenuItem>
 					);

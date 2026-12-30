@@ -13,15 +13,6 @@ export interface FrontendLogEntry {
 	message: string;
 }
 
-export interface ReleaseChannelUpdate {
-	rid: number;
-	currentVersion: string;
-	version: string;
-	date?: string;
-	body?: string;
-	rawJson: Record<string, unknown>;
-}
-
 export type QuickSearchTarget = { kind: "note"; path: string } | { kind: "collection"; id: string };
 
 interface SpaceInfo {
@@ -727,7 +718,7 @@ interface AiContextBuildResponse {
 	manifest: AiContextManifestResponse;
 }
 
-type GitSyncRepoMode = "managed_new_repo" | "adopted_existing_repo";
+type GitSyncRepoMode = "managed_new_repo" | "adopted_existing_repo" | "parent_space";
 export type GitSyncConflictPolicy = "local_wins" | "remote_wins";
 type GitSyncPhase =
 	| "idle"
@@ -770,6 +761,7 @@ export interface GitSyncStatus {
 	repo_detected: boolean;
 	repo_root_matches_space: boolean;
 	unsupported_parent_repo: boolean;
+	space_prefix: string | null;
 	repo_mode: GitSyncRepoMode | null;
 	remote_url: string | null;
 	branch: string | null;
@@ -817,7 +809,15 @@ interface GitSyncContext {
 	attachment_folder?: string | null;
 }
 
+interface GitSyncPreview {
+	files: string[];
+	branch: string;
+	remote: string;
+	head: string | null;
+}
+
 interface GitSyncRunRequest {
+	approval: GitSyncPreview | null;
 	mode: GitSyncRunMode;
 	context: GitSyncContext;
 	commit_message?: string | null;
@@ -839,27 +839,6 @@ interface GitSyncConfigPatch {
 	paused?: boolean;
 	auto_sync_prompted?: boolean;
 	prompt_for_commit_message?: boolean;
-}
-
-type LicenseMode = "community_build" | "licensed" | "trial_active" | "trial_expired";
-
-export interface LicenseStatus {
-	mode: LicenseMode;
-	can_use_app: boolean;
-	can_auto_update: boolean;
-	is_official_build: boolean;
-	purchase_url: string;
-	support_url: string;
-	trial_started_at_ms: number | null;
-	trial_expires_at_ms: number | null;
-	trial_remaining_seconds: number | null;
-	activated_at_ms: number | null;
-	license_key_masked: string | null;
-	error_code: string | null;
-}
-
-export interface LicenseActivateResult {
-	status: LicenseStatus;
 }
 
 export type AiProviderKind =
@@ -980,10 +959,6 @@ interface TauriCommands {
 	app_info: CommandDef<void, AppInfo>;
 	deeplink_open: CommandDef<{ url: string }, void>;
 	deeplink_take_pending: CommandDef<void, import("./deeplink").PendingDeeplinks>;
-	updater_check_release_channel: CommandDef<
-		{ channel: "stable" | "alpha" },
-		ReleaseChannelUpdate | null
-	>;
 	system_fonts_list: CommandDef<void, string[]>;
 	system_monospace_fonts_list: CommandDef<void, string[]>;
 	set_markdown_menu_visible: CommandDef<{ visible: boolean }, void>;
@@ -1043,9 +1018,6 @@ interface TauriCommands {
 		{ expectedSpacePath: string; paths: string[] },
 		Array<{ relPath: string; dataUrl: string | null }>
 	>;
-	license_bootstrap_status: CommandDef<void, LicenseStatus>;
-	license_activate: CommandDef<{ license_key: string }, LicenseActivateResult>;
-	license_clear_local: CommandDef<void, LicenseActivateResult>;
 	space_create: CommandDef<{ path: string }, SpaceInfo>;
 	space_create_named: CommandDef<{ name: string }, SpaceInfo>;
 	space_open: CommandDef<{ path: string }, SpaceInfo>;
@@ -1389,6 +1361,9 @@ interface TauriCommands {
 	git_sync_status_read: CommandDef<void, GitSyncStatus>;
 	git_sync_config_read: CommandDef<void, GitSyncConfig | null>;
 	git_sync_config_update: CommandDef<{ patch: GitSyncConfigPatch }, GitSyncConfig>;
+	git_sync_clone: CommandDef<{ remote: string }, string | null>;
+	git_sync_preview: CommandDef<{ context: GitSyncContext }, GitSyncPreview | null>;
+	git_sync_setup: CommandDef<{ remote: string; name: string; email: string }, void>;
 	git_sync_run: CommandDef<{ request: GitSyncRunRequest }, GitSyncStatus>;
 	git_sync_commit_message_prompt: CommandDef<
 		{ request: GitSyncCommitMessagePromptRequest },
@@ -1465,7 +1440,7 @@ export async function writeSpacePdf(
 ): Promise<TauriCommands["space_write_pdf"]["result"]> {
 	try {
 		return await tauriInvoke("space_write_pdf" satisfies keyof TauriCommands, bytes, {
-			headers: { "x-glyph-path": encodeURIComponent(path), "x-glyph-base-etag": baseEtag },
+			headers: { "x-atlas-path": encodeURIComponent(path), "x-atlas-base-etag": baseEtag },
 		});
 	} catch (raw) {
 		throw new TauriInvokeError(errorMessage(raw), raw);
@@ -1490,13 +1465,12 @@ export function spaceAssetUrl(relPath: string): string {
 		.filter((segment) => segment.length > 0)
 		.map((segment) => encodeURIComponent(segment))
 		.join("/");
-	return `glyphasset://localhost/${encoded}`;
+	return `atlasasset://localhost/${encoded}`;
 }
 
 const STARTUP_UNTRACKED_COMMANDS: ReadonlySet<keyof TauriCommands> = new Set([
 	"index_sync",
 	"index_rebuild",
-	"updater_check_release_channel",
 ]);
 
 export async function invoke<K extends keyof TauriCommands>(

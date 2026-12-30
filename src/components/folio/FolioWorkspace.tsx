@@ -31,7 +31,8 @@ export const FolioWorkspace = memo(function FolioWorkspace({
 	onRequestCreateFolder,
 	onDuplicateFile,
 }: FolioWorkspaceProps) {
-	const { folioNotesWidth, setFolioNotesWidth, commitFolioNotesWidth } = useUILayoutContext();
+	const { folioMode, folioNotesWidth, setFolioNotesWidth, commitFolioNotesWidth } =
+		useUILayoutContext();
 	const resize = useResizablePanel({
 		min: MIN_FOLIO_NOTES_WIDTH,
 		max: MAX_FOLIO_NOTES_WIDTH,
@@ -50,27 +51,31 @@ export const FolioWorkspace = memo(function FolioWorkspace({
 
 	return (
 		<div className="folioWorkspace" style={style}>
-			<FolioNotesListPane
-				activeTabPath={activeTabPath}
-				onOpenFile={onOpenFile}
-				onOpenFileInNewTab={onOpenFileInNewTab}
-				onNavigateBreadcrumbPath={onNavigateBreadcrumbPath}
-				onRenameFile={onRenameFile}
-				onDeleteFile={onDeleteFile}
-				onNewFileInDir={onNewFileInDir}
-				onCreateFromTemplateInDir={onCreateFromTemplateInDir}
-				onRequestCreateFolder={onRequestCreateFolder}
-				onDuplicateFile={onDuplicateFile}
-			/>
-			<div
-				ref={resize.resizeRef}
-				className="folioNotesResizeHandle"
-				onPointerDown={resize.handlePointerDown}
-				onPointerMove={resize.handlePointerMove}
-				onPointerUp={resize.handlePointerUp}
-				onPointerCancel={resize.handlePointerUp}
-				data-window-drag-ignore
-			/>
+			{folioMode ? (
+				<>
+					<FolioNotesListPane
+						activeTabPath={activeTabPath}
+						onOpenFile={onOpenFile}
+						onOpenFileInNewTab={onOpenFileInNewTab}
+						onNavigateBreadcrumbPath={onNavigateBreadcrumbPath}
+						onRenameFile={onRenameFile}
+						onDeleteFile={onDeleteFile}
+						onNewFileInDir={onNewFileInDir}
+						onCreateFromTemplateInDir={onCreateFromTemplateInDir}
+						onRequestCreateFolder={onRequestCreateFolder}
+						onDuplicateFile={onDuplicateFile}
+					/>
+					<div
+						ref={resize.resizeRef}
+						className="folioNotesResizeHandle"
+						onPointerDown={resize.handlePointerDown}
+						onPointerMove={resize.handlePointerMove}
+						onPointerUp={resize.handlePointerUp}
+						onPointerCancel={resize.handlePointerUp}
+						data-window-drag-ignore
+					/>
+				</>
+			) : null}
 			<div className="folioEditorHost">{children}</div>
 		</div>
 	);

@@ -62,7 +62,7 @@
 	color: var(--tasks-tone);
 }
 
-.tasksPropertyButton .tasksStatusGlyph {
+.tasksPropertyButton .tasksStatusSymbol {
 	width: 14px;
 	height: 14px;
 }

@@ -7,7 +7,7 @@
 	--tasks-meta: var(--text-tertiary);
 	--tasks-tone-overdue: var(--palette-red);
 	--tasks-tone-today: var(--palette-green);
-	--tasks-tone-tomorrow: var(--glyph-inline-color-brown);
+	--tasks-tone-tomorrow: var(--atlas-inline-color-brown);
 	--tasks-tone-week: var(--palette-purple);
 	--tasks-tone-later: var(--text-tertiary);
 	--tasks-complete-fill: 180ms;
@@ -82,7 +82,7 @@
 	color: var(--text-tertiary);
 }
 
-.tasksSectionIcon .tasksStatusGlyph {
+.tasksSectionIcon .tasksStatusSymbol {
 	width: 14px;
 	height: 14px;
 }

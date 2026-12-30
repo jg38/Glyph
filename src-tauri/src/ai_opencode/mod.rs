@@ -101,7 +101,7 @@ async fn start_server_on_port(root: &Path, binary: &Path) -> Result<OpenCodeServ
     let base_url = format!("http://127.0.0.1:{port}");
     let client = Client::builder()
         .timeout(CONTROL_REQUEST_TIMEOUT)
-        .user_agent("Glyph/0.1 (opencode)")
+        .user_agent("Atlas/0.1 (opencode)")
         .build()
         .map_err(|e| e.to_string())?;
     let mut child = Command::new(binary)
@@ -245,7 +245,7 @@ fn parse_provider_models(value: &Value, connected_only: bool) -> Vec<AiModel> {
                 .and_then(|v| v.as_str())
                 .unwrap_or(model_key.as_str());
             let provider_prefix = format!("{model_provider_id}/");
-            let glyph_id = if model_id.starts_with(&provider_prefix) {
+            let atlas_id = if model_id.starts_with(&provider_prefix) {
                 model_id.to_string()
             } else {
                 format!("{model_provider_id}/{model_id}")
@@ -254,13 +254,13 @@ fn parse_provider_models(value: &Value, connected_only: bool) -> Vec<AiModel> {
                 .get("name")
                 .and_then(|v| v.as_str())
                 .unwrap_or(model_id);
-            let is_default = defaults.contains(&glyph_id)
+            let is_default = defaults.contains(&atlas_id)
                 || defaults.contains(model_id)
                 || connected.contains(model_provider_id);
             entries.push((
                 is_default,
                 AiModel {
-                    id: glyph_id,
+                    id: atlas_id,
                     name: format!("{provider_name}: {model_name}"),
                     reasoning_effort: None,
                     default_reasoning_effort: None,

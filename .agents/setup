@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepares an Amp orb for Glyph: global Vite+ (`vp`), which provides the
+# Prepares an Amp orb for Atlas: global Vite+ (`vp`), which provides the
 # Node.js version from .node-version and pnpm from packageManager, node_modules
 # from pnpm-lock.yaml, and a Linux Rust/WebKitGTK toolchain plus a virtual
 # display so .agents/visual-service can run the real app for previews.
@@ -75,8 +75,8 @@ done_step
 
 step "Orb agent guidance"
 guidance="$HOME/.config/amp/AGENTS.md"
-marker="# Glyph orb notes"
-end_marker="<!-- end Glyph orb notes -->"
+marker="# Atlas orb notes"
+end_marker="<!-- end Atlas orb notes -->"
 mkdir -p "$(dirname "$guidance")"
 touch "$guidance"
 # Replace the notes this script wrote before, keeping everything around them.
@@ -89,12 +89,12 @@ awk -v marker="$marker" -v end_marker="$end_marker" '
 ' "$guidance" >"$guidance.tmp"
 mv "$guidance.tmp" "$guidance"
 cat >>"$guidance" <<'NOTES'
-# Glyph orb notes
+# Atlas orb notes
 
 - This orb is Linux. `vp`, Node.js, pnpm and Rust are installed, so `vp check`, `vp test`, `vp build`, `cargo check`, `cargo clippy` and `cargo test` all work. Code behind `cfg(target_os = "macos")` is not compiled here; say so when you change it.
-- To see the real app, run `amp orb services ensure`. It starts `.agents/visual-service`, which runs `pnpm tauri dev` on virtual display `:99` with a seeded sample space at `~/glyph-sample-space`, and serves the display through the "Glyph (Linux preview)" portal. The first Rust build takes a few minutes. Restart the service after Rust changes; frontend changes hot-reload.
-- `.agents/capture-screenshot [out.png]` and `.agents/capture-recording [seconds] [out.mp4]` capture the main Glyph window and wait for it to appear; set `GLYPH_WINDOW` to a title regex such as `'Quick Note'` or `'Quick Search'` to target another window. Drive the app with `DISPLAY=:99 xdotool mousemove --window "$(.agents/wait-for-visual-window)" X Y click 1` (window-relative coordinates from a screenshot), `xdotool type` and `xdotool key`. Native menu shortcuts use Ctrl in place of Cmd. Shortcuts handled inside the webview, such as Cmd+K for the command palette, check the Cmd key, which the preview cannot send; click through the UI instead.
+- To see the real app, run `amp orb services ensure`. It starts `.agents/visual-service`, which runs `pnpm tauri dev` on virtual display `:99` with a seeded sample space at `~/atlas-sample-space`, and serves the display through the "Atlas (Linux preview)" portal. The first Rust build takes a few minutes. Restart the service after Rust changes; frontend changes hot-reload.
+- `.agents/capture-screenshot [out.png]` and `.agents/capture-recording [seconds] [out.mp4]` capture the main Atlas window and wait for it to appear; set `ATLAS_WINDOW` to a title regex such as `'Quick Note'` or `'Quick Search'` to target another window. Drive the app with `DISPLAY=:99 xdotool mousemove --window "$(.agents/wait-for-visual-window)" X Y click 1` (window-relative coordinates from a screenshot), `xdotool type` and `xdotool key`. Native menu shortcuts use Ctrl in place of Cmd. Shortcuts handled inside the webview, such as Cmd+K for the command palette, check the Cmd key, which the preview cannot send; click through the UI instead.
 - The preview uses WebKitGTK on Linux: there is no vibrancy, macOS title bar, macOS menu bar or dock. Say so when a change depends on those.
-<!-- end Glyph orb notes -->
+<!-- end Atlas orb notes -->
 NOTES
 done_step

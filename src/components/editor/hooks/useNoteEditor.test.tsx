@@ -237,7 +237,7 @@ vi.mock("../../../lib/settings", () => ({
 
 vi.mock("../../../lib/tauri", () => ({
 	invoke: invokeMock,
-	spaceAssetUrl: (relPath: string) => `glyphasset://localhost/${relPath}`,
+	spaceAssetUrl: (relPath: string) => `atlasasset://localhost/${relPath}`,
 }));
 
 vi.mock("../../../lib/tauriEvents", () => ({
@@ -1133,7 +1133,7 @@ describe("useNoteEditor", () => {
 				6,
 				undefined,
 				expect.objectContaining({
-					src: "glyphasset://localhost/assets/image.png",
+					src: "atlasasset://localhost/assets/image.png",
 					alt: "paste.png",
 					title: "",
 					originSrc: "../assets/image.png",

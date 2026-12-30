@@ -3,10 +3,8 @@ import type { IconSvgElement } from "@hugeicons/react";
 import {
 	AlertCircleIcon,
 	CheckmarkCircle02Icon,
-	CloudIcon,
 	GitBranchIcon,
 	InformationCircleIcon,
-	LaptopIcon,
 	Link01Icon,
 } from "@hugeicons/core-free-icons";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -15,22 +13,16 @@ import { useGitSyncContext } from "../../contexts/GitSyncContext";
 import { ATTACHMENT_LOCATION_OPTIONS } from "../../lib/attachmentStorage";
 import { extractErrorMessage } from "../../lib/errorUtils";
 import {
-	getGitSyncConnectionHelp,
 	getGitSyncPresentation,
 	getGitSyncRepoStateLabel,
 	getGitSyncRepoStateTone,
 } from "../../lib/gitSyncUi";
 import { type AttachmentStorageMode, loadSettings } from "../../lib/settings";
-import type {
-	GitSyncConfig,
-	GitSyncConflictPolicy,
-	GitSyncInclusionSettings,
-	GitSyncStatus,
-} from "../../lib/tauri";
+import type { GitSyncConfig, GitSyncInclusionSettings, GitSyncStatus } from "../../lib/tauri";
 import { invoke } from "../../lib/tauri";
 import { useTauriEvent } from "../../lib/tauriEvents";
 import { Button } from "../ui/shadcn/button";
-import { SelectIcon } from "../ui/shadcn/select";
+import { GitSetup } from "./GitSetup";
 import {
 	SettingsRow,
 	SettingsSection,
@@ -53,16 +45,6 @@ const DEFAULT_INCLUSIONS: GitSyncInclusionSettings = {
 };
 
 const GIT_SYNC_INTERVAL_MINUTES: readonly number[] = [5, 10, 30, 60];
-
-const CONFLICT_POLICY_ICONS = {
-	local_wins: LaptopIcon,
-	remote_wins: CloudIcon,
-} as const satisfies Record<GitSyncConflictPolicy, unknown>;
-
-const CONFLICT_POLICIES = [
-	"local_wins",
-	"remote_wins",
-] as const satisfies readonly GitSyncConflictPolicy[];
 
 export function GitSettingsPane() {
 	const gitSync = useGitSyncContext();
@@ -107,7 +89,6 @@ export function GitSettingsPane() {
 		async (patch: {
 			enabled?: boolean;
 			prompt_for_commit_message?: boolean;
-			conflict_policy?: GitSyncConflictPolicy;
 			interval_minutes?: number;
 			inclusions?: GitSyncInclusionSettings;
 			paused?: boolean;
@@ -151,10 +132,6 @@ export function GitSettingsPane() {
 		Boolean(config) && !status?.unsupported_parent_repo && status?.repo_detected;
 	const repoStateLabel = useMemo(() => getGitSyncRepoStateLabel(status), [status]);
 	const repoStateTone = getGitSyncRepoStateTone(status);
-	const connectionHelp = useMemo(
-		() => getGitSyncConnectionHelp(status, Boolean(config)),
-		[config, status],
-	);
 	const presentation = useMemo(() => getGitSyncPresentation(status), [status]);
 	const specificFolderModeLabel =
 		ATTACHMENT_LOCATION_OPTIONS.find((option) => option.value === "specific-folder")?.label ??
@@ -168,13 +145,10 @@ export function GitSettingsPane() {
 		<div className="settingsPane">
 			{error ? <div className="settingsError">{error}</div> : null}
 			<div className="settingsGrid">
-				<SettingsSection
-					title="Connection"
-					description="Glyph uses Git automatically when the opened space is already a repository."
-				>
+				<SettingsSection title="Connection" description={t("gitSync.setup.description")}>
 					<SettingsRow
 						label="Git availability"
-						description="Glyph uses the system git binary and your existing Git credentials."
+						description="Atlas uses the system git binary and your existing Git credentials."
 						stacked
 						interactive={false}
 					>
@@ -191,7 +165,14 @@ export function GitSettingsPane() {
 					</SettingsRow>
 					<SettingsRow
 						label="Repository state"
-						description="Glyph only supports repositories rooted exactly at the current space."
+						description={
+							status?.space_prefix
+								? t("gitSync.setup.scope", {
+										folder: status.space_prefix,
+										branch: status.detected_branch ?? "—",
+									})
+								: undefined
+						}
 						stacked
 						interactive={false}
 					>
@@ -203,19 +184,7 @@ export function GitSettingsPane() {
 					</SettingsRow>
 					<SettingsRow
 						label={t("gitSync.remote")}
-						description={
-							status?.git_installed && !status.repo_detected ? (
-								<>
-									{connectionHelp}
-									<span className="settingsHelpHint">
-										<HugeiconsIcon icon={Link01Icon} size={14} />
-										Open a folder that already has Git initialized.
-									</span>
-								</>
-							) : (
-								connectionHelp
-							)
-						}
+						description={t("gitSync.setup.safety")}
 						stacked
 						interactive={false}
 					>
@@ -226,10 +195,21 @@ export function GitSettingsPane() {
 							/>
 						) : null}
 					</SettingsRow>
+					{status?.git_installed && !config && (
+						<GitSetup
+							key={JSON.stringify([
+								status.space_prefix,
+								status.detected_remote_url,
+								status.repo_root_matches_space,
+							])}
+							status={status}
+							refresh={load}
+						/>
+					)}
 					{config ? (
 						<SettingsRow
 							label="Branch"
-							description="Glyph syncs a single branch per space."
+							description="Atlas syncs a single branch per space."
 							stacked
 							interactive={false}
 						>
@@ -246,14 +226,16 @@ export function GitSettingsPane() {
 					description="Control automatic syncs and trigger a manual sync at any time."
 					className={!gitEnabledForSpace ? "settingsSectionMuted" : undefined}
 				>
-					<SettingsRow
-						label="Automatic sync"
-						description="Runs on space open and then on the selected interval."
-					>
+					<SettingsRow label="Automatic sync" description={t("gitSync.setup.auto")}>
 						<SettingsToggle
 							ariaLabel="Automatic sync"
 							checked={config?.enabled ?? false}
-							disabled={!gitEnabledForSpace || busy}
+							disabled={
+								!gitEnabledForSpace ||
+								busy ||
+								status?.is_syncing ||
+								(!config?.enabled && !status?.last_success_at_ms)
+							}
 							onCheckedChange={(checked) => {
 								void updatePatch({ enabled: checked });
 							}}
@@ -323,33 +305,8 @@ export function GitSettingsPane() {
 				</SettingsSection>
 
 				<SettingsSection
-					title={t("gitSync.conflict.sectionTitle")}
-					description={t("gitSync.conflict.sectionDescription")}
-					className={!gitEnabledForSpace ? "settingsSectionMuted" : undefined}
-				>
-					<SettingsRow
-						label={t("gitSync.conflict.label")}
-						description={t("gitSync.conflict.description")}
-					>
-						<SettingsSelect
-							aria-label={t("gitSync.conflict.ariaLabel")}
-							value={config?.conflict_policy ?? "local_wins"}
-							disabled={!gitEnabledForSpace || busy}
-							options={CONFLICT_POLICIES.map((policy) => ({
-								value: policy,
-								label: t(`gitSync.conflict.options.${policy}`),
-								icon: <SelectIcon icon={CONFLICT_POLICY_ICONS[policy]} />,
-							}))}
-							onValueChange={(policy) => {
-								void updatePatch({ conflict_policy: policy });
-							}}
-						/>
-					</SettingsRow>
-				</SettingsSection>
-
-				<SettingsSection
 					title="Content"
-					description="Choose which space content Glyph should include in sync commits."
+					description="Choose which space content Atlas should include in sync commits."
 					className={!gitEnabledForSpace ? "settingsSectionMuted" : undefined}
 				>
 					<SettingsRow
@@ -381,7 +338,7 @@ export function GitSettingsPane() {
 					</SettingsRow>
 					<SettingsRow
 						label="Include non-markdown files"
-						description="When off, Glyph limits sync to markdown plus explicitly included folders."
+						description="When off, Atlas limits sync to markdown plus explicitly included folders."
 					>
 						<SettingsToggle
 							ariaLabel="Include non-markdown files"

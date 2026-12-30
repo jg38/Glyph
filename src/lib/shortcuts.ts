@@ -3,6 +3,12 @@ import type { Shortcut, ShortcutValidationResult } from "./shortcuts/types";
 
 export type { Shortcut, ShortcutValidationResult } from "./shortcuts/types";
 
+export const FOLIO_FILTER_SHORTCUT = { key: "f", meta: true } as const satisfies Shortcut;
+
+export function isWorkspaceListAction(id: string) {
+	return ["delete-note", "delete-folder", "rename-item", "toggle-notes-list"].includes(id);
+}
+
 const MODIFIER_KEYS = new Set(["Meta", "Control", "Alt", "Shift", "Super", "OS"]);
 
 export function normalizeShortcut(shortcut: Shortcut): Shortcut {
@@ -92,6 +98,10 @@ export function isShortcutMatch(event: KeyboardEvent, shortcut: Shortcut): boole
 		(normalized.key === "[" && eventKey === "{") ||
 		(normalized.key === "]" && eventKey === "}")
 	);
+}
+
+export function matchesWorkspaceListShortcut(event: KeyboardEvent, shortcut: Shortcut) {
+	return areShortcutsEqual(shortcutFromKeyboardEvent(event), shortcut);
 }
 
 function toTauriKey(key: string): string | null {

@@ -46,8 +46,8 @@ export const PROPERTY_KIND_ICONS: Record<DisplayedPropertyKind, PropertyIcon> = 
 	nested: SourceCodeIcon,
 };
 
-/** Well-known keys get their own glyph, so Title and Aliases don't share the text "T". The
- * created/modified glyphs match the Info panel's file rows. */
+/** Well-known keys get their own symbol, so Title and Aliases don't share the text "T". The
+ * created/modified symbols match the Info panel's file rows. */
 const PROPERTY_NAME_ICONS: Partial<Record<string, PropertyIcon>> = {
 	title: Heading01Icon,
 	aliases: QuoteDownIcon,

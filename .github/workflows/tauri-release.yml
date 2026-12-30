@@ -238,7 +238,7 @@ jobs:
 
             fs.appendFileSync(
               process.env.GITHUB_OUTPUT,
-              `body<<${delimiter}\n${body || `Glyph ${nextTag}`}\n${delimiter}\n`,
+              `body<<${delimiter}\n${body || `Atlas ${nextTag}`}\n${delimiter}\n`,
             );
           }
 
@@ -252,10 +252,6 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GLYPH_OFFICIAL_BUILD: "1"
-          GLYPH_GUMROAD_PRODUCT_ID: "jfc0rwnuPw7VuqCyw5ctTw=="
-          GLYPH_GUMROAD_PRODUCT_URL: "https://karatsidhu.gumroad.com/l/sqxfay"
-          GLYPH_SUPPORT_URL: "https://discord.gg/cNqrBfFx7D"
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
@@ -267,7 +263,7 @@ jobs:
           APPLE_PROVIDER_SHORT_NAME: ${{ secrets.APPLE_PROVIDER_SHORT_NAME }}
         with:
           tagName: ${{ steps.version.outputs.next_tag }}
-          releaseName: "Glyph ${{ steps.version.outputs.next_tag }}"
+          releaseName: "Atlas ${{ steps.version.outputs.next_tag }}"
           releaseBody: ${{ steps.release_notes.outputs.body }}
           releaseDraft: false
           prerelease: ${{ steps.version.outputs.is_prerelease }}
@@ -366,8 +362,9 @@ jobs:
           git -C "${manifest_worktree}" push origin HEAD:update-manifests
 
       - name: Notify Homebrew tap
-        if: steps.version.outputs.channel == 'stable'
+        if: steps.version.outputs.channel == 'stable' && vars.ATLAS_HOMEBREW_TAP != ''
         env:
+          TAP_REPOSITORY: ${{ vars.ATLAS_HOMEBREW_TAP }}
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_DISPATCH_TOKEN }}
         run: |
           set -euo pipefail
@@ -381,5 +378,5 @@ jobs:
             -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${GH_TOKEN}" \
-            https://api.github.com/repos/SidhuK/homebrew-glyph/dispatches \
-            -d '{"event_type":"glyph_release_published"}'
+            "https://api.github.com/repos/${TAP_REPOSITORY}/dispatches" \
+            -d '{"event_type":"atlas_release_published"}'

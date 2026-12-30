@@ -1,3 +1,4 @@
+import { appName } from "@/lib/appBrand";
 import { emitTo } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -136,7 +137,7 @@ export function ExternalMarkdownWindow() {
 		});
 	}, []);
 
-	const handleOpenInGlyph = useCallback(async () => {
+	const handleOpenInAtlas = useCallback(async () => {
 		const path = relPathRef.current;
 		if (!path) return;
 		const saved = await saveNow();
@@ -189,7 +190,7 @@ export function ExternalMarkdownWindow() {
 				relPathRef.current = nextRelPath;
 				setRelPath(nextRelPath);
 				setTitle(nextTitle);
-				await getCurrentWindow().setTitle(`${nextTitle} - Glyph`);
+				await getCurrentWindow().setTitle(`${nextTitle} - ${appName}`);
 
 				const doc = await invoke("external_markdown_read", {
 					path: nextAbsPath,
@@ -247,7 +248,7 @@ export function ExternalMarkdownWindow() {
 				mode={mode}
 				onModeChange={setMode}
 				onReveal={handleReveal}
-				onOpenInGlyph={() => void handleOpenInGlyph()}
+				onOpenInAtlas={() => void handleOpenInAtlas()}
 			/>
 
 			<main className="externalMarkdownBody">

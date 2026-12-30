@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { TASK_STATUS_CHAR, TASK_STATUS_KINDS, isOpenStatus } from "@/lib/taskFields/taskStatus";
 import type { TaskRecord, TaskStatusKind } from "@/lib/tauri";
 import { taskDisplayTitle } from "../model/taskTitle";
-import { TaskStatusGlyph } from "./TaskStatusGlyph";
+import { TaskStatusSymbol } from "./TaskStatusSymbol";
 import { useTasks } from "../TasksContext";
 import { TaskStatusOptionContent } from "../menus/TaskStatusButton";
 
@@ -34,15 +34,15 @@ export function TaskStatusCircle({ record, displayStatus, animate }: TaskStatusC
 					/>
 				}
 			>
-				<TaskStatusGlyph status={displayStatus} className={animate ? "is-filling" : undefined} />
+				<TaskStatusSymbol status={displayStatus} className={animate ? "is-filling" : undefined} />
 			</ContextMenu.Trigger>
 			<ContextMenu.Portal>
-				<ContextMenu.Positioner className="glyphMenuPositioner">
-					<ContextMenu.Popup className="glyphMenuPopup" aria-label={t("tasks.statusMenu")}>
+				<ContextMenu.Positioner className="atlasMenuPositioner">
+					<ContextMenu.Popup className="atlasMenuPopup" aria-label={t("tasks.statusMenu")}>
 						{TASK_STATUS_KINDS.map((kind) => (
 							<ContextMenu.Item
 								key={kind}
-								className="glyphMenuItem"
+								className="atlasMenuItem"
 								onClick={() => setStatus(record, TASK_STATUS_CHAR[kind])}
 							>
 								<TaskStatusOptionContent kind={kind} selected={record.status_kind === kind} />

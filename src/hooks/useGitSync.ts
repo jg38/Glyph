@@ -80,10 +80,35 @@ export function useGitSync({ spacePath, saveEditors }: UseGitSyncOptions): GitSy
 	const runSync = useCallback(
 		async (mode: GitSyncRunMode, commitMessage?: string) => {
 			const runSpacePath = activeSpacePathRef.current;
-			await saveEditors();
+			if (!runSpacePath || !(await saveEditors())) throw new Error(t("gitSync.setup.saveFailed"));
 			const context = await buildRunContext();
+			if (runSpacePath !== activeSpacePathRef.current) return null;
+			const approval = mode === "manual" ? await invoke("git_sync_preview", { context }) : null;
+			if (approval) {
+				const { confirm } = await import("@tauri-apps/plugin-dialog");
+				if (runSpacePath !== activeSpacePathRef.current) return null;
+				const accepted = await confirm(
+					[
+						status?.space_prefix
+							? t("gitSync.setup.scope", { folder: status.space_prefix, branch: approval.branch }) +
+								" · " +
+								approval.files.length
+							: t("gitSync.setup.review", { total: approval.files.length }),
+						approval.remote + " · " + approval.branch,
+						...approval.files.slice(0, 12).map((path) => path.replace(/[\r\n]/g, " ")),
+						approval.files.length > 12 ? "…" : "",
+					].join("\n"),
+					{
+						title: t("gitSync.commitTitle"),
+						okLabel: t("gitSync.sync"),
+						cancelLabel: t("gitSync.cancel"),
+					},
+				);
+				if (!accepted) return null;
+			}
+			if (runSpacePath !== activeSpacePathRef.current) return null;
 			const nextStatus = await invoke("git_sync_run", {
-				request: { mode, context, commit_message: commitMessage },
+				request: { mode, context, approval, commit_message: commitMessage },
 			});
 			if (runSpacePath && activeSpacePathRef.current === runSpacePath) {
 				statusSpaceRef.current = runSpacePath;
@@ -91,7 +116,7 @@ export function useGitSync({ spacePath, saveEditors }: UseGitSyncOptions): GitSy
 			}
 			return nextStatus;
 		},
-		[saveEditors],
+		[saveEditors, status?.space_prefix, t],
 	);
 
 	const syncNow = useCallback(async () => {

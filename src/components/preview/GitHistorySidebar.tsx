@@ -6,8 +6,8 @@ import { extractErrorMessage } from "../../lib/errorUtils";
 import { type GitCommitDiff, type GitHistoryCommit, invoke } from "../../lib/tauri";
 import { GitChangeStats, useGitHistoryDates } from "./gitHistoryShared";
 
-/** Commit subject Glyph writes for automatic syncs; those rows read quieter than named saves. */
-const AUTO_SYNC_SUBJECT = "Glyph sync";
+/** Commit subject Atlas writes for automatic syncs; those rows read quieter than named saves. */
+const AUTO_SYNC_SUBJECT = "Atlas sync";
 
 interface GitHistorySidebarProps {
 	open: boolean;

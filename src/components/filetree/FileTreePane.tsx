@@ -12,6 +12,7 @@ import {
 	type ReactNode,
 	memo,
 	useCallback,
+	useContext,
 	useEffect,
 	useMemo,
 	useRef,
@@ -37,7 +38,7 @@ import { MAX_SIDEBAR_FOLDER_TABS } from "../../lib/settings/definitions";
 import { registerPreviewInvalidator } from "../../lib/spaceChange";
 import type { FileTreeAppearance, FsEntry, NoteTaskSummary } from "../../lib/tauri";
 import { useTauriEvent } from "../../lib/tauriEvents";
-import { isDeleteKey, isEditableTarget } from "../../utils/keyboard";
+import { FileShortcutContext, fileShortcutAction } from "../../utils/keyboard";
 import { parentDir } from "../../utils/path";
 import { SidebarEmptyState } from "../app/SidebarEmptyState";
 import { AppearancePicker } from "../AppearancePicker";
@@ -758,20 +759,23 @@ export const FileTreePane = memo(function FileTreePane({
 		[onDeletePath],
 	);
 
+	const fileBinding = useContext(FileShortcutContext);
 	const handleTreeKeyDown = useCallback(
 		(event: KeyboardEvent<HTMLElement>) => {
-			if (!isDeleteKey(event) || isEditableTarget(event.target)) return;
 			if (!(event.target instanceof HTMLElement)) return;
 			const row = event.target.closest<HTMLElement>("[data-file-tree-path][data-file-tree-kind]");
 			if (!row || !event.currentTarget.contains(row)) return;
 			const path = row.dataset.fileTreePath;
 			const kind = row.dataset.fileTreeKind;
 			if (!path || (kind !== "dir" && kind !== "file")) return;
+			const action = fileShortcutAction(event.nativeEvent, fileBinding, kind, path);
+			if (!action) return;
 			event.preventDefault();
 			event.stopPropagation();
-			void handleDeletePath(path, kind);
+			if (action === "rename") onStartRename(path);
+			else void handleDeletePath(path, kind);
 		},
-		[handleDeletePath],
+		[fileBinding, handleDeletePath, onStartRename],
 	);
 
 	const handleDuplicateFile = useCallback(

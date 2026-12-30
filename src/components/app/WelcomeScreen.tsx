@@ -1,12 +1,14 @@
+import { appIcon } from "@/lib/appBrand";
 import { useCallback, useRef, useState } from "react";
-import glyphIconUrl from "../../../src-tauri/icons/icon.png";
-import { GlyphBloom } from "../easter-eggs/glyph-bloom/GlyphBloom";
+import { useTranslation } from "react-i18next";
+import { AtlasBloom } from "../easter-eggs/atlas-bloom/AtlasBloom";
 
 interface WelcomeScreenProps {
 	onOpenSpace: () => Promise<void> | void;
 }
 
 export function WelcomeScreen({ onOpenSpace }: WelcomeScreenProps) {
+	const { t } = useTranslation("menu");
 	const [isOpening, setIsOpening] = useState(false);
 	const isOpeningRef = useRef(false);
 
@@ -27,9 +29,9 @@ export function WelcomeScreen({ onOpenSpace }: WelcomeScreenProps) {
 	return (
 		<div className="welcomeScreen">
 			<div className="welcomeScreenBody">
-				<GlyphBloom iconUrl={glyphIconUrl} />
+				<AtlasBloom iconUrl={appIcon} />
 				<h1 className="welcomeScreenTitle">
-					Glyph
+					{t("app.name")}
 					<span className="welcomeScreenTitleSub">Write. Reflect. Discover.</span>
 				</h1>
 				<p className="welcomeScreenSub">

@@ -7,7 +7,7 @@ describe("htmlEmbedMarkdown", () => {
 		const md = "<div>Live</div>";
 		const preprocessed = preprocessHtmlEmbeds(md);
 		expect(preprocessed).toContain("```html");
-		expect(preprocessed).toContain("<!--glyph-raw-html-embed-->");
+		expect(preprocessed).toContain("<!--atlas-raw-html-embed-->");
 		expect(postprocessHtmlEmbeds(preprocessed)).toBe(md);
 	});
 
@@ -49,7 +49,7 @@ describe("htmlEmbedMarkdown", () => {
 		const md = '<svg width="1" height="1"/>';
 		const preprocessed = preprocessHtmlEmbeds(md);
 		expect(preprocessed).toContain("```svg");
-		expect(preprocessed).toContain("<!--glyph-raw-html-embed-->");
+		expect(preprocessed).toContain("<!--atlas-raw-html-embed-->");
 		expect(postprocessHtmlEmbeds(preprocessed)).toBe(md);
 	});
 });

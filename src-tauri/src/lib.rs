@@ -16,10 +16,9 @@ mod external_markdown;
 mod file_tree_appearance;
 mod floating_window;
 mod git_sync;
-mod glyph_paths;
+mod atlas_paths;
 mod index;
 mod io_atomic;
-mod license;
 mod list_collapse_state;
 #[cfg(target_os = "macos")]
 mod macos_clipboard;
@@ -34,7 +33,6 @@ mod paths;
 mod pinned_files;
 mod print;
 mod quick_search;
-mod release_channels;
 mod space;
 mod space_asset_protocol;
 mod space_fs;
@@ -202,7 +200,7 @@ struct MenuState {
 
 fn default_menu_label(id: &str) -> String {
     match id {
-        "app.about" => "About Glyph".to_string(),
+        "app.about" => "About Atlas".to_string(),
         "app.settings" => "Settings…".to_string(),
         "menu.file" => "File".to_string(),
         "menu.edit" => "Edit".to_string(),
@@ -1111,15 +1109,6 @@ fn build_main_menu<R: tauri::Runtime, M: Manager<R>>(
         true,
         None,
     )?;
-    const HELP_LINK_GROUPS: &[&[&str]] = &[
-        &[
-            "help.website",
-            "help.changelog",
-            "help.privacy",
-            "help.terms",
-        ],
-        &["help.discord", "help.github", "help.x"],
-    ];
     let help_menu = {
         let builder =
             SubmenuBuilder::with_id(app, HELP_SUBMENU_ID, menu_label(menu_labels, "menu.help"));
@@ -1127,22 +1116,7 @@ fn build_main_menu<R: tauri::Runtime, M: Manager<R>>(
         let builder = builder
             .item(&PredefinedMenuItem::about(app, None, None)?)
             .separator();
-        let builder = builder
-            .item(&help_shortcuts)
-            .item(&help_onboarding)
-            .separator();
-        let mut builder = builder;
-        for (group_index, group) in HELP_LINK_GROUPS.iter().enumerate() {
-            if group_index > 0 {
-                builder = builder.separator();
-            }
-            for id in *group {
-                let item =
-                    menu_item_with_shortcut(app, menu_labels, menu_shortcuts, id, true, None)?;
-                builder = builder.item(&item);
-            }
-        }
-        builder.build()?
+        builder.item(&help_shortcuts).item(&help_onboarding).build()?
     };
 
     if show_markdown_menu {
@@ -1750,7 +1724,7 @@ pub fn run() {
                 warn!("Failed to focus main window for second instance: {error}");
             }
         }))
-        .register_asynchronous_uri_scheme_protocol("glyphasset", |ctx, request, responder| {
+        .register_asynchronous_uri_scheme_protocol("atlasasset", |ctx, request, responder| {
             space_asset_protocol::handle(ctx, request, responder);
         })
         .menu(|app| build_main_menu(app, false, false, &[], &HashMap::new(), &HashMap::new()))
@@ -1849,7 +1823,7 @@ pub fn run() {
                 let handle = app.handle().clone();
                 app.deep_link().on_open_url(move |event| {
                     for url in event.urls() {
-                        if url.scheme() == "glyph" {
+                        if url.scheme() == "atlas-notes" {
                             deeplink::handle_url(
                                 &handle,
                                 url.as_str(),
@@ -1936,15 +1910,12 @@ pub fn run() {
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_store::Builder::default().build())
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_deep_link::init())
         .invoke_handler(tauri::generate_handler![
             app_info,
             deeplink::deeplink_open,
             deeplink::deeplink_take_pending,
-            release_channels::updater_check_release_channel,
             system_fonts_list,
             system_monospace_fonts_list,
             floating_window::show_quick_note_window,
@@ -1981,9 +1952,6 @@ pub fn run() {
             print::document_print_current_window,
             print::document_write_docx,
             print::document_read_images_batch,
-            license::commands::license_bootstrap_status,
-            license::commands::license_activate,
-            license::commands::license_clear_local,
             ai_rig::commands::ai_profiles_list,
             ai_rig::commands::ai_active_profile_get,
             ai_rig::commands::ai_active_profile_set,
@@ -2093,6 +2061,9 @@ pub fn run() {
             git_sync::commands::git_sync_status_read,
             git_sync::commands::git_sync_config_read,
             git_sync::commands::git_sync_config_update,
+            git_sync::commands::git_sync_clone,
+            git_sync::commands::git_sync_preview,
+            git_sync::commands::git_sync_setup,
             git_sync::commands::git_sync_run,
             git_sync::commands::git_sync_commit_message_prompt,
             git_sync::commands::git_history_list,

@@ -5,7 +5,7 @@
 }
 
 /* The icon artwork sits ~6px inside its tile, so the row pulls it out to put the last
-   glyph's edge on the 16px row inset, the same column as toggles and preview tiles. */
+   symbol's edge on the 16px row inset, the same column as toggles and preview tiles. */
 .appIconPicker {
 	margin-right: -6px;
 }

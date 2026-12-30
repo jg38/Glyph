@@ -1,7 +1,7 @@
-export const FILE_TREE_START_RENAME_EVENT = "glyph:file-tree-start-rename";
-export const OPEN_LOCAL_CONNECTIONS_EVENT = "glyph:open-local-connections";
-export const EDITOR_MENU_ACTION_EVENT = "glyph:editor-menu-action";
-export const TOGGLE_NOTE_INFO_SIDEBAR_EVENT = "glyph:toggle-note-info-sidebar";
+export const FILE_TREE_START_RENAME_EVENT = "atlas:file-tree-start-rename";
+export const OPEN_LOCAL_CONNECTIONS_EVENT = "atlas:open-local-connections";
+export const EDITOR_MENU_ACTION_EVENT = "atlas:editor-menu-action";
+export const TOGGLE_NOTE_INFO_SIDEBAR_EVENT = "atlas:toggle-note-info-sidebar";
 
 export interface FileTreeStartRenameDetail {
 	path: string;

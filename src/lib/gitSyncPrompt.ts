@@ -23,6 +23,7 @@ function redactRemoteUrl(remote: string): string {
 export function shouldPromptForAutoSync(status: GitSyncStatus | null): status is GitSyncStatus {
 	return (
 		status?.configured === true &&
+		status.last_success_at_ms !== null &&
 		status?.repo_mode === "adopted_existing_repo" &&
 		status?.auto_sync_prompted === false
 	);

@@ -31,7 +31,7 @@ function MenuSurface({
 	return (
 		<MenuPrimitive.Portal>
 			<MenuPrimitive.Positioner
-				className="glyphMenuPositioner"
+				className="atlasMenuPositioner"
 				side={side}
 				align={align}
 				sideOffset={sideOffset}
@@ -40,7 +40,7 @@ function MenuSurface({
 					transition={MENU_ENTER_TRANSITION}
 					exitTransition={MENU_EXIT_TRANSITION}
 					data-slot={slot}
-					className={cn("glyphMenuPopup", className)}
+					className={cn("atlasMenuPopup", className)}
 					{...props}
 				/>
 			</MenuPrimitive.Positioner>
@@ -66,7 +66,7 @@ function DropdownMenuItem({
 		<MenuPrimitive.Item
 			data-slot="dropdown-menu-item"
 			data-variant={variant}
-			className={cn("glyphMenuItem", className)}
+			className={cn("atlasMenuItem", className)}
 			{...props}
 		/>
 	);
@@ -78,7 +78,7 @@ function DropdownMenuItemIcon({ icon }: { icon: IconSvgElement }) {
 		<HugeiconsIcon
 			icon={icon}
 			size={MENU_ICON_SIZE}
-			className="glyphMenuItemIcon"
+			className="atlasMenuItemIcon"
 			aria-hidden="true"
 		/>
 	);
@@ -91,7 +91,7 @@ function DropdownMenuItemCheck() {
 			icon={Tick02Icon}
 			size={MENU_ICON_SIZE}
 			strokeWidth={2.25}
-			className="glyphMenuItemCheck"
+			className="atlasMenuItemCheck"
 			aria-hidden="true"
 		/>
 	);
@@ -105,11 +105,11 @@ function DropdownMenuRadioItem({ className, children, ...props }: MenuPrimitive.
 	return (
 		<MenuPrimitive.RadioItem
 			data-slot="dropdown-menu-radio-item"
-			className={cn("glyphMenuItem", className)}
+			className={cn("atlasMenuItem", className)}
 			{...props}
 		>
 			{children}
-			<MenuPrimitive.RadioItemIndicator className="glyphMenuItemCheck">
+			<MenuPrimitive.RadioItemIndicator className="atlasMenuItemCheck">
 				<HugeiconsIcon icon={Tick02Icon} size={MENU_ICON_SIZE} strokeWidth={2.25} />
 			</MenuPrimitive.RadioItemIndicator>
 		</MenuPrimitive.RadioItem>
@@ -119,7 +119,7 @@ function DropdownMenuRadioItem({ className, children, ...props }: MenuPrimitive.
 // A plain element rather than Menu.GroupLabel, which throws when rendered outside a Menu.Group.
 function DropdownMenuLabel({ className, ...props }: React.ComponentProps<"div">) {
 	return (
-		<div data-slot="dropdown-menu-label" className={cn("glyphMenuLabel", className)} {...props} />
+		<div data-slot="dropdown-menu-label" className={cn("atlasMenuLabel", className)} {...props} />
 	);
 }
 
@@ -127,7 +127,7 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
 	return (
 		<MenuPrimitive.Separator
 			data-slot="dropdown-menu-separator"
-			className={cn("glyphMenuSeparator", className)}
+			className={cn("atlasMenuSeparator", className)}
 			{...props}
 		/>
 	);
@@ -145,14 +145,14 @@ function DropdownMenuSubTrigger({
 	return (
 		<MenuPrimitive.SubmenuTrigger
 			data-slot="dropdown-menu-sub-trigger"
-			className={cn("glyphMenuItem", className)}
+			className={cn("atlasMenuItem", className)}
 			{...props}
 		>
 			{children}
 			<HugeiconsIcon
 				icon={ArrowRight01Icon}
 				size={MENU_ICON_SIZE}
-				className="glyphMenuItemTrailing"
+				className="atlasMenuItemTrailing"
 				aria-hidden="true"
 			/>
 		</MenuPrimitive.SubmenuTrigger>

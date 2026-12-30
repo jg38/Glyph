@@ -13,7 +13,7 @@ fn with_space(test: impl FnOnce(&Path, &CommitCtx<'_>)) {
     let space = TempSpace::new();
     let root = space.path();
     paths::init_test_index_root(
-        std::env::temp_dir().join(format!("glyph-tasks-index-{}", uuid::Uuid::new_v4())),
+        std::env::temp_dir().join(format!("atlas-tasks-index-{}", uuid::Uuid::new_v4())),
     );
     paths::register_space(root).expect("space should register");
     let recent = Default::default();

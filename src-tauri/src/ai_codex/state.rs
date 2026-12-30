@@ -321,8 +321,8 @@ impl CodexState {
 
         let init_params = json!({
             "clientInfo": {
-                "name": "Glyph",
-                "title": "Glyph",
+                "name": "Atlas",
+                "title": "Atlas",
                 "version": "0.1.0"
             }
         });

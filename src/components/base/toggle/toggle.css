@@ -74,7 +74,7 @@
 	color: var(--text-primary);
 }
 
-/* macOS-style switch. On = the theme's accent at full strength (the Glyph themes' blue, or a
+/* macOS-style switch. On = the theme's accent at full strength (the Atlas themes' blue, or a
    hued theme's own accent) with a white thumb (light) or a dark thumb (dark). Off = a neutral
    tint with a white (light) or mid-grey (dark) thumb, so "on" is never mistaken for disabled.
    The off track is a 26% ink tint edged with an inset --border-strong hairline, so the state

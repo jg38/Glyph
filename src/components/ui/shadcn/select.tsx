@@ -32,7 +32,7 @@ export interface SelectProps<Value> {
 }
 
 /**
- * Animated single-value select. The popup reuses the shared `glyphMenu*` surface, and the
+ * Animated single-value select. The popup reuses the shared `atlasMenu*` surface, and the
  * selected row shows a trailing tick. Values keep their type end to end, so call sites
  * don't need to parse or narrow strings.
  */
@@ -60,43 +60,43 @@ export function Select<Value>({
 				id={id}
 				title={title}
 				aria-label={ariaLabel}
-				className={cn("glyphSelectTrigger", className)}
+				className={cn("atlasSelectTrigger", className)}
 			>
 				{selectedIcon ? (
-					<span className="glyphSelectIcon" aria-hidden="true">
+					<span className="atlasSelectIcon" aria-hidden="true">
 						{selectedIcon}
 					</span>
 				) : null}
-				<SelectPrimitive.Value className="glyphSelectValue" />
-				<SelectPrimitive.Icon className="glyphSelectChevron">
+				<SelectPrimitive.Value className="atlasSelectValue" />
+				<SelectPrimitive.Icon className="atlasSelectChevron">
 					<ChevronDown size={ROW_ICON_SIZE} aria-hidden="true" />
 				</SelectPrimitive.Icon>
 			</SelectPrimitive.Trigger>
 			<SelectPrimitive.Portal>
 				<SelectPrimitive.Positioner
-					className="glyphMenuPositioner"
+					className="atlasMenuPositioner"
 					align="start"
 					sideOffset={6}
 					alignItemWithTrigger={false}
 				>
-					<SelectPrimitive.Popup className="glyphMenuPopup glyphSelectPopup">
+					<SelectPrimitive.Popup className="atlasMenuPopup atlasSelectPopup">
 						{options.map((option) => (
 							<SelectPrimitive.Item
 								key={String(option.value)}
 								value={option.value}
 								label={option.label}
 								disabled={option.disabled}
-								className="glyphMenuItem"
+								className="atlasMenuItem"
 							>
 								{option.icon ? (
-									<span className="glyphMenuItemIcon" aria-hidden="true">
+									<span className="atlasMenuItemIcon" aria-hidden="true">
 										{option.icon}
 									</span>
 								) : null}
-								<SelectPrimitive.ItemText className="glyphMenuItemLabel">
+								<SelectPrimitive.ItemText className="atlasMenuItemLabel">
 									{option.label}
 								</SelectPrimitive.ItemText>
-								<SelectPrimitive.ItemIndicator className="glyphMenuItemCheck">
+								<SelectPrimitive.ItemIndicator className="atlasMenuItemCheck">
 									<HugeiconsIcon icon={Tick02Icon} size={ROW_ICON_SIZE} strokeWidth={2.25} />
 								</SelectPrimitive.ItemIndicator>
 							</SelectPrimitive.Item>

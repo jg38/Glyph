@@ -332,7 +332,7 @@ export function useMarkdownDocumentSession({
 					const reloadLabel = "Reload";
 					const overwriteLabel = "Overwrite";
 					const choice = await showDialog(
-						"Glyph found a newer version of this note on disk. Reload that version, overwrite it with your edits, or cancel and keep editing.",
+						"Atlas found a newer version of this note on disk. Reload that version, overwrite it with your edits, or cancel and keep editing.",
 						{
 							title: "Note changed on disk",
 							kind: "warning",

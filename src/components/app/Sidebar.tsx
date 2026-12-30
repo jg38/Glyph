@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { memo } from "react";
 import { useUILayoutContext } from "../../contexts";
-import { LicenseStatusFooter } from "../licensing/LicenseStatusFooter";
 import { SidebarContent, type SidebarContentProps } from "./SidebarContent";
 import { SidebarHeader } from "./SidebarHeader";
 
@@ -44,7 +43,6 @@ export const Sidebar = memo(function Sidebar({ sidebarCollapsed, ...contentProps
 					>
 						<SidebarHeader />
 						<SidebarContent key={spaceKey} {...contentProps} />
-						<LicenseStatusFooter />
 					</m.div>
 				)}
 			</AnimatePresence>

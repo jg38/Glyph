@@ -3,10 +3,9 @@ import { Cancel01Icon, SearchIcon } from "@hugeicons/core-free-icons";
 import { type KeyboardEvent, type RefObject, memo } from "react";
 import { useTranslation } from "react-i18next";
 import { formatShortcutForPlatform } from "../../lib/shortcuts/platform";
-import type { Shortcut } from "../../lib/shortcuts/types";
+import { FOLIO_FILTER_SHORTCUT } from "../../lib/shortcuts";
 import { keepKeysOutOfFolioList } from "./folioListKeys";
 
-const FOLIO_FILTER_SHORTCUT = { key: "f", meta: true } as const satisfies Shortcut;
 const FOLIO_FILTER_SHORTCUT_LABEL = formatShortcutForPlatform(FOLIO_FILTER_SHORTCUT);
 
 export function isFolioFilterShortcut(event: KeyboardEvent): boolean {

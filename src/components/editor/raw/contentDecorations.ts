@@ -58,7 +58,7 @@ function addPatternDecorations(
 	}
 }
 
-export function addGlyphInlineDecorations(
+export function addAtlasInlineDecorations(
 	ranges: Range<Decoration>[],
 	view: EditorView,
 	lineFrom: number,

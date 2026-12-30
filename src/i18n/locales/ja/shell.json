@@ -4,6 +4,8 @@
 		"skipped": "これらのファイルを読み書きできませんでした。リンクを手動で更新する必要があるかもしれません:\n{{paths}}"
 	},
 	"sidebar": {
+		"showNotesList": "ノート一覧を表示",
+		"hideNotesList": "ノート一覧を非表示",
 		"collapse": "サイドバーを折りたたむ",
 		"expand": "サイドバーを展開",
 		"newNote": "新規ノート",
@@ -258,7 +260,7 @@
 			"description": "それぞれの変更先を選んでください。ノートはすぐに更新されます。",
 			"menuItem": "以前のステータスを変更…",
 			"settingsSection": "ノートのステータス",
-			"settingsDescription_other": "{{count}}件のノートが、Glyphで提供が終了したステータスを使用しています。",
+			"settingsDescription_other": "{{count}}件のノートが、Atlasで提供が終了したステータスを使用しています。",
 			"review": "確認…",
 			"noteCount_other": "{{count}}件のノート",
 			"becomes": "{{status}}の変更先",
@@ -373,7 +375,7 @@
 			"iconFailed": "タグアイコンを移動できませんでした",
 			"reasons": {
 				"unsafe_frontmatter": "プロパティの形式を安全に編集できません",
-				"tag_outside_editable_text": "別のプロパティなど、Glyphが書き換えられない場所にもタグがあります",
+				"tag_outside_editable_text": "別のプロパティなど、Atlasが書き換えられない場所にもタグがあります",
 				"changed_since_preview": "プレビュー後に変更されました",
 				"not_in_preview": "プレビュー後にタグが付けられました",
 				"io": "ノートの読み込みまたは書き込みができませんでした"
@@ -415,7 +417,7 @@
 	},
 	"deeplink": {
 		"openFailed": "リンクを開けませんでした",
-		"malformed": "この Glyph リンクは無効です。",
+		"malformed": "この Atlas リンクは無効です。",
 		"spaceNotFound": "そのスペースが見つかりませんでした。",
 		"noteNotFound": "そのノートが見つかりませんでした。",
 		"noteNotMarkdown": "このリンクは Markdown ノートを指していません。"
@@ -487,7 +489,7 @@
 			"back": "戻る",
 			"moveHere": "ここに移動",
 			"cancel": "キャンセル",
-			"openInGlyph": "Glyph で開く",
+			"openInAtlas": "Atlas で開く",
 			"dismiss": "閉じる"
 		},
 		"groups": {
@@ -661,7 +663,7 @@
 		"zoomLevel": "ズームレベル",
 		"resetDefaults": "デフォルトに戻す",
 		"largeGraphTitle": "大きな接続グラフ",
-		"largeGraphBody": "このスペースには {{count}} 件のノートがあります。グラフの構築に時間がかかり、Glyph の反応が遅くなることがあります。",
+		"largeGraphBody": "このスペースには {{count}} 件のノートがあります。グラフの構築に時間がかかり、Atlas の反応が遅くなることがあります。",
 		"largeGraphContinue": "続ける",
 		"legend": {
 			"aria": "凡例",
@@ -690,7 +692,7 @@
 	"canvas": {
 		"dropNote": "ノートをドロップしてキャンバスに追加",
 		"loadError": "キャンバスを開けませんでした: {{message}}",
-		"invalidAgentCanvas": "glyphCanvas ブロックに無効なノードまたはエッジがあります",
+		"invalidAgentCanvas": "atlasCanvas ブロックに無効なノードまたはエッジがあります",
 		"saveError": "キャンバスを保存できませんでした: {{message}}"
 	},
 	"tasks": {
@@ -941,8 +943,8 @@
 	"quickSearch": {
 		"title": "クイック検索",
 		"placeholder": "ノート、タグ、コレクションを検索…",
-		"noSpace": "検索するには Glyph でスペースを開いてください。",
-		"openFailed": "Glyph で開けませんでした: {{message}}",
+		"noSpace": "検索するには Atlas でスペースを開いてください。",
+		"openFailed": "Atlas で開けませんでした: {{message}}",
 		"hideFailed": "クイック検索を閉じられませんでした: {{message}}",
 		"noResults": "一致するノート、タグ、コレクションはありません。"
 	},
@@ -989,21 +991,38 @@
 		"resetToToday": "今日のクイックノートに戻す"
 	},
 	"gitSync": {
+		"setup": {
+			"scope": "{{branch}} の {{folder}} のみ同期",
+			"parent": "親リポジトリの origin と現在のブランチを使用します。履歴を別に保存し、作業中のブランチとステージング領域は変更しません。",
+			"saveFailed": "開いているノートをすべて保存できなかったため、同期を停止しました。",
+			"review": "{{total}} 件の変更、管理対象の .gitignore とブランチ履歴を送信しますか？ 最大 12 件のパスを表示します。",
+			"title": "Git の設定",
+			"description": "ノート専用のリポジトリを接続するか、空のフォルダにクローンします。",
+			"help": "新しいノートには空のリモートを使用してください。任意の作成者情報はこのリポジトリだけに適用されます。接続時にアクセスを確認し、必要に応じて Git を初期化します。同期時に対象ファイルとブランチ履歴が送信されます。",
+			"name": "作成者名",
+			"email": "メールアドレス",
+			"init": "ローカルで初期化",
+			"clone": "フォルダにクローン…",
+			"connect": "このスペースを接続",
+			"cloned": "{{path}} をスペースとして開いて接続してください。",
+			"safety": "両方で同じファイルを変更した場合は同期を停止します。Git で競合を解決してください。",
+			"auto": "手動同期の成功後、開いたときと指定した間隔で実行します。"
+		},
 		"commitTitle": "Git と同期",
 		"commitDescription": "この手動同期で作成されるローカルコミットに、必要に応じてメッセージを追加できます。",
-		"commitMessagePlaceholder": "任意。既定値は Glyph sync",
+		"commitMessagePlaceholder": "任意。既定値は Atlas sync",
 		"cancel": "キャンセル",
 		"interval": {
 			"label": "間隔",
-			"description": "Glyph が定期同期を実行する頻度です。",
+			"description": "Atlas が定期同期を実行する頻度です。",
 			"ariaLabel": "Git 同期の間隔",
 			"minutes_other": "{{count}} 分"
 		},
 		"conflict": {
 			"sectionTitle": "競合の解決",
-			"sectionDescription": "ローカルとリモートの変更が競合したときに Glyph が優先する側を選びます。",
+			"sectionDescription": "ローカルとリモートの変更が競合したときに Atlas が優先する側を選びます。",
 			"label": "ポリシー",
-			"description": "Glyph は競合を自動で解決します。",
+			"description": "Atlas は競合を自動で解決します。",
 			"ariaLabel": "競合ポリシー",
 			"options": {
 				"local_wins": "ローカルを優先",
@@ -1012,7 +1031,7 @@
 		},
 		"sync": "今すぐ同期",
 		"manualCommitMessages": "手動コミットメッセージ",
-		"manualCommitMessagesDescription": "手動同期のたびにメッセージを確認します。オフのときは「Glyph sync」を使用します。",
+		"manualCommitMessagesDescription": "手動同期のたびにメッセージを確認します。オフのときは「Atlas sync」を使用します。",
 		"resumeAutoSync": "自動同期を再開",
 		"remote": "リモート",
 		"actions": "操作"
@@ -1100,44 +1119,9 @@
 		"kindTask": "タスク",
 		"addsTaskTo": "{{path}} に追加",
 		"addTask": "タスクを追加",
-		"noSpace": "タスクを追加するには Glyph でスペースを開いてください。",
+		"noSpace": "タスクを追加するには Atlas でスペースを開いてください。",
 		"words_other": "{{count}} 語",
 		"characters_other": "{{count}} 文字"
-	},
-	"community": {
-		"eyebrow": "オープンソース · オープンに開発",
-		"title": "Glyph はコミュニティとともに成長します",
-		"description": "Glyph はオープンソースです。毎日の中で役立っているなら、応援の方法をそのままお見せします。",
-		"github": {
-			"title": "GitHub でスターを付ける",
-			"description": "スターがあると、より多くの人が Glyph を見つけられます。ワンクリックで完了。",
-			"cta": "リポジトリにスター",
-			"doneTitle": "ありがとうございます！",
-			"doneDescription": "Glyph が少し見つけやすくなりました。",
-			"doneCta": "GitHub をもう一度開く"
-		},
-		"discord": {
-			"title": "Discord に参加",
-			"description": "アイデアを共有し、質問し、次の機能に投票しましょう。",
-			"cta": "あいさつする",
-			"doneTitle": "ようこそ！",
-			"doneDescription": "あなたが作るものを楽しみにしています。",
-			"doneCta": "Discord をもう一度開く"
-		},
-		"later": "あとで",
-		"done": "完了",
-		"dontAskAgain": "今後表示しない",
-		"errors": {
-			"openFailed": "リンクを開けませんでした。",
-			"saveFailed": "選択を保存できませんでした。"
-		},
-		"howTo": {
-			"oneClick": "ワンクリックで完了。",
-			"thatsYou": "あなたです！",
-			"invitedTo": "参加の招待が届いています",
-			"accept": "招待を受ける",
-			"welcome": "ようこそ！ピザを持ってきてくれたかな？"
-		}
 	},
 	"pdf": {
 		"loadError": "PDFを開けませんでした: {{message}}",

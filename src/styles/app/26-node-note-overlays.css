@@ -245,14 +245,14 @@
 	--pele-font: var(--font-sans);
 	--pele-font-mono: var(--font-mono);
 	--pele-radius: var(--radius-sm);
-	--pele-series-1: var(--glyph-inline-color-blue);
-	--pele-series-2: var(--glyph-inline-color-orange);
-	--pele-series-3: var(--glyph-inline-color-green);
-	--pele-series-4: var(--glyph-inline-color-red);
-	--pele-series-5: var(--glyph-inline-color-purple);
-	--pele-series-6: var(--glyph-inline-color-yellow);
-	--pele-series-7: var(--glyph-inline-color-brown);
-	--pele-series-8: var(--glyph-inline-color-gray);
+	--pele-series-1: var(--atlas-inline-color-blue);
+	--pele-series-2: var(--atlas-inline-color-orange);
+	--pele-series-3: var(--atlas-inline-color-green);
+	--pele-series-4: var(--atlas-inline-color-red);
+	--pele-series-5: var(--atlas-inline-color-purple);
+	--pele-series-6: var(--atlas-inline-color-yellow);
+	--pele-series-7: var(--atlas-inline-color-brown);
+	--pele-series-8: var(--atlas-inline-color-gray);
 
 	position: absolute;
 	top: 0;
@@ -479,7 +479,7 @@
 	line-height: 1;
 }
 
-.slashCommandIcon[data-glyph] {
+.slashCommandIcon[data-atlas] {
 	font-size: var(--text-sm);
 	font-weight: var(--font-semibold);
 }

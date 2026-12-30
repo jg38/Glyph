@@ -13,8 +13,8 @@ import {
 	paneIdsInLayout,
 } from "./splitEditor";
 
-const LEGACY_ALL_DOCS_TAB_ID = "__glyph_all_docs__";
-const LEGACY_PINNED_DOCS_TAB_ID = "__glyph_pinned_docs__";
+const LEGACY_ALL_DOCS_TAB_ID = "__atlas_all_docs__";
+const LEGACY_PINNED_DOCS_TAB_ID = "__atlas_pinned_docs__";
 
 function normalizeSpecialTabTarget(target: string): string | null {
 	if (target === LEGACY_PINNED_DOCS_TAB_ID) return null;

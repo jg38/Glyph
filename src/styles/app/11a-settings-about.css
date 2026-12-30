@@ -114,8 +114,7 @@
 	background: color-mix(in srgb, var(--text-primary) 2.5%, var(--bg-secondary));
 }
 
-.aboutCredit,
-.aboutLink {
+.aboutCredit {
 	gap: 6px;
 	height: 28px;
 	padding: 0 8px;
@@ -125,8 +124,7 @@
 	font-weight: var(--font-medium);
 }
 
-.aboutCredit,
-.aboutLinkQuiet {
+.aboutCredit {
 	color: var(--text-tertiary);
 }
 
@@ -139,25 +137,10 @@
 	color: var(--text-primary);
 }
 
-.aboutLinks {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 2px;
-}
-
 .aboutCredit:hover,
-.aboutCredit[aria-expanded="true"],
-.aboutLink:hover {
+.aboutCredit[aria-expanded="true"] {
 	background: var(--bg-hover);
 	color: var(--text-primary);
-}
-
-.aboutLinksDivider {
-	width: 1px;
-	height: 16px;
-	margin: 0 6px;
-	background: var(--border-default);
 }
 
 @media (max-width: 760px) {

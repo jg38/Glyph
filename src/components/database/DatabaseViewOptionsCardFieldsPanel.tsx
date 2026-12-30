@@ -4,7 +4,7 @@ import type { PropertyChip } from "./DatabaseViewOptionsColumnsPanel";
 
 const CARD_FIELD_IDS = ["date", "task_progress", "status", "priority", "tags"] as const;
 const CARD_FIELD_ID_SET = new Set<string>(CARD_FIELD_IDS);
-const TITLE_ONLY_CARD_FIELDS = ["__glyph_title_only__"];
+const TITLE_ONLY_CARD_FIELDS = ["__atlas_title_only__"];
 
 function activeCardFields(fields: string[] | undefined): Set<string> {
 	return new Set(

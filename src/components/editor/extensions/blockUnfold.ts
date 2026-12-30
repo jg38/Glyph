@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "../../../lib/motionPreferences";
 import { changedRangesFromTransactions, visitNodesInRanges } from "./changedRanges";
 import { parseCalloutMarker } from "./calloutDecorations";
 
-const BLOCK_UNFOLD_KEY = new PluginKey<BlockUnfoldState>("glyph-block-unfold");
+const BLOCK_UNFOLD_KEY = new PluginKey<BlockUnfoldState>("atlas-block-unfold");
 const UNFOLD_SETTLE_MS = 600;
 const STRUCTURAL_NODE_NAMES = new Set(["table", "codeBlock", "blockMath"]);
 

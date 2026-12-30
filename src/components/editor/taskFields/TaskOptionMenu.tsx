@@ -87,7 +87,7 @@ export function TaskOptionMenu({ label, options, query, onSelect }: TaskOptionMe
 					id={optionId(index)}
 					role="option"
 					aria-selected={option.selected}
-					className="glyphMenuItem taskOptionMenuItem"
+					className="atlasMenuItem taskOptionMenuItem"
 					data-highlighted={index === activeIndex ? "" : undefined}
 					onMouseDown={(event) => event.preventDefault()}
 					onPointerMove={() => {
@@ -96,10 +96,10 @@ export function TaskOptionMenu({ label, options, query, onSelect }: TaskOptionMe
 					onClick={() => onSelect(option.id)}
 				>
 					{option.icon}
-					<span className="glyphMenuItemLabel">{option.label}</span>
+					<span className="atlasMenuItemLabel">{option.label}</span>
 					{option.hint ? <span className="taskOptionMenuHint">{option.hint}</span> : null}
 					{option.selected ? (
-						<HugeiconsIcon icon={Tick02Icon} size="var(--icon-sm)" className="glyphMenuItemCheck" />
+						<HugeiconsIcon icon={Tick02Icon} size="var(--icon-sm)" className="atlasMenuItemCheck" />
 					) : null}
 				</div>
 			))}

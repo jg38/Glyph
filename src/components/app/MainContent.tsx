@@ -183,7 +183,7 @@ export const MainContent = memo(function MainContent({
 	onOpenPeekedNote,
 }: MainContentProps) {
 	const { spacePath, onOpenSpace } = useSpace();
-	const { folioMode, zenMode } = useUILayoutContext();
+	const { zenMode } = useUILayoutContext();
 	const { aiEnabled, aiPanelOpen, setAiPanelOpen } = useAISidebarContext();
 	const { keepMounted: aiPanelKeepMounted } = useAiPanelSession();
 	const [infoSidebarWidth, setInfoSidebarWidth] = useState(340);
@@ -230,7 +230,7 @@ export const MainContent = memo(function MainContent({
 		handledDailyNoteSetupNoticeRequestRef.current = dailyNoteSetupNoticeRequest;
 		toast.info("Set a folder to use dated notes", {
 			id: DAILY_NOTES_SETUP_TOAST_ID,
-			description: "Glyph will create dated notes there.",
+			description: "Atlas will create dated notes there.",
 			duration: 7200,
 			action: {
 				label: "Open settings",
@@ -397,24 +397,20 @@ export const MainContent = memo(function MainContent({
 		<>
 			<main className="mainArea" data-right-sidebar-open={rightSidebarOpen ? "true" : undefined}>
 				<div className="canvasWrapper">
-					{folioMode ? (
-						<FolioWorkspace
-							activeTabPath={activeTabPath}
-							onOpenFile={onOpenFolioFile}
-							onOpenFileInNewTab={onOpenFolioFileInNewTab}
-							onNavigateBreadcrumbPath={onNavigateBreadcrumbPath}
-							onRenameFile={(path, nextName) => fileTree.onRenameDir(path, nextName, "file")}
-							onDeleteFile={(path) => fileTree.onDeletePath(path, "file")}
-							onNewFileInDir={fileTree.onNewFileInDir}
-							onCreateFromTemplateInDir={fileTree.onCreateFromTemplateInDir}
-							onRequestCreateFolder={fileTree.onRequestCreateFolder}
-							onDuplicateFile={fileTree.onDuplicateFile}
-						>
-							{editorCanvas}
-						</FolioWorkspace>
-					) : (
-						editorCanvas
-					)}
+					<FolioWorkspace
+						activeTabPath={activeTabPath}
+						onOpenFile={onOpenFolioFile}
+						onOpenFileInNewTab={onOpenFolioFileInNewTab}
+						onNavigateBreadcrumbPath={onNavigateBreadcrumbPath}
+						onRenameFile={(path, nextName) => fileTree.onRenameDir(path, nextName, "file")}
+						onDeleteFile={(path) => fileTree.onDeletePath(path, "file")}
+						onNewFileInDir={fileTree.onNewFileInDir}
+						onCreateFromTemplateInDir={fileTree.onCreateFromTemplateInDir}
+						onRequestCreateFolder={fileTree.onRequestCreateFolder}
+						onDuplicateFile={fileTree.onDuplicateFile}
+					>
+						{editorCanvas}
+					</FolioWorkspace>
 					{!zenMode && peekNotePath ? (
 						<Suspense fallback={null}>
 							<NoteSidePeek

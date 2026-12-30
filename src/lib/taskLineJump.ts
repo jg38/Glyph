@@ -5,7 +5,7 @@ export interface TaskLineJump {
 	byteOffset: number;
 }
 
-export const TASK_LINE_JUMP_EVENT = "glyph:task-line-jump";
+export const TASK_LINE_JUMP_EVENT = "atlas:task-line-jump";
 
 const TASK_LINE_PATTERN = /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]\[[^\]\n]\](?=[ \t]|$)/;
 const BULLET_TASK_LINE_PATTERN = /^[ \t]*[-*+][ \t]\[[^\]\n]\](?=[ \t]|$)/;

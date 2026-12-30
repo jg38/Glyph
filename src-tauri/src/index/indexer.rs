@@ -541,7 +541,7 @@ mod tests {
     impl TempSpace {
         pub(crate) fn new() -> Self {
             let root =
-                std::env::temp_dir().join(format!("glyph-indexer-test-{}", uuid::Uuid::new_v4()));
+                std::env::temp_dir().join(format!("atlas-indexer-test-{}", uuid::Uuid::new_v4()));
             std::fs::create_dir_all(&root).expect("temp space should be created");
             Self { root }
         }
@@ -563,7 +563,7 @@ mod tests {
         let temp_space = TempSpace::new();
         let root = temp_space.path();
         let index_root =
-            std::env::temp_dir().join(format!("glyph-indexer-index-root-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("atlas-indexer-index-root-{}", uuid::Uuid::new_v4()));
         paths::init_test_index_root(index_root);
         paths::register_space(root).expect("space should register");
 

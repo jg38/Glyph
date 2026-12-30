@@ -10,7 +10,10 @@ import {
 	setShortcutBinding,
 } from "../../lib/settings";
 import {
+	FOLIO_FILTER_SHORTCUT,
 	type Shortcut,
+	areShortcutsEqual,
+	isWorkspaceListAction,
 	isShortcutModifierKey,
 	normalizeShortcut,
 	shortcutFromKeyboardEvent,
@@ -147,6 +150,15 @@ export function ShortcutsSettingsPane() {
 			const validation = validateConfigurableShortcut(nextBinding);
 			if (!validation.valid) {
 				setError(validation.reason ?? tShortcuts("errors.invalid"));
+				return;
+			}
+			if (isWorkspaceListAction(actionId) && areShortcutsEqual(nextBinding, FOLIO_FILTER_SHORTCUT)) {
+				setError(
+					tShortcuts("errors.conflict", {
+						shortcut: formatShortcutForPlatform(nextBinding),
+						action: t("shell:folio.filter"),
+					}),
+				);
 				return;
 			}
 			const conflictId = findShortcutConflict(nextBinding, bindings as ShortcutBindings, actionId);

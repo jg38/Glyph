@@ -113,21 +113,21 @@
 }
 
 .homeFrame [data-color] {
-	--hue: var(--glyph-inline-color-gray);
+	--hue: var(--atlas-inline-color-gray);
 	--l: 0.69;
 }
 
 .homeFrame [data-color="brown"] {
-	--hue: var(--glyph-inline-color-brown);
+	--hue: var(--atlas-inline-color-brown);
 }
 
 .homeFrame [data-color="orange"] {
-	--hue: var(--glyph-inline-color-orange);
+	--hue: var(--atlas-inline-color-orange);
 	--l: 0.72;
 }
 
 .homeFrame [data-color="yellow"] {
-	--hue: var(--glyph-inline-color-yellow);
+	--hue: var(--atlas-inline-color-yellow);
 	--l: 0.79;
 }
 
@@ -136,19 +136,19 @@
 }
 
 .homeFrame [data-color="green"] {
-	--hue: var(--glyph-inline-color-green);
+	--hue: var(--atlas-inline-color-green);
 }
 
 .homeFrame [data-color="blue"] {
-	--hue: var(--glyph-inline-color-blue);
+	--hue: var(--atlas-inline-color-blue);
 }
 
 .homeFrame [data-color="purple"] {
-	--hue: var(--glyph-inline-color-purple);
+	--hue: var(--atlas-inline-color-purple);
 }
 
 .homeFrame [data-color="red"] {
-	--hue: var(--glyph-inline-color-red);
+	--hue: var(--atlas-inline-color-red);
 }
 
 .homeHeading {

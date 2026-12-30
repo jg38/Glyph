@@ -23,7 +23,7 @@ export function AiApiKeySection({
 	return (
 		<SettingsSection
 			title="API key"
-			description="Stored locally in the secure secret store used by Glyph."
+			description="Stored locally in the secure secret store used by Atlas."
 			aside={
 				<div className={`settingsPill ${toneForSecretConfigured(secretConfigured)}`}>
 					{secretConfigured == null ? "Unknown" : secretConfigured ? "Active" : "Missing"}

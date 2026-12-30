@@ -163,7 +163,7 @@ function TargetBreadcrumbEntryMenu({
 						onClick={() => onSelectTarget(todayQuickNoteTarget(todayQuickNotePath, todayLabel))}
 					>
 						<DropdownMenuItemIcon icon={StickyNote03Icon} />
-						<span className="glyphMenuItemLabel">{todayLabel}</span>
+						<span className="atlasMenuItemLabel">{todayLabel}</span>
 						{selectedTargetValue === QUICK_NOTE_TARGET_VALUE ? <DropdownMenuItemCheck /> : null}
 					</DropdownMenuItem>
 				) : null}

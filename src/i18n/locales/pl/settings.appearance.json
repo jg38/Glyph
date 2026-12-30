@@ -3,7 +3,7 @@
 		"sectionTitle": "Tryb",
 		"appearance": {
 			"label": "Tryb kolorów",
-			"description": "Dopasuj do systemu lub zablokuj program Glyph w trybie jasnym lub ciemnym.",
+			"description": "Dopasuj do systemu lub zablokuj program Atlas w trybie jasnym lub ciemnym.",
 			"ariaLabel": "Tryb motywu"
 		},
 		"modes": {
@@ -41,7 +41,7 @@
 		"sectionDescription": "Zaimportuj paletę JSON i używaj jej jak każdego wbudowanego motywu.",
 		"template": {
 			"label": "Szablon motywu",
-			"description": "Bazując na domyślnych jasnych i ciemnych kolorach Glyph, zmień kody szesnastkowe i nazwę.",
+			"description": "Bazując na domyślnych jasnych i ciemnych kolorach Atlas, zmień kody szesnastkowe i nazwę.",
 			"copy": "Kopiuj JSON",
 			"save": "Zapisz plik"
 		},
@@ -77,7 +77,7 @@
 			},
 			"default": {
 				"label": "Domyślny",
-				"description": "Zbalansowany wygląd programu Glyph."
+				"description": "Zbalansowany wygląd programu Atlas."
 			},
 			"round": {
 				"label": "Miękki",

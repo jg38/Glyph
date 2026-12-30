@@ -1,10 +1,10 @@
 {
 	"appIcon": {
 		"title": "Dock icon",
-		"description": "Choose the icon Glyph shows in the Dock while running.",
+		"description": "Choose the icon Atlas shows in the Dock while running.",
 		"default": "Automatic (Normal, Dev or Alpha)",
 		"blue-star": "Blue star",
-		"blue-glyph": "Blue Glyph",
+		"blue-atlas": "Blue Atlas",
 		"confetti-star": "Confetti star",
 		"blueprint": "Blueprint",
 		"loading": "Loading icons…",
@@ -17,7 +17,7 @@
 		"sectionTitle": "Mode",
 		"appearance": {
 			"label": "Color mode",
-			"description": "Follow your system or lock Glyph to light or dark mode.",
+			"description": "Follow your system or lock Atlas to light or dark mode.",
 			"ariaLabel": "Theme mode"
 		},
 		"modes": {
@@ -55,7 +55,7 @@
 		"sectionDescription": "Import a JSON palette and use it like any built-in theme.",
 		"template": {
 			"label": "Theme template",
-			"description": "Starts from Glyph's default light and dark colors, then edit the hex codes and the name.",
+			"description": "Starts from Atlas's default light and dark colors, then edit the hex codes and the name.",
 			"copy": "Copy JSON",
 			"save": "Save file"
 		},
@@ -91,7 +91,7 @@
 			},
 			"default": {
 				"label": "Default",
-				"description": "Glyph's balanced look."
+				"description": "Atlas's balanced look."
 			},
 			"round": {
 				"label": "Soft",

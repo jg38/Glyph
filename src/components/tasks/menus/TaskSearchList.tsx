@@ -28,7 +28,7 @@ export function searchItemIcon(icon: IconSvgElement) {
 		<HugeiconsIcon
 			icon={icon}
 			size="var(--icon-sm)"
-			className="glyphMenuItemIcon"
+			className="atlasMenuItemIcon"
 			aria-hidden="true"
 		/>
 	);
@@ -96,7 +96,7 @@ export function TaskSearchList({
 				}}
 				onKeyDown={handleKeyDown}
 			/>
-			<div className="glyphMenuSeparator" />
+			<div className="atlasMenuSeparator" />
 			<div
 				id={`${idPrefix}-listbox`}
 				className="tasksSearchListOptions"
@@ -111,15 +111,15 @@ export function TaskSearchList({
 						role="option"
 						tabIndex={-1}
 						aria-selected={item.selected ?? false}
-						className="glyphMenuItem"
+						className="atlasMenuItem"
 						data-highlighted={index === activeIndex ? "" : undefined}
 						onMouseMove={() => setActive(index)}
 						onMouseDown={(event) => event.preventDefault()}
 						onClick={() => choose(index)}
 					>
 						{item.icon}
-						<span className="glyphMenuItemLabel">{item.label}</span>
-						{item.detail ? <span className="glyphMenuItemTrailing">{item.detail}</span> : null}
+						<span className="atlasMenuItemLabel">{item.label}</span>
+						{item.detail ? <span className="atlasMenuItemTrailing">{item.detail}</span> : null}
 						{item.selected ? <DropdownMenuItemCheck /> : null}
 					</button>
 				))}
@@ -130,13 +130,13 @@ export function TaskSearchList({
 						role="option"
 						tabIndex={-1}
 						aria-selected={false}
-						className="glyphMenuItem"
+						className="atlasMenuItem"
 						data-highlighted={activeIndex === items.length ? "" : undefined}
 						onMouseMove={() => setActive(items.length)}
 						onMouseDown={(event) => event.preventDefault()}
 						onClick={create.onCreate}
 					>
-						<span className="glyphMenuItemLabel">{create.label}</span>
+						<span className="atlasMenuItemLabel">{create.label}</span>
 					</button>
 				) : null}
 				{total === 0 ? <p className="tasksSearchListEmpty">{emptyLabel}</p> : null}

@@ -9,7 +9,7 @@ import {
 import type { TaskPriority } from "../../../lib/tauri";
 import { TaskDatePicker } from "../../taskDatePicker/TaskDatePicker";
 import { TaskPriorityIcon } from "../../tasks/row/TaskPriorityIcon";
-import { TaskStatusGlyph } from "../../tasks/row/TaskStatusGlyph";
+import { TaskStatusSymbol } from "../../tasks/row/TaskStatusSymbol";
 import { Popover, PopoverContent } from "../../ui/shadcn/popover";
 import { type TaskOption, TaskOptionMenu } from "./TaskOptionMenu";
 import type { OpenTaskFieldMenu } from "./useTaskFieldMenu";
@@ -62,7 +62,7 @@ function TaskStatusMenu({
 	const options: TaskOption[] = TASK_STATUS_KINDS.map((kind) => ({
 		id: TASK_STATUS_CHAR[kind],
 		label: t(`taskFields.status.${kind}`),
-		icon: <TaskStatusGlyph status={kind} className="glyphMenuItemIcon" />,
+		icon: <TaskStatusSymbol status={kind} className="atlasMenuItemIcon" />,
 		hint: `[${TASK_STATUS_CHAR[kind]}]`,
 		selected: currentKind === kind,
 		keywords: [kind.replace("_", " "), TASK_STATUS_CHAR[kind]],

@@ -16,8 +16,8 @@ use tauri_plugin_store::StoreExt;
 use tracing_subscriber::layer::SubscriberExt;
 use tracing_subscriber::util::SubscriberInitExt;
 
-const LOG_FILE_NAME: &str = "glyph.log";
-const ROTATED_LOG_FILE_NAME: &str = "glyph.1.log";
+const LOG_FILE_NAME: &str = "atlas.log";
+const ROTATED_LOG_FILE_NAME: &str = "atlas.1.log";
 /// One active file plus one rotated file keeps total disk use near 10 MB,
 /// even when logging is left on indefinitely.
 const MAX_LOG_FILE_BYTES: u64 = 5 * 1024 * 1024;
@@ -53,7 +53,7 @@ impl Write for DiagnosticLogWriter {
 
 pub fn init_tracing() {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
-        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info,tauri=info,glyph_lib=info"));
+        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info,tauri=info,atlas_lib=info"));
 
     let _ = tracing_subscriber::registry()
         .with(filter)
@@ -126,7 +126,7 @@ pub(crate) fn sync_logging(app: &tauri::AppHandle) -> Result<bool, String> {
         drop(guard);
         ENABLED.store(true, Ordering::Release);
         tracing::info!(
-            "Diagnostic logging started (Glyph {}, {})",
+            "Diagnostic logging started (Atlas {}, {})",
             app.package_info().version,
             std::env::consts::ARCH
         );

@@ -93,7 +93,7 @@ impl std::fmt::Display for DeeplinkError {
 
 impl std::error::Error for DeeplinkError {}
 
-/// Parse a raw `glyph://…` URL into a typed action (ADR 013 allowlist only).
+/// Parse a raw `atlas-notes://…` URL into a typed action (ADR 013 allowlist only).
 pub fn parse_deeplink_url(raw: &str) -> Result<DeeplinkAction, DeeplinkError> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
@@ -101,7 +101,7 @@ pub fn parse_deeplink_url(raw: &str) -> Result<DeeplinkAction, DeeplinkError> {
     }
 
     let url = Url::parse(trimmed).map_err(|_| DeeplinkError::InvalidUrl)?;
-    if url.scheme() != "glyph" {
+    if url.scheme() != "atlas-notes" {
         return Err(DeeplinkError::WrongScheme);
     }
     if url.fragment().is_some() {
@@ -139,8 +139,8 @@ pub fn parse_deeplink_url(raw: &str) -> Result<DeeplinkAction, DeeplinkError> {
 }
 
 fn route_from_url(url: &Url) -> Result<String, DeeplinkError> {
-    // Canonical shape: glyph://open/note → host "open", path "/note"
-    // Also accept glyph:///open/note (empty host, path "/open/note").
+    // Canonical shape: atlas-notes://open/note → host "open", path "/note"
+    // Also accept atlas-notes:///open/note (empty host, path "/open/note").
     let host = url.host_str().unwrap_or("").trim().to_ascii_lowercase();
     let path = url.path().trim_matches('/');
     let path_lower = path.to_ascii_lowercase();
@@ -316,14 +316,14 @@ mod tests {
     fn parses_open_space_search_daily() {
         let space = abs_space();
         assert_eq!(
-            parse_deeplink_url(&format!("glyph://open/space?space={}", encode(&space))).unwrap(),
+            parse_deeplink_url(&format!("atlas-notes://open/space?space={}", encode(&space))).unwrap(),
             DeeplinkAction::OpenSpace {
                 space: space.clone()
             }
         );
         assert_eq!(
             parse_deeplink_url(&format!(
-                "glyph://search?space={}&q={}",
+                "atlas-notes://search?space={}&q={}",
                 encode(&space),
                 encode("hello world")
             ))
@@ -334,7 +334,7 @@ mod tests {
             }
         );
         assert_eq!(
-            parse_deeplink_url(&format!("glyph://open/daily-note?space={}", encode(&space)))
+            parse_deeplink_url(&format!("atlas-notes://open/daily-note?space={}", encode(&space)))
                 .unwrap(),
             DeeplinkAction::OpenDailyNote { space }
         );
@@ -343,7 +343,7 @@ mod tests {
     #[test]
     fn rejects_unknown_route_and_wrong_scheme() {
         assert_eq!(
-            parse_deeplink_url("glyph://open/calendar?space=/tmp"),
+            parse_deeplink_url("atlas-notes://open/calendar?space=/tmp"),
             Err(DeeplinkError::UnknownRoute)
         );
         assert_eq!(
@@ -355,12 +355,12 @@ mod tests {
     #[test]
     fn rejects_missing_and_extra_params() {
         assert!(matches!(
-            parse_deeplink_url("glyph://open/note?path=a.md"),
+            parse_deeplink_url("atlas-notes://open/note?path=a.md"),
             Err(DeeplinkError::MissingParam("space"))
         ));
         assert!(matches!(
             parse_deeplink_url(&format!(
-                "glyph://open/space?space={}&extra=1",
+                "atlas-notes://open/space?space={}&extra=1",
                 encode(&abs_space())
             )),
             Err(DeeplinkError::UnexpectedParam(_))
@@ -370,13 +370,13 @@ mod tests {
     #[test]
     fn rejects_relative_space_and_absolute_note_path() {
         assert!(matches!(
-            parse_deeplink_url("glyph://open/space?space=relative/vault"),
+            parse_deeplink_url("atlas-notes://open/space?space=relative/vault"),
             Err(DeeplinkError::InvalidSpacePath)
         ));
         let space = abs_space();
         assert!(matches!(
             parse_deeplink_url(&format!(
-                "glyph://open/note?space={}&path={}",
+                "atlas-notes://open/note?space={}&path={}",
                 encode(&space),
                 encode("/etc/passwd")
             )),
@@ -384,7 +384,7 @@ mod tests {
         ));
         assert!(matches!(
             parse_deeplink_url(&format!(
-                "glyph://open/note?space={}&path={}",
+                "atlas-notes://open/note?space={}&path={}",
                 encode(&space),
                 encode("../secret.md")
             )),
@@ -396,12 +396,12 @@ mod tests {
     fn rejects_fragments_and_duplicates() {
         let space = abs_space();
         assert_eq!(
-            parse_deeplink_url(&format!("glyph://open/space?space={}#frag", encode(&space))),
+            parse_deeplink_url(&format!("atlas-notes://open/space?space={}#frag", encode(&space))),
             Err(DeeplinkError::FragmentNotAllowed)
         );
         assert!(matches!(
             parse_deeplink_url(&format!(
-                "glyph://open/space?space={}&space={}",
+                "atlas-notes://open/space?space={}&space={}",
                 encode(&space),
                 encode(&space)
             )),
@@ -414,7 +414,7 @@ mod tests {
         let space = abs_space();
         let note = "notes/こんにちは world.md";
         let raw = format!(
-            "glyph://open/note?space={}&path={}",
+            "atlas-notes://open/note?space={}&path={}",
             encode(&space),
             encode(note)
         );
@@ -431,7 +431,7 @@ mod tests {
     #[test]
     fn empty_host_path_form_accepted() {
         let space = abs_space();
-        let raw = format!("glyph:///open/space?space={}", encode(&space));
+        let raw = format!("atlas-notes:///open/space?space={}", encode(&space));
         assert_eq!(
             parse_deeplink_url(&raw).unwrap(),
             DeeplinkAction::OpenSpace { space }

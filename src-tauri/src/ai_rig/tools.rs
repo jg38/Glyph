@@ -870,11 +870,11 @@ impl Tool for CreateCanvasTool {
             let document = json!({
                 "type": "excalidraw",
                 "version": 2,
-                "source": "glyph-agent",
+                "source": "atlas-agent",
                 "elements": [],
                 "appState": {},
                 "files": {},
-                "glyphCanvas": { "version": 1, "nodes": nodes, "edges": edges },
+                "atlasCanvas": { "version": 1, "nodes": nodes, "edges": edges },
             });
             let bytes = serde_json::to_vec_pretty(&document)
                 .map_err(|error| ToolError(error.to_string()))?;

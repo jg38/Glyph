@@ -6,7 +6,7 @@ export const EMPTY_EXCALIDRAW_DOCUMENT = `${JSON.stringify(
 	{
 		type: "excalidraw",
 		version: 2,
-		source: "glyph",
+		source: "atlas",
 		elements: [],
 		appState: { gridSize: null, viewBackgroundColor: "#ffffff" },
 		files: {},
@@ -21,8 +21,8 @@ export function excalidrawDocumentQueryKey(spacePath: string | null, relPath: st
 	return [...EXCALIDRAW_DOCUMENT_QUERY_ROOT, spacePath, relPath] as const;
 }
 
-interface GlyphNoteCardData {
-	kind: "glyph-note";
+interface AtlasNoteCardData {
+	kind: "atlas-note";
 	path: string;
 	version: 1;
 }
@@ -33,10 +33,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 export function notePathFromExcalidrawElement(element: ExcalidrawElement): string | null {
 	const customData: unknown = element.customData;
-	if (!isRecord(customData) || !isRecord(customData.glyph)) return null;
-	const glyph = customData.glyph;
-	if (glyph.kind !== "glyph-note" || typeof glyph.path !== "string") return null;
-	const path = normalizeRelPath(glyph.path);
+	if (!isRecord(customData) || !isRecord(customData.atlas)) return null;
+	const atlas = customData.atlas;
+	if (atlas.kind !== "atlas-note" || typeof atlas.path !== "string") return null;
+	const path = normalizeRelPath(atlas.path);
 	if (!path || path.split("/").includes("..") || !isMarkdownPath(path)) return null;
 	return path;
 }
@@ -44,7 +44,7 @@ export function notePathFromExcalidrawElement(element: ExcalidrawElement): strin
 export function noteCardSkeleton(path: string, x: number, y: number): ExcalidrawElementSkeleton {
 	const folder = parentDir(path);
 	const label = folder ? `${displayNameFromPath(path)}\n${folder}` : displayNameFromPath(path);
-	const glyph = { kind: "glyph-note", path, version: 1 } satisfies GlyphNoteCardData;
+	const atlas = { kind: "atlas-note", path, version: 1 } satisfies AtlasNoteCardData;
 	return {
 		type: "rectangle",
 		x,
@@ -57,7 +57,7 @@ export function noteCardSkeleton(path: string, x: number, y: number): Excalidraw
 		roughness: 1,
 		roundness: { type: 3 },
 		link: `/${encodeURI(path)}`,
-		customData: { glyph },
+		customData: { atlas },
 		label: {
 			text: label,
 			fontSize: 18,
@@ -122,10 +122,10 @@ function parseAgentCanvasEdge(value: unknown): AgentCanvasEdge | null {
 	return { from: value.from, to: value.to, label: value.label };
 }
 
-/** The file has a `glyphCanvas` block that Glyph cannot expand without dropping parts of it. */
+/** The file has a `atlasCanvas` block that Atlas cannot expand without dropping parts of it. */
 export class InvalidAgentCanvasError extends Error {
 	constructor() {
-		super("Invalid glyphCanvas data");
+		super("Invalid atlasCanvas data");
 		this.name = "InvalidAgentCanvasError";
 	}
 }
@@ -142,8 +142,8 @@ export function agentCanvasSkeletons(text: string): ExcalidrawElementSkeleton[] 
 	} catch {
 		return null;
 	}
-	if (!isRecord(parsed) || !("glyphCanvas" in parsed)) return null;
-	const canvas = parsed.glyphCanvas;
+	if (!isRecord(parsed) || !("atlasCanvas" in parsed)) return null;
+	const canvas = parsed.atlasCanvas;
 	if (
 		!isRecord(canvas) ||
 		canvas.version !== 1 ||
@@ -168,7 +168,7 @@ export function agentCanvasSkeletons(text: string): ExcalidrawElementSkeleton[] 
 
 	const nodeSkeletons = validNodes.map((node): ExcalidrawElementSkeleton => {
 		const noteData = node.notePath
-			? ({ kind: "glyph-note", path: node.notePath, version: 1 } satisfies GlyphNoteCardData)
+			? ({ kind: "atlas-note", path: node.notePath, version: 1 } satisfies AtlasNoteCardData)
 			: null;
 		return {
 			type: "rectangle",
@@ -182,7 +182,7 @@ export function agentCanvasSkeletons(text: string): ExcalidrawElementSkeleton[] 
 			strokeColor: noteData ? "#2563eb" : "#d97706",
 			roundness: { type: 3 },
 			link: node.notePath ? `/${encodeURI(node.notePath)}` : null,
-			customData: noteData ? { glyph: noteData } : undefined,
+			customData: noteData ? { atlas: noteData } : undefined,
 			label: { text: node.label, fontSize: 18, textAlign: "center", verticalAlign: "middle" },
 		};
 	});

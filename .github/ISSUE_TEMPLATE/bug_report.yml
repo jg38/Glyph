@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in Glyph
+description: Report a reproducible problem in Atlas
 title: "[Bug]: "
 labels:
   - bug
@@ -9,9 +9,9 @@ body:
       value: |
         Thanks for taking the time to file a bug.
 
-        Glyph is currently maintained as a macOS-first desktop app. Windows-specific reports are out of scope right now, and we are not accepting Windows support requests or Windows-focused fixes through GitHub Issues.
+        Atlas is currently maintained as a macOS-first desktop app. Windows-specific reports are out of scope right now, and we are not accepting Windows support requests or Windows-focused fixes through GitHub Issues.
 
-        Glyph has its own design and interaction model. A difference from another app is not, by itself, a bug; describe the unexpected behavior in Glyph and the result you expected.
+        Atlas has its own design and interaction model. A difference from another app is not, by itself, a bug; describe the unexpected behavior in Atlas and the result you expected.
 
   - type: checkboxes
     id: preflight
@@ -29,7 +29,7 @@ body:
     id: build_type
     attributes:
       label: Which build are you using?
-      description: This helps us separate official licensed builds from self-built community builds.
+      description: This helps us separate release builds from self-built community builds.
       options:
         - Official GitHub release build
         - Self-built community build
@@ -38,23 +38,10 @@ body:
     validations:
       required: true
 
-  - type: dropdown
-    id: license_state
-    attributes:
-      label: Licensing state
-      description: Pick the closest match for the build you are running.
-      options:
-        - Official build during 7-day trial
-        - Official build with active license
-        - Self-built community build
-        - Not sure
-    validations:
-      required: true
-
   - type: input
     id: version
     attributes:
-      label: Glyph version
+      label: Atlas version
       description: "Example: 0.1.10"
       placeholder: 0.1.10
     validations:
@@ -90,7 +77,6 @@ body:
         - Tasks
         - Database notes
         - AI
-        - Licensing
         - Settings
         - Search
         - Sync / file watching
@@ -115,7 +101,7 @@ body:
       label: Steps to reproduce
       description: Please include a minimal, reliable repro.
       placeholder: |
-        1. Open Glyph
+        1. Open Atlas
         2. Open note...
         3. Click...
         4. Observe...
@@ -153,5 +139,5 @@ body:
     id: attachments
     attributes:
       label: Logs, screenshots, or extra context
-      description: Paste anything useful here, but please do not include license keys, secrets, or personal data.
+      description: Paste anything useful here, but please do not include secrets, or personal data.
       render: shell

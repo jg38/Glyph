@@ -418,16 +418,6 @@ const editableDefinitions: readonly EditablePaletteSettingDefinition[] = [
 			}
 		},
 	},
-	{
-		id: "about-alpha-releases",
-		scope: "application",
-		control: "toggle",
-		read: (settings) => settings.ui.releaseChannel === "alpha",
-		write: async (value) => {
-			if (typeof value !== "boolean") invalidValue();
-			await DURABLE_SETTINGS.releaseChannel.write(value ? "alpha" : "stable");
-		},
-	},
 ];
 
 const settingsTabById = new Map(SETTINGS_SEARCH_ENTRIES.map(({ id, tab }) => [id, tab]));

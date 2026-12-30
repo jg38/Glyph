@@ -46,7 +46,7 @@ export interface CodeBlockPreviewWidgetContext {
 	openFocusedPreview: () => void;
 }
 
-export const OPEN_FOCUSED_CODE_BLOCK_PREVIEW = "glyph:open-code-block-preview";
+export const OPEN_FOCUSED_CODE_BLOCK_PREVIEW = "atlas:open-code-block-preview";
 
 export interface FocusedCodeBlockPreviewRequest {
 	pos: number;

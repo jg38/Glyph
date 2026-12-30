@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
-	"productName": "Glyph",
+	"productName": "Atlas",
 	"version": "0.9.9-alpha.6",
-	"identifier": "com.karatsidhu.glyph",
+	"identifier": "local.goel.atlas",
 	"build": {
 		"beforeDevCommand": "pnpm dev",
 		"devUrl": "http://localhost:1420",
@@ -16,7 +16,7 @@
 				"label": "main",
 				"create": false,
 				"visible": false,
-				"title": "Glyph",
+				"title": "Atlas",
 				"width": 1100,
 				"height": 720,
 				"minWidth": 680,
@@ -37,9 +37,9 @@
 	},
 	"bundle": {
 		"active": true,
-		"createUpdaterArtifacts": true,
+		"createUpdaterArtifacts": false,
 		"targets": "all",
-		"icon": ["icons/icon.icns"],
+		"icon": ["icons/atlas.icns", "icons/atlas.png"],
 		"fileAssociations": [
 			{
 				"ext": ["md", "markdown", "mdown"],
@@ -49,26 +49,16 @@
 				"mimeType": "text/markdown"
 			}
 		],
-		"macOS": {
-			"dmg": {
-				"background": "./icons/dmg-background.png"
-			},
-			"files": {
-				"Resources/Assets.car": "./icons/Assets.car"
-			}
+		"resources": {
+			"../LICENSE": "LICENSE"
 		}
 	},
 	"plugins": {
-		"updater": {
-			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUzMDlDQjRBQkM2ODYzMEMKUldRTVkyaThTc3NKNHpsV1pzbXpnMFZPSXFKdnhWU082eFpjYU1nVlRWZjhuRVpQZXl5ekF6cGoK",
-			"endpoints": [
-				"https://raw.githubusercontent.com/SidhuK/Glyph/update-manifests/stable/latest.json"
-			]
-		},
 		"deep-link": {
 			"desktop": {
-				"schemes": ["glyph"]
+				"schemes": ["atlas-notes"]
 			}
 		}
-	}
+	},
+	"mainBinaryName": "atlas"
 }

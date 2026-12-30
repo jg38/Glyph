@@ -48,10 +48,10 @@ export function HeadingPalettePicker({
 					/>
 				}
 			>
-				<span className="glyphSelectValue">
+				<span className="atlasSelectValue">
 					{t(`editor.colorfulHeadings.palette.options.${selected.id}`)}
 				</span>
-				<span className="glyphSelectChevron">
+				<span className="atlasSelectChevron">
 					<ChevronDown size="var(--icon-sm)" aria-hidden="true" />
 				</span>
 			</PopoverTrigger>

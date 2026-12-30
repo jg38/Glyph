@@ -202,7 +202,7 @@ button.databasesCollectionSwitcher {
 	white-space: nowrap;
 }
 
-/* Like the breadcrumb beside it, the glyph has no box at rest; focus gets the hover fill
+/* Like the breadcrumb beside it, the symbol has no box at rest; focus gets the hover fill
    instead of the global outline ring, which read as a bordered tile after the menu closed. */
 button.databasesCollectionSwitcher:is(:hover, :focus-visible, [data-popup-open]) {
 	border-color: transparent;

@@ -3,12 +3,12 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use crate::{glyph_paths, io_atomic};
+use crate::{atlas_paths, io_atomic};
 
 const AI_SECRETS_FILE: &str = "ai_secrets.json";
 
 fn secrets_path(space_root: &Path) -> Result<PathBuf, String> {
-    let dir = glyph_paths::ensure_glyph_app_dir(space_root)?;
+    let dir = atlas_paths::ensure_atlas_app_dir(space_root)?;
     Ok(dir.join(AI_SECRETS_FILE))
 }
 

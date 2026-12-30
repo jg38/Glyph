@@ -106,7 +106,7 @@
 	--ai-mode-accent: var(--ai-accent-create);
 }
 
-/* 8px inset plus each button's 8px padding puts the label and the icon glyphs on the body's
+/* 8px inset plus each button's 8px padding puts the label and the icon symbols on the body's
    16px column. */
 .aiPanelHeader {
 	display: flex;
@@ -407,7 +407,7 @@
 	white-space: nowrap;
 }
 
-/* Pulled out by the buttons' inset so the first glyph sits on the text column. */
+/* Pulled out by the buttons' inset so the first symbol sits on the text column. */
 .aiAssistantActions {
 	margin-top: 4px;
 	margin-left: -8px;

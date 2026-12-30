@@ -440,5 +440,5 @@ void Promise.all([initI18n().catch(() => undefined), loadWindowRoot()]).then(([,
 			});
 		});
 	}
-	for (const message of startupErrors) toast.error(message, { id: "glyph-space-error" });
+	for (const message of startupErrors) toast.error(message, { id: "atlas-space-error" });
 });

@@ -24,13 +24,6 @@ const FRONTEND_MENU_COMMAND_IDS = [
 	"open-ai-settings",
 	"open-shortcuts-settings",
 	"rerun-onboarding",
-	"open-glyph-website",
-	"open-glyph-changelog",
-	"open-glyph-privacy",
-	"open-glyph-terms",
-	"open-glyph-discord",
-	"open-glyph-github",
-	"open-glyph-x",
 ];
 
 describe("app command manifest", () => {

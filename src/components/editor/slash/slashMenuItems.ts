@@ -20,7 +20,7 @@ export interface SlashTone {
 
 export interface SlashCommandDef {
 	id: string;
-	/** A Hugeicon, or a short text glyph for swatch-style items. */
+	/** A Hugeicon, or a short text symbol for swatch-style items. */
 	icon: SlashIcon | string;
 	tone?: SlashTone;
 	keywords: string[];

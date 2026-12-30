@@ -3,7 +3,7 @@
 		"sectionTitle": "Modo",
 		"appearance": {
 			"label": "Modo de color",
-			"description": "Sigue el sistema o fija Glyph en modo claro u oscuro.",
+			"description": "Sigue el sistema o fija Atlas en modo claro u oscuro.",
 			"ariaLabel": "Modo del tema"
 		},
 		"modes": {
@@ -41,7 +41,7 @@
 		"sectionDescription": "Importa una paleta JSON y úsala como cualquier tema incluido.",
 		"template": {
 			"label": "Plantilla de tema",
-			"description": "Parte de los colores claros y oscuros predeterminados de Glyph, luego edita los códigos hex y el nombre.",
+			"description": "Parte de los colores claros y oscuros predeterminados de Atlas, luego edita los códigos hex y el nombre.",
 			"copy": "Copiar JSON",
 			"save": "Guardar archivo"
 		},
@@ -77,7 +77,7 @@
 			},
 			"default": {
 				"label": "Predeterminado",
-				"description": "El aspecto equilibrado de Glyph."
+				"description": "El aspecto equilibrado de Atlas."
 			},
 			"round": {
 				"label": "Suave",

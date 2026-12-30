@@ -138,8 +138,8 @@ export function AiConnectionPicker({ provider, onProviderChange }: AiConnectionP
 			>
 				<Popover open={providerMenuOpen} onOpenChange={setProviderMenuOpen}>
 					<PopoverTrigger render={<button type="button" className="settingsSelectTrigger" />}>
-						<span className="glyphSelectValue">{selectedProvider.label}</span>
-						<span className="glyphSelectChevron" aria-hidden="true">
+						<span className="atlasSelectValue">{selectedProvider.label}</span>
+						<span className="atlasSelectChevron" aria-hidden="true">
 							<ChevronDown size="var(--icon-sm)" />
 						</span>
 					</PopoverTrigger>

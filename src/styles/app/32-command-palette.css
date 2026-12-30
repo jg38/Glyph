@@ -40,7 +40,7 @@
 	display: flex;
 	align-items: center;
 	/* Input text, group labels and row icons share one 12px inset inside the 6px list gutter;
-	   the right side ends the save glyph on the row values' right edge. */
+	   the right side ends the save symbol on the row values' right edge. */
 	padding: 4px 10px 4px 6px;
 	border-bottom: 1px solid var(--border-light);
 }
@@ -81,7 +81,7 @@
 	padding: 0 12px;
 }
 
-.commandPaletteSearchGlyph {
+.commandPaletteSearchAtlas {
 	flex: none;
 	margin-right: 10px;
 	color: var(--text-tertiary);

@@ -5,7 +5,7 @@ export interface SearchJumpRequest {
 	targetPaneId: string;
 }
 
-export const SEARCH_JUMP_EVENT = "glyph:search-jump";
+export const SEARCH_JUMP_EVENT = "atlas:search-jump";
 
 let pending: SearchJumpRequest | null = null;
 

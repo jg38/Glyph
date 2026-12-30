@@ -7,7 +7,7 @@ import {
 	isEditorTextColor,
 } from "../textColors";
 
-const GLYPH_COLOR_BRIDGE_RE = /^\{\{glyph-color:([a-z]+)\}\}([\s\S]*?)\{\{\/glyph-color\}\}/i;
+const ATLAS_COLOR_BRIDGE_RE = /^\{\{atlas-color:([a-z]+)\}\}([\s\S]*?)\{\{\/atlas-color\}\}/i;
 
 declare module "@tiptap/core" {
 	interface Commands<ReturnType> {
@@ -18,8 +18,8 @@ declare module "@tiptap/core" {
 	}
 }
 
-function parseGlyphColorSpan(src: string) {
-	const match = src.match(GLYPH_COLOR_BRIDGE_RE);
+function parseAtlasColorSpan(src: string) {
+	const match = src.match(ATLAS_COLOR_BRIDGE_RE);
 	if (!match) return null;
 	const color = (match[1] ?? "").trim().toLowerCase();
 	if (!isEditorTextColor(color)) return null;
@@ -41,13 +41,13 @@ export const ColoredText = MarkExtension.create({
 				default: null,
 				parseHTML: (element) => {
 					if (!(element instanceof HTMLElement)) return null;
-					return element.getAttribute("data-glyph-color")?.trim() ?? null;
+					return element.getAttribute("data-atlas-color")?.trim() ?? null;
 				},
 				renderHTML: (attributes) => {
 					const color = attributes.color;
 					if (!color || !isEditorTextColor(color)) return {};
 					return {
-						"data-glyph-color": color,
+						"data-atlas-color": color,
 						style: getEditorTextColorStyle(color),
 					};
 				},
@@ -57,10 +57,10 @@ export const ColoredText = MarkExtension.create({
 	parseHTML() {
 		return [
 			{
-				tag: "span[data-glyph-color]",
+				tag: "span[data-atlas-color]",
 				getAttrs: (element) => {
 					if (!(element instanceof HTMLElement)) return false;
-					const color = element.getAttribute("data-glyph-color")?.trim() ?? "";
+					const color = element.getAttribute("data-atlas-color")?.trim() ?? "";
 					if (!isEditorTextColor(color)) return false;
 					return { color };
 				},
@@ -78,7 +78,7 @@ export const ColoredText = MarkExtension.create({
 		return `${getEditorTextColorBridgeOpenToken(color)}${helpers.renderChildren(node)}${EDITOR_TEXT_COLOR_BRIDGE_CLOSE_TOKEN}`;
 	},
 	parseMarkdown(token, helpers) {
-		const parsed = parseGlyphColorSpan((token.raw ?? token.text ?? "").toString());
+		const parsed = parseAtlasColorSpan((token.raw ?? token.text ?? "").toString());
 		if (!parsed) {
 			return helpers.createTextNode((token.text ?? token.raw ?? "").toString());
 		}
@@ -90,10 +90,10 @@ export const ColoredText = MarkExtension.create({
 		name: "coloredText",
 		level: "inline",
 		start(src: string) {
-			return src.indexOf("{{glyph-color:");
+			return src.indexOf("{{atlas-color:");
 		},
 		tokenize(src, _tokens, helper) {
-			const match = src.match(GLYPH_COLOR_BRIDGE_RE);
+			const match = src.match(ATLAS_COLOR_BRIDGE_RE);
 			if (!match) return undefined;
 			const color = (match[1] ?? "").trim().toLowerCase();
 			if (!isEditorTextColor(color)) return undefined;

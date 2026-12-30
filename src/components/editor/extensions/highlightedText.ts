@@ -11,8 +11,8 @@ import {
 	isEditorTextHighlight,
 } from "../textHighlights";
 
-const GLYPH_HIGHLIGHT_BRIDGE_RE =
-	/^\{\{glyph-highlight:([a-z]+)\}\}([\s\S]*?)\{\{\/glyph-highlight\}\}/i;
+const ATLAS_HIGHLIGHT_BRIDGE_RE =
+	/^\{\{atlas-highlight:([a-z]+)\}\}([\s\S]*?)\{\{\/atlas-highlight\}\}/i;
 
 declare module "@tiptap/core" {
 	interface Commands<ReturnType> {
@@ -23,12 +23,12 @@ declare module "@tiptap/core" {
 	}
 }
 
-function parseGlyphHighlightMark(src: string) {
+function parseAtlasHighlightMark(src: string) {
 	const equalsMatch = src.match(EQUALS_HIGHLIGHT_RE);
 	if (equalsMatch) {
 		return { raw: equalsMatch[0], color: EQUALS_HIGHLIGHT_COLOR, text: equalsMatch[1] ?? "" };
 	}
-	const match = src.match(GLYPH_HIGHLIGHT_BRIDGE_RE);
+	const match = src.match(ATLAS_HIGHLIGHT_BRIDGE_RE);
 	if (!match) return null;
 	const color = (match[1] ?? "").trim().toLowerCase();
 	if (!isEditorTextHighlight(color)) return null;
@@ -40,7 +40,7 @@ function parseGlyphHighlightMark(src: string) {
 }
 
 function nextHighlightStart(src: string): number {
-	const starts = [src.indexOf("{{glyph-highlight:"), src.indexOf("==")].filter(
+	const starts = [src.indexOf("{{atlas-highlight:"), src.indexOf("==")].filter(
 		(index) => index >= 0,
 	);
 	return starts.length > 0 ? Math.min(...starts) : -1;
@@ -58,13 +58,13 @@ export const HighlightedText = MarkExtension.create({
 				default: null,
 				parseHTML: (element) => {
 					if (!(element instanceof HTMLElement)) return null;
-					return element.getAttribute("data-glyph-highlight")?.trim() ?? null;
+					return element.getAttribute("data-atlas-highlight")?.trim() ?? null;
 				},
 				renderHTML: (attributes) => {
 					const color = attributes.color;
 					if (!color || !isEditorTextHighlight(color)) return {};
 					return {
-						"data-glyph-highlight": color,
+						"data-atlas-highlight": color,
 						style: getEditorTextHighlightStyle(color),
 					};
 				},
@@ -74,10 +74,10 @@ export const HighlightedText = MarkExtension.create({
 	parseHTML() {
 		return [
 			{
-				tag: "mark[data-glyph-highlight]",
+				tag: "mark[data-atlas-highlight]",
 				getAttrs: (element) => {
 					if (!(element instanceof HTMLElement)) return false;
-					const color = element.getAttribute("data-glyph-highlight")?.trim() ?? "";
+					const color = element.getAttribute("data-atlas-highlight")?.trim() ?? "";
 					if (!isEditorTextHighlight(color)) return false;
 					return { color };
 				},
@@ -95,7 +95,7 @@ export const HighlightedText = MarkExtension.create({
 		return `${getEditorTextHighlightBridgeOpenToken(color)}${helpers.renderChildren(node)}${EDITOR_TEXT_HIGHLIGHT_BRIDGE_CLOSE_TOKEN}`;
 	},
 	parseMarkdown(token, helpers) {
-		const parsed = parseGlyphHighlightMark((token.raw ?? token.text ?? "").toString());
+		const parsed = parseAtlasHighlightMark((token.raw ?? token.text ?? "").toString());
 		if (!parsed) {
 			return helpers.createTextNode((token.text ?? token.raw ?? "").toString());
 		}
@@ -108,7 +108,7 @@ export const HighlightedText = MarkExtension.create({
 		level: "inline",
 		start: nextHighlightStart,
 		tokenize(src, _tokens, helper) {
-			const parsed = parseGlyphHighlightMark(src);
+			const parsed = parseAtlasHighlightMark(src);
 			if (!parsed) return undefined;
 			return {
 				type: "highlightedText",

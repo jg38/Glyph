@@ -32,12 +32,12 @@ export const HtmlCommentInline = Node.create({
 		return { raw: { default: "" } };
 	},
 	parseHTML() {
-		return [{ tag: "span[data-glyph-html-comment]", getAttrs: commentAttrsFromElement }];
+		return [{ tag: "span[data-atlas-html-comment]", getAttrs: commentAttrsFromElement }];
 	},
 	renderHTML({ node }) {
 		return [
 			"span",
-			{ "data-glyph-html-comment": "", class: "htmlComment" },
+			{ "data-atlas-html-comment": "", class: "htmlComment" },
 			commentRaw(node.attrs.raw),
 		];
 	},
@@ -66,12 +66,12 @@ export const HtmlCommentBlock = HtmlCommentInline.extend({
 	group: "block",
 	inline: false,
 	parseHTML() {
-		return [{ tag: "div[data-glyph-html-comment]", getAttrs: commentAttrsFromElement }];
+		return [{ tag: "div[data-atlas-html-comment]", getAttrs: commentAttrsFromElement }];
 	},
 	renderHTML({ node }) {
 		return [
 			"div",
-			{ "data-glyph-html-comment": "", class: "htmlComment" },
+			{ "data-atlas-html-comment": "", class: "htmlComment" },
 			commentRaw(node.attrs.raw),
 		];
 	},

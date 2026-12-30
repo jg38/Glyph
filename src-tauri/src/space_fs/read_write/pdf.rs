@@ -10,8 +10,8 @@ use crate::{io_atomic, paths, space::SpaceState};
 use super::super::helpers::{deny_hidden_rel_path, etag_for, file_mtime_ms};
 use super::super::types::TextFileWriteResult;
 
-const PATH_HEADER: &str = "x-glyph-path";
-const BASE_ETAG_HEADER: &str = "x-glyph-base-etag";
+const PATH_HEADER: &str = "x-atlas-path";
+const BASE_ETAG_HEADER: &str = "x-atlas-base-etag";
 
 fn checked_pdf_rel(path: &str) -> Result<PathBuf, String> {
     let rel = PathBuf::from(path);

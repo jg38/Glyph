@@ -74,7 +74,7 @@ export function NoteSidePeek({ relPath, onClose, onOpen }: NoteSidePeekProps) {
 		>
 			<header className="noteSidePeekHeader">
 				<div className="noteSidePeekIdentity">
-					<span className="noteSidePeekGlyph" aria-hidden="true">
+					<span className="noteSidePeekAtlas" aria-hidden="true">
 						<HugeiconsIcon icon={NoteIcon} size={16} />
 					</span>
 					<div className="noteSidePeekCopy">

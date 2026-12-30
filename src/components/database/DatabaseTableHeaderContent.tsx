@@ -42,7 +42,7 @@ export function DatabaseTableHeaderContent({
 	const { t } = useTranslation("shell");
 	const label = databaseColumnLabel(column);
 	if (isStatusColumn(column)) {
-		// The status slot has no room for a label: a neutral status glyph names the column.
+		// The status slot has no room for a label: a neutral status symbol names the column.
 		const statusName = label.toLowerCase() === "status" ? t("collections.statusLabel") : label;
 		return (
 			<button

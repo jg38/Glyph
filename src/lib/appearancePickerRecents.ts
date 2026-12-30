@@ -1,4 +1,4 @@
-const RECENT_ICONS_STORAGE_KEY = "glyph.appearancePicker.recentIcons";
+const RECENT_ICONS_STORAGE_KEY = "atlas.appearancePicker.recentIcons";
 const RECENT_ICONS_LIMIT = 16;
 
 export function readRecentIconIds(): string[] {

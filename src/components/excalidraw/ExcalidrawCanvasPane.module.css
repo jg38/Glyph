@@ -8,7 +8,7 @@
 	overflow: hidden;
 }
 
-/* Excalidraw's own violet, Assistant font and three-layer island shadow become Glyph's
+/* Excalidraw's own violet, Assistant font and three-layer island shadow become Atlas's
    accent, font and floating-toolbar surface, so the toolbar reads like the editor ribbon.
    The dark selector matches Excalidraw's `.excalidraw.theme--dark` so ours still wins. */
 .root :global(.excalidraw),

@@ -10,17 +10,13 @@
 		"closeAriaLabel": "Close settings",
 		"searchEmpty": "No matching settings",
 		"searchResults_one": "{{count}} result for “{{query}}”",
-		"searchResults_other": "{{count}} results for “{{query}}”",
-		"sendFeedback": "Send feedback",
-		"buyLicense": "Buy official license"
+		"searchResults_other": "{{count}} results for “{{query}}”"
 	},
 	"about": {
 		"developer": {
-			"madeBy": "Made by",
+			"madeBy": "Original project by",
 			"eyebrow": "Meet the developer",
-			"bio": "By day, Karat is a biomedical and research scientist. His research has taken him to places like Texas A&M University and the University of Vermont. He writes software for the fun of solving his own problems, and Glyph is one of those tools.",
-			"github": "GitHub",
-			"twitter": "X / Twitter"
+			"bio": "By day, Karat is a biomedical and research scientist. His research has taken him to places like Texas A&M University and the University of Vermont. He writes software for the fun of solving his own problems, including the original app that Atlas is based on."
 		},
 		"developerMode": {
 			"sectionTitle": "Advanced",
@@ -32,81 +28,26 @@
 			"first": "Notes that outlast the app",
 			"second": "you wrote them in."
 		},
-		"links": {
-			"ariaLabel": "About links",
-			"website": "Website",
-			"terms": "Terms",
-			"privacy": "Privacy"
-		},
 		"errors": {
-			"loadInfoFailed": "Couldn't load app info.",
-			"checkFailed": "Couldn't check for updates.",
-			"saveChannelFailed": "Couldn't save the release channel."
-		},
-		"updates": {
-			"sectionTitle": "Updates",
-			"descriptionLoading": "Checking whether this build can use automatic updates.",
-			"descriptionUnknown": "Glyph could not determine whether this build can use automatic updates.",
-			"descriptionAuto": "Check for new releases and install them without leaving Glyph.",
-			"descriptionManual": "Community builds are updated manually.",
-			"upToDate": "You're already on the latest version.",
-			"ready": "v{{version}} is downloaded and ready. Click the update button to install it.",
-			"licenseStatus": {
-				"label": "License status",
-				"description": "Glyph could not verify the current license state in this window, so update actions are unavailable right now.",
-				"unknown": "Unknown license status"
-			},
-			"appUpdates": {
-				"label": "App updates",
-				"description": "Checks immediately and downloads the latest published version in the background. Installation only happens when you choose it.",
-				"check": "Check for updates",
-				"checking": "Checking…",
-				"install": "Install update",
-				"installVersion": "Install {{version}}"
-			},
-			"alpha": {
-				"label": "Alpha releases",
-				"description": "Get early access to alpha builds. These may be unstable, so only turn this on if you’re comfortable testing unfinished releases."
-			},
-			"communityBuild": {
-				"label": "Community build",
-				"description": "You’re using the community, open source version of Glyph. Buy an official license to support Glyph’s development and get the latest updates automatically."
-			},
-			"status": {
-				"label": "Status",
-				"description": "Latest updater activity from this window."
-			},
-			"changelog": {
-				"label": "Changelog",
-				"description": "Open the published Glyph changelog in your browser.",
-				"view": "View changelog"
-			}
+			"loadInfoFailed": "Couldn't load app info."
 		},
 		"devBadge": "DEV",
 		"copyVersion": "Copy version",
 		"versionCopied": "Version copied",
-		"copyVersionFailed": "Couldn't copy the version",
-		"community": {
-			"sectionTitle": "Community",
-			"description": "Glyph is open source. Every star and every voice on Discord helps it grow.",
-			"invite": {
-				"label": "Community invitation",
-				"description": "Occasionally invite me to star Glyph and join the Discord. Never more than twice."
-			}
-		}
+		"copyVersionFailed": "Couldn't copy the version"
 	},
 	"developer": {
 		"diagnostics": {
 			"title": "Diagnostics",
-			"description": "Record what Glyph is doing so you can send the logs along with a bug report. Logs stay on this Mac. Glyph never sends them anywhere.",
+			"description": "Record what Atlas is doing so you can send the logs along with a bug report. Logs stay on this Mac. Atlas never sends them anywhere.",
 			"logging": {
 				"label": "Diagnostic logging",
-				"description": "Records app events, errors, and crashes while you reproduce a problem. Glyph keeps about 10 MB and deletes the oldest lines first. Turn it off when you're done.",
+				"description": "Records app events, errors, and crashes while you reproduce a problem. Atlas keeps about 10 MB and deletes the oldest lines first. Turn it off when you're done.",
 				"ariaLabel": "Diagnostic logging"
 			},
 			"export": {
 				"label": "Export logs",
-				"description": "Saves a zip with the logs, recent Glyph crash reports from macOS, and your Glyph and macOS versions. Logs can include file and folder names from your space, so look them over before you send them. Your home folder appears as ~.",
+				"description": "Saves a zip with the logs, recent Atlas crash reports from macOS, and your Atlas and macOS versions. Logs can include file and folder names from your space, so look them over before you send them. Your home folder appears as ~.",
 				"action": "Export logs…",
 				"exporting": "Exporting…",
 				"dialogTitle": "Export diagnostic logs"
@@ -165,7 +106,7 @@
 		"confirm": {
 			"title_one": "Move 1 attachment to the Trash?",
 			"title_other": "Move {{count}} attachments to the Trash?",
-			"description": "This frees {{size}}. Glyph checks again first and keeps any file a note links to now. You can put files back from the Trash in Finder.",
+			"description": "This frees {{size}}. Atlas checks again first and keeps any file a note links to now. You can put files back from the Trash in Finder.",
 			"more_one": "and 1 more",
 			"more_other": "and {{count}} more",
 			"cancel": "Cancel",
@@ -210,8 +151,7 @@
 	},
 	"language": {
 		"label": "Language",
-		"ariaLabel": "Language",
-		"communityNotice": "Translations are community-contributed and may be incomplete. Questions or improvements? <discord>Join Discord</discord>."
+		"ariaLabel": "Language"
 	},
 	"region": {
 		"sectionTitle": "Language & region"
@@ -233,7 +173,7 @@
 	},
 	"experimental": {
 		"sectionTitle": "Features",
-		"sectionDescription": "Experimental features that are not fully fleshed out. A later version of Glyph may change or remove them.",
+		"sectionDescription": "Experimental features that are not fully fleshed out. A later version of Atlas may change or remove them.",
 		"noteSidePeek": {
 			"label": "Note peek",
 			"description": "Wiki links and All Notes open as a Peek over the current tab instead of replacing it. Expand the Peek to go to that note, or close it to stay where you were. The file tree and command palette still open tabs.",
@@ -402,43 +342,6 @@
 			"clear": "Clear template folder",
 			"found_one": "{{count}} template found",
 			"found_other": "{{count}} templates found"
-		}
-	},
-	"license": {
-		"sectionTitle": "License",
-		"trialStatus": {
-			"label": "Trial status",
-			"description": "Remaining time on the current trial for this device."
-		},
-		"activated": "Activated",
-		"licenseKey": "License key",
-		"storedLocally": "Stored locally",
-		"officialBuild": {
-			"label": "Official build",
-			"description": "Thanks for downloading and building Glyph yourself. Community builds don't include automatic updates. To get the latest version, download the source again and rebuild, or get the official licensed build to support Glyph and unlock automatic updates."
-		},
-		"buyOfficial": "Buy official license",
-		"activate": {
-			"label": "Activate Glyph",
-			"description": "Enter your license key to unlock Glyph permanently on this device.",
-			"action": "Activate",
-			"verifying": "Verifying…",
-			"buy": "Buy"
-		},
-		"help": {
-			"label": "Help",
-			"description": "Questions about licensing, lost keys, or purchase issues.",
-			"openSupport": "Open support",
-			"removeActivation": "Remove local activation"
-		},
-		"errors": {
-			"keyRequired": "Enter a license key.",
-			"activateFailed": "Couldn't activate the license.",
-			"removeFailed": "Couldn't remove the local activation."
-		},
-		"messages": {
-			"activated": "License activated.",
-			"removed": "Local activation removed."
 		}
 	},
 	"shortcuts": {

@@ -62,7 +62,7 @@ export function QuickAddPriorityChip({
 					{PRIORITY_MENU_VALUES.map((value) => (
 						<DropdownMenuItem key={value ?? "none"} onClick={() => onChange(value)}>
 							<TaskPriorityIcon priority={value} />
-							<span className="glyphMenuItemLabel">{t(priorityLabelKey(value))}</span>
+							<span className="atlasMenuItemLabel">{t(priorityLabelKey(value))}</span>
 							{priorityLevel(value) === level ? <DropdownMenuItemCheck /> : null}
 						</DropdownMenuItem>
 					))}

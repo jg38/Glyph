@@ -4,6 +4,8 @@
 		"skipped": "Não foi possível ler ou gravar estes arquivos. Talvez seja preciso atualizar os links manualmente:\n{{paths}}"
 	},
 	"sidebar": {
+		"showNotesList": "Mostrar lista de notas",
+		"hideNotesList": "Ocultar lista de notas",
 		"collapse": "Recolher barra lateral",
 		"expand": "Expandir barra lateral",
 		"newNote": "Nova nota",
@@ -254,8 +256,8 @@
 			"description": "Escolha no que cada um se transforma. Suas notas são atualizadas na hora.",
 			"menuItem": "Alterar status antigos…",
 			"settingsSection": "Status das notas",
-			"settingsDescription_one": "{{count}} nota usa um status que o Glyph não oferece mais.",
-			"settingsDescription_other": "{{count}} notas usam status que o Glyph não oferece mais.",
+			"settingsDescription_one": "{{count}} nota usa um status que o Atlas não oferece mais.",
+			"settingsDescription_other": "{{count}} notas usam status que o Atlas não oferece mais.",
 			"review": "Revisar…",
 			"noteCount_one": "{{count}} nota",
 			"noteCount_other": "{{count}} notas",
@@ -371,7 +373,7 @@
 			"iconFailed": "Não foi possível mover o ícone da tag",
 			"reasons": {
 				"unsafe_frontmatter": "As propriedades usam um formato que não pode ser editado com segurança",
-				"tag_outside_editable_text": "A tag também aparece onde o Glyph não consegue reescrevê-la, como em outra propriedade",
+				"tag_outside_editable_text": "A tag também aparece onde o Atlas não consegue reescrevê-la, como em outra propriedade",
 				"changed_since_preview": "Alterada desde a prévia",
 				"not_in_preview": "Marcada depois da prévia",
 				"io": "Não foi possível ler ou gravar a nota"
@@ -412,7 +414,7 @@
 	},
 	"deeplink": {
 		"openFailed": "Não foi possível abrir o link",
-		"malformed": "Este link do Glyph não é válido.",
+		"malformed": "Este link do Atlas não é válido.",
 		"spaceNotFound": "Esse espaço não foi encontrado.",
 		"noteNotFound": "Essa nota não foi encontrada.",
 		"noteNotMarkdown": "Esse link não aponta para uma nota Markdown."
@@ -486,7 +488,7 @@
 			"back": "Voltar",
 			"moveHere": "Mover para cá",
 			"cancel": "Cancelar",
-			"openInGlyph": "Abrir no Glyph",
+			"openInAtlas": "Abrir no Atlas",
 			"dismiss": "Dispensar"
 		},
 		"groups": {
@@ -661,7 +663,7 @@
 		"zoomLevel": "Nível de zoom",
 		"resetDefaults": "Restaurar padrões",
 		"largeGraphTitle": "Grafo de conexões grande",
-		"largeGraphBody": "Este espaço contém {{count}} notas. Montar o grafo completo pode demorar e deixar o Glyph menos responsivo.",
+		"largeGraphBody": "Este espaço contém {{count}} notas. Montar o grafo completo pode demorar e deixar o Atlas menos responsivo.",
 		"largeGraphContinue": "Continuar",
 		"legend": {
 			"aria": "Legenda",
@@ -693,7 +695,7 @@
 	"canvas": {
 		"dropNote": "Solte a nota para adicioná-la à tela",
 		"loadError": "Não foi possível abrir a tela: {{message}}",
-		"invalidAgentCanvas": "o bloco glyphCanvas tem um nó ou uma conexão inválidos",
+		"invalidAgentCanvas": "o bloco atlasCanvas tem um nó ou uma conexão inválidos",
 		"saveError": "Não foi possível salvar a tela: {{message}}"
 	},
 	"tasks": {
@@ -940,8 +942,8 @@
 	"quickSearch": {
 		"title": "Busca rápida",
 		"placeholder": "Pesquise notas, tags e coleções…",
-		"noSpace": "Abra um espaço no Glyph para pesquisá-lo.",
-		"openFailed": "Não foi possível abrir no Glyph: {{message}}",
+		"noSpace": "Abra um espaço no Atlas para pesquisá-lo.",
+		"openFailed": "Não foi possível abrir no Atlas: {{message}}",
 		"hideFailed": "Não foi possível fechar a busca rápida: {{message}}",
 		"noResults": "Nenhuma nota, tag ou coleção corresponde."
 	},
@@ -989,22 +991,39 @@
 		"resetToToday": "Voltar para a nota rápida de hoje"
 	},
 	"gitSync": {
+		"setup": {
+			"scope": "Sincronizar apenas {{folder}} em {{branch}}",
+			"parent": "Usa origin e a branch ativa do repositório pai. O Atlas mantém uma cópia privada do histórico e preserva a branch e a área de preparação.",
+			"saveFailed": "Não foi possível salvar todas as notas. Sincronização interrompida.",
+			"review": "Publicar {{total}} alterações, o arquivo .gitignore e o histórico da branch? São exibidos até 12 caminhos.",
+			"title": "Configurar Git",
+			"description": "Conecte um repositório de notas ou clone em uma pasta vazia.",
+			"help": "Use um remoto vazio para novas notas. Os dados opcionais do autor valem apenas aqui. A conexão verifica o acesso e inicializa o Git se preciso. A sincronização publica os arquivos incluídos e o histórico da branch.",
+			"name": "Nome do autor",
+			"email": "E-mail do autor",
+			"init": "Inicializar localmente",
+			"clone": "Clonar em pasta…",
+			"connect": "Conectar espaço",
+			"cloned": "Abra {{path}} como espaço para conectá-lo.",
+			"safety": "Se ambos alterarem o mesmo arquivo, a sincronização para. Resolva o conflito no Git.",
+			"auto": "Após a primeira sincronização manual bem-sucedida, executa ao abrir e no intervalo selecionado."
+		},
 		"commitTitle": "Sincronizar com o Git",
 		"commitDescription": "Opcionalmente, adicione uma mensagem ao commit local criado por esta sincronização manual.",
-		"commitMessagePlaceholder": "Opcional. Padrão: Glyph sync",
+		"commitMessagePlaceholder": "Opcional. Padrão: Atlas sync",
 		"cancel": "Cancelar",
 		"interval": {
 			"label": "Intervalo",
-			"description": "Com que frequência o Glyph executa sincronizações agendadas.",
+			"description": "Com que frequência o Atlas executa sincronizações agendadas.",
 			"ariaLabel": "Intervalo de sincronização do Git",
 			"minutes_one": "{{count}} min",
 			"minutes_other": "{{count}} min"
 		},
 		"conflict": {
 			"sectionTitle": "Resolução de conflitos",
-			"sectionDescription": "Escolha qual lado o Glyph deve preferir quando edições locais e remotas entrarem em conflito.",
+			"sectionDescription": "Escolha qual lado o Atlas deve preferir quando edições locais e remotas entrarem em conflito.",
 			"label": "Política",
-			"description": "O Glyph resolve conflitos automaticamente.",
+			"description": "O Atlas resolve conflitos automaticamente.",
 			"ariaLabel": "Política de conflitos",
 			"options": {
 				"local_wins": "Local vence",
@@ -1013,7 +1032,7 @@
 		},
 		"sync": "Sincronizar agora",
 		"manualCommitMessages": "Mensagens de commit manuais",
-		"manualCommitMessagesDescription": "Pedir uma mensagem antes de cada sincronização manual. Quando desativado, o Glyph usa \"Glyph sync\".",
+		"manualCommitMessagesDescription": "Pedir uma mensagem antes de cada sincronização manual. Quando desativado, o Atlas usa \"Atlas sync\".",
 		"resumeAutoSync": "Retomar a sincronização automática",
 		"remote": "Remoto",
 		"actions": "Ações"
@@ -1112,46 +1131,11 @@
 		"kindTask": "Tarefa",
 		"addsTaskTo": "Adiciona a {{path}}",
 		"addTask": "Adicionar tarefa",
-		"noSpace": "Abra um espaço no Glyph para adicionar tarefas.",
+		"noSpace": "Abra um espaço no Atlas para adicionar tarefas.",
 		"words_one": "{{count}} palavra",
 		"words_other": "{{count}} palavras",
 		"characters_one": "{{count}} caractere",
 		"characters_other": "{{count}} caracteres"
-	},
-	"community": {
-		"eyebrow": "Código aberto · Feito às claras",
-		"title": "O Glyph cresce com sua comunidade",
-		"description": "O Glyph é de código aberto. Se ele conquistou um espaço no seu dia, veja exatamente como ajudar.",
-		"github": {
-			"title": "Dê uma estrela no GitHub",
-			"description": "Estrelas ajudam mais pessoas a descobrir o Glyph. É só um clique.",
-			"cta": "Dar estrela ao repositório",
-			"doneTitle": "Obrigado, caçador de estrelas!",
-			"doneDescription": "Você acabou de deixar o Glyph um pouco mais fácil de encontrar.",
-			"doneCta": "Abrir o GitHub de novo"
-		},
-		"discord": {
-			"title": "Entre no Discord",
-			"description": "Compartilhe ideias, peça ajuda e vote no que vem a seguir.",
-			"cta": "Dizer olá",
-			"doneTitle": "Boas-vindas a bordo!",
-			"doneDescription": "Mal podemos esperar para ver o que você vai criar.",
-			"doneCta": "Abrir o Discord de novo"
-		},
-		"later": "Talvez depois",
-		"done": "Concluído",
-		"dontAskAgain": "Não perguntar de novo",
-		"errors": {
-			"openFailed": "Não foi possível abrir o link.",
-			"saveFailed": "Não foi possível salvar sua escolha."
-		},
-		"howTo": {
-			"oneClick": "Um clique. Pronto.",
-			"thatsYou": "É você!",
-			"invitedTo": "Você foi convidado para entrar em",
-			"accept": "Aceitar convite",
-			"welcome": "Boas-vindas! Esperamos que você tenha trazido pizza."
-		}
 	},
 	"pdf": {
 		"loadError": "Não foi possível abrir o PDF: {{message}}",

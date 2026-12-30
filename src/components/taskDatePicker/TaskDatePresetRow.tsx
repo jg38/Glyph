@@ -47,7 +47,7 @@ export function TaskDatePresetRow({
 			id={id}
 			role="option"
 			aria-selected={active}
-			className="glyphMenuItem taskDatePickerPreset"
+			className="atlasMenuItem taskDatePickerPreset"
 			data-highlighted={active ? "" : undefined}
 			onMouseDown={(event) => event.preventDefault()}
 			onPointerMove={() => {
@@ -55,13 +55,13 @@ export function TaskDatePresetRow({
 			}}
 			onClick={(event) => {
 				if (isPointerActivation(event)) {
-					recordFlight("datePick", event.currentTarget.querySelector(".glyphMenuItemTrailing"));
+					recordFlight("datePick", event.currentTarget.querySelector(".atlasMenuItemTrailing"));
 				}
 				onSelect();
 			}}
 		>
-			<span className="glyphMenuItemLabel">{label}</span>
-			<span className="glyphMenuItemTrailing">{trailing}</span>
+			<span className="atlasMenuItemLabel">{label}</span>
+			<span className="atlasMenuItemTrailing">{trailing}</span>
 		</div>
 	);
 }

@@ -33,7 +33,7 @@ body {
 	margin: 0;
 	background: #ffffff;
 }
-.glyph-print {
+.atlas-print {
 	box-sizing: border-box;
 	width: min(760px, calc(100vw - 48px));
 	margin: 0 auto;
@@ -75,7 +75,7 @@ pre {
 	border-radius: 8px;
 	background: #f7f7f8;
 }
-.glyph-print-fallback {
+.atlas-print-fallback {
 	white-space: pre-wrap;
 }
 code {
@@ -100,7 +100,7 @@ th {
 	background: #f8fafc;
 	text-align: left;
 }
-.glyph-print-html-embed {
+.atlas-print-html-embed {
 	margin: 0 0 1em;
 	padding: 14px 16px;
 	border: 1px solid #e5e7eb;
@@ -108,7 +108,7 @@ th {
 	background: #ffffff;
 	overflow: auto;
 }
-.glyph-print-html-embed main svg {
+.atlas-print-html-embed main svg {
 	display: block;
 	max-width: 100%;
 	height: auto;
@@ -117,7 +117,7 @@ th {
 	body {
 		background: #ffffff;
 	}
-	.glyph-print {
+	.atlas-print {
 		width: auto;
 		max-width: none;
 		padding: 0;
@@ -141,7 +141,7 @@ function sanitizeHtmlEmbedForPrint(source: string, kind: HtmlEmbedKind): string 
 		FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover"],
 		ALLOWED_URI_REGEXP: /^(?:(?:data|blob):|#)/i,
 	});
-	return `<div class="glyph-print-html-embed" data-kind="${kind}">${sanitized}</div>`;
+	return `<div class="atlas-print-html-embed" data-kind="${kind}">${sanitized}</div>`;
 }
 
 function replaceHtmlEmbedsForPrint(markdown: string): string {
@@ -196,9 +196,9 @@ export function buildPrintHtml({ markdown, notePath }: BuildPrintHtmlOptions): s
 		ADD_ATTR: ["class", "checked", "data-wikilink-embed"],
 	});
 	if (!body.trim() && preparedMarkdown.trim()) {
-		body = `<pre class="glyph-print-fallback">${escapeHtml(preparedMarkdown)}</pre>`;
+		body = `<pre class="atlas-print-fallback">${escapeHtml(preparedMarkdown)}</pre>`;
 	}
-	const title = displayNameFromPath(notePath).trim() || "Glyph Print";
+	const title = displayNameFromPath(notePath).trim() || "Atlas Print";
 	return `<!doctype html>
 <html lang="en">
 <head>
@@ -208,7 +208,7 @@ export function buildPrintHtml({ markdown, notePath }: BuildPrintHtmlOptions): s
 <style>${PRINT_CSS}</style>
 </head>
 <body>
-<main class="glyph-print">
+<main class="atlas-print">
 ${body}
 </main>
 </body>
@@ -217,7 +217,7 @@ ${body}
 }
 
 function isRemoteOrEmbeddedImage(src: string): boolean {
-	return /^(?:https?:|data:|blob:|glyphasset:|\/\/)/i.test(src);
+	return /^(?:https?:|data:|blob:|atlasasset:|\/\/)/i.test(src);
 }
 
 export async function resolveDocumentImages(
@@ -244,7 +244,7 @@ export async function resolveDocumentImages(
 		const relPath = paths[index];
 		if (!relPath) continue;
 		image.setAttribute("src", spaceAssetUrl(relPath));
-		image.setAttribute("data-glyph-export-path", relPath);
+		image.setAttribute("data-atlas-export-path", relPath);
 	}
 	return `<!doctype html>\n${document.documentElement.outerHTML}`;
 }

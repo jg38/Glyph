@@ -1,5 +1,5 @@
-const DATABASES_SELECTED_DATABASE_STORAGE_KEY = "glyph.databases.selectedDatabaseId";
-const DATABASES_SELECTED_VIEWS_STORAGE_KEY = "glyph.databases.selectedViews";
+const DATABASES_SELECTED_DATABASE_STORAGE_KEY = "atlas.databases.selectedDatabaseId";
+const DATABASES_SELECTED_VIEWS_STORAGE_KEY = "atlas.databases.selectedViews";
 
 function readStorage(key: string): string | null {
 	if (typeof window === "undefined") return null;

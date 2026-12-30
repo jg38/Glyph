@@ -3,13 +3,13 @@
 		"continue": "Continuer",
 		"back": "Retour",
 		"skip": "Ignorer la configuration",
-		"open": "Ouvrir Glyph",
+		"open": "Ouvrir {{appName}}",
 		"opening": "Ouverture…",
 		"chooseFolder": "Choisir un dossier",
 		"progress": "Étape {{step}} sur {{total}} de la configuration"
 	},
 	"welcome": {
-		"title": "Bienvenue dans Glyph",
+		"title": "Bienvenue dans {{appName}}",
 		"body": "Vos notes sont de simples fichiers Markdown dans un dossier qui vous appartient."
 	},
 	"colors": {
@@ -55,7 +55,7 @@
 	},
 	"folder": {
 		"title": "Où ranger vos notes ?",
-		"body": "Glyph travaille directement dans un dossier de votre Mac.",
+		"body": "{{appName}} travaille directement dans un dossier de votre Mac.",
 		"groupLabel": "Dossier de notes",
 		"newTitle": "Créer un nouveau dossier",
 		"newBody": "Dans vos Documents",
@@ -71,8 +71,8 @@
 		"dailyBody": "Une nouvelle page chaque jour, dans un dossier Daily",
 		"nameTaken": "Documents contient déjà un dossier « {{name}} » avec des fichiers. Essayez un autre nom.",
 		"nameInvalid": "Utilisez un nom sans barre oblique ni point au début.",
-		"failed": "Glyph n’a pas pu ouvrir ce dossier. {{message}}",
-		"accessDenied": "Autorisez Glyph à utiliser le dossier Documents dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, puis réessayez.",
+		"failed": "{{appName}} n’a pas pu ouvrir ce dossier. {{message}}",
+		"accessDenied": "Autorisez {{appName}} à utiliser le dossier Documents dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, puis réessayez.",
 		"busy": "Un autre dossier est encore en cours d’ouverture.",
 		"dailyFailed": "Impossible d’enregistrer le réglage de la note quotidienne",
 		"inboxFailed": "Impossible de configurer le dossier de la boîte de réception"

@@ -81,7 +81,7 @@ export function CollectionTopBar({
 	return (
 		<div className="databasesTopBar" data-tauri-drag-region="" onMouseDown={onWindowDragMouseDown}>
 			<div className="databasesCollectionHeader">
-				{/* The space root says nothing here, so the switcher is just the collection glyph. */}
+				{/* The space root says nothing here, so the switcher is just the collection atlas. */}
 				<ActionMenuTrigger
 					items={collectionMenuItems}
 					triggerClassName="databasesCollectionSwitcher"

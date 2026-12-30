@@ -122,7 +122,7 @@ pub fn open_external_markdown_window(
         &label,
         WebviewUrl::App(format!("index.html?window={label}").into()),
     )
-    .title(format!("{} - Glyph", file_name_for_title(&path)))
+    .title(format!("{} - {}", file_name_for_title(&path), app.package_info().name))
     .inner_size(820.0, 720.0)
     .min_inner_size(EXTERNAL_MARKDOWN_MIN_WIDTH, EXTERNAL_MARKDOWN_MIN_HEIGHT)
     .resizable(true)

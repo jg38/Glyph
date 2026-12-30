@@ -135,18 +135,18 @@
 	--callout-warning: var(--palette-yellow);
 	--callout-error: var(--palette-red);
 
-	--glyph-inline-color-gray: var(--palette-gray);
-	--glyph-inline-color-brown: color-mix(in oklab, var(--palette-orange) 58%, var(--palette-gray));
-	--glyph-inline-color-orange: var(--palette-orange);
-	--glyph-inline-color-yellow: var(--palette-yellow);
-	--glyph-inline-color-green: var(--palette-green);
-	--glyph-inline-color-blue: var(--palette-blue);
-	--glyph-inline-color-purple: var(--palette-purple);
-	--glyph-inline-color-red: var(--palette-red);
-	--glyph-inline-highlight-yellow: color-mix(in srgb, var(--palette-yellow) 24%, transparent);
-	--glyph-inline-highlight-blue: color-mix(in srgb, var(--palette-blue) 20%, transparent);
-	--glyph-inline-highlight-green: color-mix(in srgb, var(--palette-green) 22%, transparent);
-	--glyph-inline-highlight-red: color-mix(in srgb, var(--palette-red) 18%, transparent);
+	--atlas-inline-color-gray: var(--palette-gray);
+	--atlas-inline-color-brown: color-mix(in oklab, var(--palette-orange) 58%, var(--palette-gray));
+	--atlas-inline-color-orange: var(--palette-orange);
+	--atlas-inline-color-yellow: var(--palette-yellow);
+	--atlas-inline-color-green: var(--palette-green);
+	--atlas-inline-color-blue: var(--palette-blue);
+	--atlas-inline-color-purple: var(--palette-purple);
+	--atlas-inline-color-red: var(--palette-red);
+	--atlas-inline-highlight-yellow: color-mix(in srgb, var(--palette-yellow) 24%, transparent);
+	--atlas-inline-highlight-blue: color-mix(in srgb, var(--palette-blue) 20%, transparent);
+	--atlas-inline-highlight-green: color-mix(in srgb, var(--palette-green) 22%, transparent);
+	--atlas-inline-highlight-red: color-mix(in srgb, var(--palette-red) 18%, transparent);
 }
 
 /* Dark pages sit above a darker sidebar, so the inset lifts toward the ink instead of sinking

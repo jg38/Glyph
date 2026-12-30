@@ -44,7 +44,7 @@ export function TaskPriorityButton({ record }: { record: TaskRecord }) {
 						}}
 					>
 						<TaskPriorityIcon priority={value} />
-						<span className="glyphMenuItemLabel">{t(priorityLabelKey(value))}</span>
+						<span className="atlasMenuItemLabel">{t(priorityLabelKey(value))}</span>
 						{priorityLevel(value) === currentLevel ? <DropdownMenuItemCheck /> : null}
 					</DropdownMenuItem>
 				))}

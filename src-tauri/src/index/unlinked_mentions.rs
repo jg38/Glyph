@@ -173,7 +173,7 @@ mod tests {
 
     #[test]
     fn finds_plain_mentions_and_excludes_markdown_ranges() {
-        let root = std::env::temp_dir().join(format!("glyph-unlinked-{}", Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("atlas-unlinked-{}", Uuid::new_v4()));
         fs::create_dir_all(&root).unwrap();
         let source_id = "Meeting.md";
         let source_markdown = "---\ntitle: Project Phoenix\n---\nDiscussed Project Phoenix timeline.\n[[Project Phoenix]]\n`Project Phoenix`\n[Project Phoenix](https://example.com)\nProject Phoenixville\n```text\nProject Phoenix\n```\n";

@@ -26,8 +26,8 @@ import {
 import { getSettingsStore, saveSettingsStore, withSettingsStoreWriteLock } from "../settingsStore";
 import { invoke } from "../tauri";
 import {
-	GLYPH_DEFAULT_DARK_THEME_ID,
-	GLYPH_DEFAULT_LIGHT_THEME_ID,
+	ATLAS_DEFAULT_DARK_THEME_ID,
+	ATLAS_DEFAULT_LIGHT_THEME_ID,
 	asUiDarkThemeId,
 	asUiLightThemeId,
 	isUiDarkThemeId,
@@ -37,11 +37,9 @@ import { DEFAULT_FOLIO_VISIBILITY, normalizeFolioVisibility } from "./folioVisib
 import type {
 	AppSettings,
 	AttachmentStorageMode,
-	AutoUpdateCheckInterval,
 	EditorWidthMode,
 	FileTreeSortMode,
 	FocusMode,
-	ReleaseChannel,
 	SettingsUpdatedPayload,
 	SidebarOrder,
 	SidebarVisibility,
@@ -70,7 +68,6 @@ export const DEFAULT_QUICK_NOTES_FOLDER = "Quick Notes";
 
 const DEFAULT_UI_FONT_FAMILY = "Geist";
 const DEFAULT_UI_MONO_FONT_FAMILY = "JetBrains Mono";
-const DEFAULT_AUTO_UPDATE_CHECK_INTERVAL: AutoUpdateCheckInterval = "3h";
 const DEFAULT_UI_FONT_SIZE = 14;
 const DEFAULT_EDITOR_FONT_SIZE = 16;
 const DEFAULT_FILE_TREE_SORT_MODE: FileTreeSortMode = "name-asc";
@@ -333,12 +330,6 @@ function parseString(value: unknown): SettingParseResult<string> {
 	return typeof value === "string" ? parsed(value) : INVALID_PARSE_RESULT;
 }
 
-function normalizeAutoUpdateCheckInterval(value: unknown): AutoUpdateCheckInterval {
-	return value === "3h" || value === "launch" || value === "12h"
-		? "3h"
-		: DEFAULT_AUTO_UPDATE_CHECK_INTERVAL;
-}
-
 function normalizeAttachmentFolder(value: unknown): string | null {
 	return typeof value === "string"
 		? normalizeRelPath(value) || DEFAULT_ATTACHMENT_FOLDER
@@ -354,7 +345,6 @@ export const INTERNAL_SETTING_KEYS = {
 	currentSpacePath: "space.currentPath",
 	recentSpaces: "space.recent",
 	recentFiles: "files.recent",
-	autoUpdateLastCheckedAt: "updates.lastCheckedAt",
 	shortcutsVersion: "shortcuts.version",
 	shortcutsBindings: "shortcuts.bindings",
 	spaceScopedSettings: "space.scopedSettings",
@@ -405,25 +395,6 @@ export const DURABLE_SETTINGS = {
 		read: (settings) => settings.ui.theme,
 		change: (value) => ({ ui: { theme: value } }),
 	}),
-	autoUpdateCheckInterval: defineApplicationSetting({
-		key: "ui.autoUpdateCheckInterval",
-		defaultValue: DEFAULT_AUTO_UPDATE_CHECK_INTERVAL,
-		discovery: hidden("The interval is fixed and has no editable control."),
-		normalize: normalizeAutoUpdateCheckInterval,
-		parse: (value) => (value === "3h" ? parsed(value) : INVALID_PARSE_RESULT),
-		read: (settings) => settings.ui.autoUpdateCheckInterval,
-		change: (value) => ({ ui: { autoUpdateCheckInterval: value } }),
-	}),
-	releaseChannel: defineApplicationSetting<ReleaseChannel>({
-		key: "updates.releaseChannel",
-		defaultValue: "stable",
-		discovery: searchable("about-alpha-releases"),
-		normalize: (value) => (value === "alpha" ? "alpha" : "stable"),
-		parse: (value) =>
-			value === "alpha" || value === "stable" ? parsed(value) : INVALID_PARSE_RESULT,
-		read: (settings) => settings.ui.releaseChannel,
-		change: (value) => ({ ui: { releaseChannel: value } }),
-	}),
 	customThemes: defineApplicationSetting<CustomTheme[]>({
 		key: "ui.customThemes",
 		defaultValue: [],
@@ -436,7 +407,7 @@ export const DURABLE_SETTINGS = {
 	}),
 	lightThemeId: defineApplicationSetting({
 		key: "ui.lightThemeId",
-		defaultValue: GLYPH_DEFAULT_LIGHT_THEME_ID,
+		defaultValue: ATLAS_DEFAULT_LIGHT_THEME_ID,
 		discovery: searchable("appearance-light-theme"),
 		normalize: asUiLightThemeId,
 		parse: (value) => (isUiLightThemeId(value) ? parsed(value) : INVALID_PARSE_RESULT),
@@ -445,7 +416,7 @@ export const DURABLE_SETTINGS = {
 	}),
 	darkThemeId: defineApplicationSetting({
 		key: "ui.darkThemeId",
-		defaultValue: GLYPH_DEFAULT_DARK_THEME_ID,
+		defaultValue: ATLAS_DEFAULT_DARK_THEME_ID,
 		discovery: searchable("appearance-dark-theme"),
 		normalize: asUiDarkThemeId,
 		parse: (value) => (isUiDarkThemeId(value) ? parsed(value) : INVALID_PARSE_RESULT),
@@ -519,7 +490,7 @@ export const DURABLE_SETTINGS = {
 		discovery: searchable("appearance-app-icon"),
 		normalize: (value) =>
 			value === "blue-star" ||
-			value === "blue-glyph" ||
+			value === "blue-atlas" ||
 			value === "confetti-star" ||
 			value === "blueprint"
 				? value
@@ -527,7 +498,7 @@ export const DURABLE_SETTINGS = {
 		parse: (value) =>
 			value === "default" ||
 			value === "blue-star" ||
-			value === "blue-glyph" ||
+			value === "blue-atlas" ||
 			value === "confetti-star" ||
 			value === "blueprint"
 				? parsed(value)
@@ -687,13 +658,6 @@ export const DURABLE_SETTINGS = {
 		read: (settings) => settings.ui.diagnosticLogging,
 		change: (value) => ({ ui: { diagnosticLogging: value } }),
 		afterSave: syncDiagnosticLogging,
-	}),
-	communityInvite: booleanSetting({
-		key: "ui.communityInvite",
-		defaultValue: true,
-		discovery: searchable("about-community-invite"),
-		read: (settings) => settings.ui.communityInvite,
-		change: (value) => ({ ui: { communityInvite: value } }),
 	}),
 	resumeLastSession: booleanSetting({
 		key: "ui.resumeLastSession",

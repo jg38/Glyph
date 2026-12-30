@@ -6,14 +6,14 @@ function Toaster() {
 			position="top-center"
 			options={{
 				duration: 5200,
-				fill: "var(--glyph-toast-fill)",
+				fill: "var(--atlas-toast-fill)",
 				roundness: 14,
 				autopilot: { expand: 180, collapse: 3600 },
 				styles: {
-					title: "glyphToastTitle",
-					description: "glyphToastDescription",
-					badge: "glyphToastBadge",
-					button: "glyphToastButton",
+					title: "atlasToastTitle",
+					description: "atlasToastDescription",
+					badge: "atlasToastBadge",
+					button: "atlasToastButton",
 				},
 			}}
 		/>

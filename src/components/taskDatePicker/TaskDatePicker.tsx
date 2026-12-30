@@ -88,7 +88,7 @@ export function TaskDatePicker({ value, onSelect, onRemove, query }: TaskDatePic
 					/>
 				))}
 			</div>
-			<div className="glyphMenuSeparator" />
+			<div className="atlasMenuSeparator" />
 			<TaskDatePickerCalendar
 				month={view.month}
 				weeks={weeks}
@@ -108,15 +108,15 @@ export function TaskDatePicker({ value, onSelect, onRemove, query }: TaskDatePic
 			/>
 			{onRemove ? (
 				<>
-					<div className="glyphMenuSeparator" />
+					<div className="atlasMenuSeparator" />
 					<button
 						type="button"
-						className="glyphMenuItem taskDatePickerRemove"
+						className="atlasMenuItem taskDatePickerRemove"
 						data-variant="destructive"
 						onMouseDown={(event) => event.preventDefault()}
 						onClick={onRemove}
 					>
-						<span className="glyphMenuItemLabel">{t("taskDatePicker.remove")}</span>
+						<span className="atlasMenuItemLabel">{t("taskDatePicker.remove")}</span>
 					</button>
 				</>
 			) : null}

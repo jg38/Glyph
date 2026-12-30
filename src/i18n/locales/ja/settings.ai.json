@@ -13,22 +13,22 @@
 			"agents": {
 				"label": "エージェント",
 				"description": "この Mac に接続された AI エージェントまたはアカウントを使用します。",
-				"providerDescription": "Glyph が使用するエージェントを選びます。各エージェントの設定は個別に保存されます。"
+				"providerDescription": "Atlas が使用するエージェントを選びます。各エージェントの設定は個別に保存されます。"
 			},
 			"local": {
 				"label": "ローカル",
 				"description": "この Mac 上でモデルをプライベートに実行します。",
-				"providerDescription": "Glyph が接続するローカルモデルのランタイムを選びます。"
+				"providerDescription": "Atlas が接続するローカルモデルのランタイムを選びます。"
 			},
 			"api": {
 				"description": "プロバイダーの API キーで直接接続します。",
-				"providerDescription": "Glyph が使用する API とモデルのプロバイダーを選びます。"
+				"providerDescription": "Atlas が使用する API とモデルのプロバイダーを選びます。"
 			}
 		}
 	},
 	"model": {
 		"label": "モデル",
-		"description": "認証情報が有効な場合、Glyph は選択したプロバイダのモデル一覧を取得します。",
+		"description": "認証情報が有効な場合、Atlas は選択したプロバイダのモデル一覧を取得します。",
 		"placeholder": "モデルを選択...",
 		"connecting": "接続中...",
 		"needsApiKey": "このプロバイダのモデルを読み込むには API キーを保存してください。",

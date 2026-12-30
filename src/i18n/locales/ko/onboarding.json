@@ -3,13 +3,13 @@
 		"continue": "계속",
 		"back": "뒤로",
 		"skip": "설정 건너뛰기",
-		"open": "Glyph 열기",
+		"open": "{{appName}} 열기",
 		"opening": "여는 중…",
 		"chooseFolder": "폴더 선택",
 		"progress": "설정 {{total}}단계 중 {{step}}단계"
 	},
 	"welcome": {
-		"title": "Glyph에 오신 것을 환영합니다",
+		"title": "{{appName}}에 오신 것을 환영합니다",
 		"body": "노트는 내 폴더에 저장되는 일반 Markdown 파일입니다."
 	},
 	"colors": {
@@ -55,7 +55,7 @@
 	},
 	"folder": {
 		"title": "노트를 어디에 둘까요?",
-		"body": "Glyph는 Mac에 있는 폴더를 그대로 사용합니다.",
+		"body": "{{appName}}는 Mac에 있는 폴더를 그대로 사용합니다.",
 		"groupLabel": "노트 폴더",
 		"newTitle": "새 폴더 만들기",
 		"newBody": "문서 폴더 안에",
@@ -72,7 +72,7 @@
 		"nameTaken": "문서에 파일이 들어 있는 “{{name}}” 폴더가 이미 있습니다. 다른 이름을 사용해 보세요.",
 		"nameInvalid": "슬래시가 없고 점으로 시작하지 않는 이름을 사용하세요.",
 		"failed": "폴더를 열 수 없습니다. {{message}}",
-		"accessDenied": "시스템 설정 › 개인정보 보호 및 보안 › 파일 및 폴더에서 Glyph의 문서 폴더 접근을 허용한 다음 다시 시도하세요.",
+		"accessDenied": "시스템 설정 › 개인정보 보호 및 보안 › 파일 및 폴더에서 {{appName}}의 문서 폴더 접근을 허용한 다음 다시 시도하세요.",
 		"busy": "다른 폴더를 아직 여는 중입니다.",
 		"dailyFailed": "데일리 노트 설정을 저장할 수 없습니다",
 		"inboxFailed": "인박스 폴더를 설정할 수 없습니다"

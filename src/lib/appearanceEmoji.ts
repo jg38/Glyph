@@ -4,7 +4,7 @@ export interface AppearanceEmojiGroup {
 }
 
 // Emoji 15.0 renders natively in Apple Color Emoji from macOS 13.3 onward;
-// newer sequences would show as missing glyphs on older supported releases.
+// newer sequences would show as missing symbols on older supported releases.
 const MAX_EMOJI_VERSION = 15;
 
 const EMOJI_PATTERN = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u;

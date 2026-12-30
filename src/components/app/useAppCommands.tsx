@@ -42,13 +42,12 @@ import {
 	Search02Icon,
 	SearchIcon,
 	Settings01Icon,
+	LayoutThreeColumnIcon,
 	SidebarLeftIcon,
 	SparklesIcon,
-	SquareLock02Icon,
 	StickyNote03Icon,
 	TableIcon,
 } from "@hugeicons/core-free-icons";
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { type Dispatch, type SetStateAction, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import type { UseFileTreeResult } from "../../hooks/useFileTree";
@@ -56,14 +55,12 @@ import { i18n } from "../../i18n";
 import { dispatchOpenLocalConnections, dispatchToggleNoteInfoSidebar } from "../../lib/appEvents";
 import { getCommandDefinition } from "../../lib/commands/commandManifest";
 import type { EditorViewMode } from "../../lib/editorMode";
-import { getLicenseStatus } from "../../lib/license";
 import { copyAbsolutePath, copyRelativePath } from "../../lib/pathClipboard";
 import type { PeriodKind, PeriodNotesEnabled } from "../../lib/periodNotes";
 import type { EffectiveShortcutBindings } from "../../lib/settings";
 import { type ShortcutActionId, isShortcutActionId } from "../../lib/shortcuts/registry";
 import type { SplitDropEdge } from "../../lib/splitEditor";
 import type { TagRefactorAction } from "../../hooks/useTagRefactor";
-import { toast } from "../../lib/toast";
 import { isMarkdownPath, parentDir } from "../../utils/path";
 import type { SettingsTab } from "../settings/settingsConfig";
 import type { Command } from "./CommandPalette";
@@ -141,6 +138,7 @@ interface UseAppCommandsDeps {
 	setSidebarCollapsed: (collapsed: boolean) => void;
 	showCollapsibleHeadings: boolean;
 	showCollapsibleLists: boolean;
+	toggleNotesList: (() => void) | undefined;
 	sidebarCollapsed: boolean;
 	spacePath: string | null;
 	tabsLength: number;
@@ -308,6 +306,7 @@ export function useAppCommands({
 	showCollapsibleHeadings,
 	showCollapsibleLists,
 	sidebarCollapsed,
+	toggleNotesList,
 	spacePath,
 	tabsLength,
 	tagPickerAction,
@@ -691,25 +690,16 @@ export function useAppCommands({
 				},
 			},
 			{
+				id: "toggle-notes-list",
+				icon: <HugeiconsIcon icon={LayoutThreeColumnIcon} size="var(--icon-lg)" />,
+				enabled: Boolean(spacePath && toggleNotesList),
+				action: () => toggleNotesList?.(),
+			},
+			{
 				id: "toggle-sidebar",
 				icon: <HugeiconsIcon icon={SidebarLeftIcon} size="var(--icon-lg)" />,
 				shortcut: { meta: true, shift: true, key: "b" },
 				action: () => setSidebarCollapsed(!sidebarCollapsed),
-			},
-			{
-				id: "buy-glyph-license",
-				icon: <HugeiconsIcon icon={SquareLock02Icon} size="var(--icon-lg)" />,
-				action: async () => {
-					try {
-						const status = await getLicenseStatus();
-						await openUrl(status.purchase_url);
-					} catch (error) {
-						console.error("Failed to open Gumroad purchase page", error);
-						toast.error("Could not open the license page", {
-							description: error instanceof Error ? error.message : "Try again in a moment.",
-						});
-					}
-				},
 			},
 			{
 				id: "open-settings",
@@ -722,11 +712,6 @@ export function useAppCommands({
 				icon: <HugeiconsIcon icon={Settings01Icon} size="var(--icon-lg)" />,
 				enabled: Boolean(spacePath),
 				action: handleOpenSpaceSettings,
-			},
-			{
-				id: "open-license-settings",
-				icon: <HugeiconsIcon icon={SquareLock02Icon} size="var(--icon-lg)" />,
-				action: () => openSettings("general"),
 			},
 			{
 				id: "open-git-sync-settings",
@@ -796,6 +781,7 @@ export function useAppCommands({
 		togglePinnedFile,
 		setSidebarCollapsed,
 		sidebarCollapsed,
+		toggleNotesList,
 		showCollapsibleHeadings,
 		showCollapsibleLists,
 		spacePath,

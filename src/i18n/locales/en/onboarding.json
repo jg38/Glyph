@@ -3,13 +3,13 @@
 		"continue": "Continue",
 		"back": "Back",
 		"skip": "Skip setup",
-		"open": "Open Glyph",
+		"open": "Open {{appName}}",
 		"opening": "Opening…",
 		"chooseFolder": "Choose Folder",
 		"progress": "Setup step {{step}} of {{total}}"
 	},
 	"welcome": {
-		"title": "Welcome to Glyph",
+		"title": "Welcome to {{appName}}",
 		"body": "Your notes are plain Markdown files in a folder you own."
 	},
 	"colors": {
@@ -55,7 +55,7 @@
 	},
 	"folder": {
 		"title": "Where should notes live?",
-		"body": "Glyph works straight from a folder on your Mac.",
+		"body": "{{appName}} works straight from a folder on your Mac.",
 		"groupLabel": "Notes folder",
 		"newTitle": "Start a new folder",
 		"newBody": "In your Documents",
@@ -71,8 +71,8 @@
 		"dailyBody": "A fresh page each day, in a Daily folder",
 		"nameTaken": "Documents already has a folder called “{{name}}” with files in it. Try another name.",
 		"nameInvalid": "Use a name without slashes or a leading dot.",
-		"failed": "Glyph couldn’t open that folder. {{message}}",
-		"accessDenied": "Allow Glyph to use your Documents folder in System Settings › Privacy & Security › Files & Folders, then try again.",
+		"failed": "{{appName}} couldn’t open that folder. {{message}}",
+		"accessDenied": "Allow {{appName}} to use your Documents folder in System Settings › Privacy & Security › Files & Folders, then try again.",
 		"busy": "Another folder is still opening.",
 		"dailyFailed": "Couldn’t save the daily note setting",
 		"inboxFailed": "Couldn’t set up the Inbox folder"

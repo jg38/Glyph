@@ -31,9 +31,9 @@
 }
 
 html:root {
-	--glyph-toast-fill: #1a1a1a;
-	--glyph-toast-text: #f7f7f4;
-	--glyph-toast-muted: rgba(247, 247, 244, 0.66);
+	--atlas-toast-fill: #1a1a1a;
+	--atlas-toast-text: #f7f7f4;
+	--atlas-toast-muted: rgba(247, 247, 244, 0.66);
 	--sileo-width: min(350px, calc(100vw - 32px));
 	--sileo-height: 40px;
 	--sileo-duration: 560ms;
@@ -45,9 +45,9 @@ html:root {
 }
 
 :root.dark {
-	--glyph-toast-fill: #f2f2ee;
-	--glyph-toast-text: #171714;
-	--glyph-toast-muted: rgba(23, 23, 20, 0.58);
+	--atlas-toast-fill: #f2f2ee;
+	--atlas-toast-text: #171714;
+	--atlas-toast-muted: rgba(23, 23, 20, 0.58);
 }
 
 [data-sileo-viewport][data-position] {
@@ -72,9 +72,9 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 	top: 58px;
 }
 
-.glyphToastTitle {
+.atlasToastTitle {
 	overflow: hidden !important;
-	color: var(--glyph-toast-text) !important;
+	color: var(--atlas-toast-text) !important;
 	font-size: var(--text-sm) !important;
 	font-weight: 600 !important;
 	letter-spacing: 0 !important;
@@ -82,19 +82,19 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 	text-transform: none !important;
 }
 
-.glyphToastDescription {
-	color: var(--glyph-toast-muted) !important;
+.atlasToastDescription {
+	color: var(--atlas-toast-muted) !important;
 	font-size: var(--text-sm) !important;
 	line-height: 1.35 !important;
 }
 
-.glyphToastTitleRow {
+.atlasToastTitleRow {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
 }
 
-.glyphToastClose[data-sileo-button] {
+.atlasToastClose[data-sileo-button] {
 	flex: none;
 	width: 18px;
 	height: 18px;
@@ -103,7 +103,7 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 	border: 0;
 	border-radius: 999px;
 	background: transparent;
-	color: var(--glyph-toast-muted);
+	color: var(--atlas-toast-muted);
 	font-size: var(--text-2xs);
 	line-height: 18px;
 	text-align: center;
@@ -113,25 +113,25 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 		background 120ms ease;
 }
 
-.glyphToastClose[data-sileo-button]:hover,
-.glyphToastClose[data-sileo-button]:focus-visible {
-	color: var(--glyph-toast-text);
-	background: color-mix(in srgb, var(--glyph-toast-text) 10%, transparent);
+.atlasToastClose[data-sileo-button]:hover,
+.atlasToastClose[data-sileo-button]:focus-visible {
+	color: var(--atlas-toast-text);
+	background: color-mix(in srgb, var(--atlas-toast-text) 10%, transparent);
 	outline: 0;
 }
 
-.glyphToastBadge {
+.atlasToastBadge {
 	background: color-mix(in srgb, currentcolor 16%, transparent) !important;
 }
 
-.glyphToastButton {
-	color: var(--glyph-toast-text) !important;
+.atlasToastButton {
+	color: var(--atlas-toast-text) !important;
 	background: transparent !important;
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
 
-.glyphToastButton:hover {
+.atlasToastButton:hover {
 	background: transparent !important;
 }
 
@@ -146,8 +146,8 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 	padding: 8px 10px 9px;
 	border: 0;
 	border-radius: var(--radius-14);
-	color: var(--glyph-toast-text);
-	background: var(--glyph-toast-fill);
+	color: var(--atlas-toast-text);
+	background: var(--atlas-toast-fill);
 	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 	pointer-events: none;
 	animation: indexing-notice-enter 160ms ease-out 1s both;
@@ -170,11 +170,11 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 
 .indexingNoticeCopy strong {
 	font-weight: 600;
-	color: var(--glyph-toast-text);
+	color: var(--atlas-toast-text);
 }
 
 .indexingNoticeCopy span {
-	color: var(--glyph-toast-muted);
+	color: var(--atlas-toast-muted);
 	font-variant-numeric: tabular-nums;
 }
 
@@ -183,7 +183,7 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 	margin-top: 8px;
 	overflow: hidden;
 	border-radius: 999px;
-	background: color-mix(in srgb, var(--glyph-toast-text) 12%, transparent);
+	background: color-mix(in srgb, var(--atlas-toast-text) 12%, transparent);
 }
 
 .indexingNoticeBar {
@@ -270,6 +270,7 @@ body:has(.indexingNotice) [data-sileo-viewport][data-position="top-center"] {
 		background-color 120ms ease;
 }
 
+.windowChromeNotesToggle[aria-expanded="true"],
 .windowChromeSidebarToggle:hover {
 	color: var(--text-primary);
 	background: var(--bg-hover);

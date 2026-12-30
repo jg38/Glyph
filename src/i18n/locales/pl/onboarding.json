@@ -3,13 +3,13 @@
 		"continue": "Dalej",
 		"back": "Wstecz",
 		"skip": "Pomiń konfigurację",
-		"open": "Otwórz Glyph",
+		"open": "Otwórz {{appName}}",
 		"opening": "Otwieranie…",
 		"chooseFolder": "Wybierz folder",
 		"progress": "Krok konfiguracji {{step}} z {{total}}"
 	},
 	"welcome": {
-		"title": "Witaj w Glyph",
+		"title": "Witaj w {{appName}}",
 		"body": "Twoje notatki to zwykłe pliki Markdown w folderze, który należy do Ciebie."
 	},
 	"colors": {
@@ -55,7 +55,7 @@
 	},
 	"folder": {
 		"title": "Gdzie trzymać notatki?",
-		"body": "Glyph działa bezpośrednio na folderze na Twoim Macu.",
+		"body": "{{appName}} działa bezpośrednio na folderze na Twoim Macu.",
 		"groupLabel": "Folder notatek",
 		"newTitle": "Utwórz nowy folder",
 		"newBody": "W Twoich Dokumentach",
@@ -71,8 +71,8 @@
 		"dailyBody": "Nowa strona każdego dnia, w folderze Daily",
 		"nameTaken": "W Dokumentach jest już folder „{{name}}” z plikami. Spróbuj innej nazwy.",
 		"nameInvalid": "Użyj nazwy bez ukośników i bez kropki na początku.",
-		"failed": "Glyph nie może otworzyć tego folderu. {{message}}",
-		"accessDenied": "Zezwól Glyph na dostęp do folderu Dokumenty w Ustawieniach systemowych › Prywatność i ochrona › Pliki i foldery, a potem spróbuj ponownie.",
+		"failed": "{{appName}} nie może otworzyć tego folderu. {{message}}",
+		"accessDenied": "Zezwól {{appName}} na dostęp do folderu Dokumenty w Ustawieniach systemowych › Prywatność i ochrona › Pliki i foldery, a potem spróbuj ponownie.",
 		"busy": "Trwa jeszcze otwieranie innego folderu.",
 		"dailyFailed": "Nie udało się zapisać ustawienia notatki dziennej",
 		"inboxFailed": "Nie udało się skonfigurować folderu skrzynki"

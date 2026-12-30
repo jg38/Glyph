@@ -1,5 +1,10 @@
 import { useEffect, useRef } from "react";
-import { type Shortcut, isShortcutMatch } from "../lib/shortcuts";
+import {
+	type Shortcut,
+	isShortcutMatch,
+	isWorkspaceListAction,
+	matchesWorkspaceListShortcut,
+} from "../lib/shortcuts";
 
 interface ShortcutHandler {
 	id: string;
@@ -26,7 +31,15 @@ export function useCommandShortcuts({ handlers, paletteOpen }: UseCommandShortcu
 			for (const handler of handlersRef.current) {
 				if (!handler.shortcut || handler.enabled === false) continue;
 				if (editableOnly && handler.allowInEditable !== true) continue;
-				if (!isShortcutMatch(event, handler.shortcut)) continue;
+				if (isWorkspaceListAction(handler.id)) {
+					if (
+						event.repeat ||
+						event.isComposing ||
+						event.defaultPrevented ||
+						event.target instanceof HTMLSelectElement
+					) continue;
+					if (!matchesWorkspaceListShortcut(event, handler.shortcut)) continue;
+				} else if (!isShortcutMatch(event, handler.shortcut)) continue;
 				event.preventDefault();
 				void handler.action();
 				return true;

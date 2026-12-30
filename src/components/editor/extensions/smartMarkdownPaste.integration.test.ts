@@ -5,12 +5,12 @@ import {
 	preprocessMarkdownForEditor,
 } from "../markdown/editorMarkdownBridge";
 import { createEditorExtensions } from "./index";
-import { createGlyphMathExtensions } from "./math/markdownMath";
+import { createAtlasMathExtensions } from "./math/markdownMath";
 
 function createMarkdownManager() {
 	return new MarkdownManager({
 		extensions: createEditorExtensions({
-			additionalExtensions: createGlyphMathExtensions({
+			additionalExtensions: createAtlasMathExtensions({
 				onEditRequest: () => {},
 			}),
 			enableSlashCommand: false,

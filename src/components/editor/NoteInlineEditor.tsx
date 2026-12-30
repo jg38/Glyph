@@ -41,7 +41,7 @@ import {
 	clearCodeBlockPreviews,
 	enableCodeBlockPreviewAt,
 } from "./extensions/codeBlockPreviewPlugin";
-import { createGlyphMathExtensions } from "./extensions/math/markdownMath";
+import { createAtlasMathExtensions } from "./extensions/math/markdownMath";
 import { mermaidDiagramFontKey } from "./extensions/mermaid/renderer";
 import { getMountedEditorContentRoot, getOffsetWithinAncestor } from "./hooks/editorDomUtils";
 import { useExtractSelectionToNote } from "./hooks/useExtractSelectionToNote";
@@ -223,7 +223,7 @@ export const NoteInlineEditor = memo(function NoteInlineEditor({
 	const mathNodeEditor = useMathNodeEditor();
 	const taskFieldMenu = useTaskFieldMenu();
 	const mathExtensions = useMemo(
-		() => (enableMath ? createGlyphMathExtensions({ onEditRequest: mathNodeEditor.open }) : []),
+		() => (enableMath ? createAtlasMathExtensions({ onEditRequest: mathNodeEditor.open }) : []),
 		[enableMath, mathNodeEditor.open],
 	);
 
