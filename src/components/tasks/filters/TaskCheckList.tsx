@@ -23,11 +23,11 @@ export function TaskCheckList({ label, items, onToggle }: TaskCheckListProps) {
 					type="button"
 					role="option"
 					aria-selected={item.selected}
-					className="glyphMenuItem"
+					className="atlasMenuItem"
 					onClick={() => onToggle(item.id)}
 				>
-					<span className="glyphMenuItemIcon">{item.icon}</span>
-					<span className="glyphMenuItemLabel">{item.label}</span>
+					<span className="atlasMenuItemIcon">{item.icon}</span>
+					<span className="atlasMenuItemLabel">{item.label}</span>
 					{item.selected ? <DropdownMenuItemCheck /> : null}
 				</button>
 			))}

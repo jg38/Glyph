@@ -10,8 +10,8 @@ import { DURABLE_SETTINGS, loadSettings } from "../../../lib/settings";
 import { SETTINGS_QUERY_KEY } from "../../../lib/settingsStore";
 import { invoke } from "../../../lib/tauri";
 import {
-	GLYPH_DEFAULT_DARK_THEME_ID,
-	GLYPH_DEFAULT_LIGHT_THEME_ID,
+	ATLAS_DEFAULT_DARK_THEME_ID,
+	ATLAS_DEFAULT_LIGHT_THEME_ID,
 	isReservedUiThemeName,
 } from "../../../lib/uiThemes";
 
@@ -25,17 +25,17 @@ function useInvalidateSettings() {
 	return () => queryClient.invalidateQueries({ queryKey: SETTINGS_QUERY_KEY });
 }
 
-/** Drops a custom theme, first moving either mode that used it back to Glyph's default. */
+/** Drops a custom theme, first moving either mode that used it back to Atlas's default. */
 export function useRemoveCustomTheme() {
 	const invalidate = useInvalidateSettings();
 	return useMutation({
 		mutationFn: async (id: CustomUiThemeId) => {
 			const { ui } = await loadSettings();
 			if (ui.lightThemeId === id) {
-				await DURABLE_SETTINGS.lightThemeId.write(GLYPH_DEFAULT_LIGHT_THEME_ID);
+				await DURABLE_SETTINGS.lightThemeId.write(ATLAS_DEFAULT_LIGHT_THEME_ID);
 			}
 			if (ui.darkThemeId === id) {
-				await DURABLE_SETTINGS.darkThemeId.write(GLYPH_DEFAULT_DARK_THEME_ID);
+				await DURABLE_SETTINGS.darkThemeId.write(ATLAS_DEFAULT_DARK_THEME_ID);
 			}
 			await DURABLE_SETTINGS.customThemes.write(
 				ui.customThemes.filter((theme) => customThemeId(theme.name) !== id),
@@ -89,7 +89,7 @@ export function useSaveThemeTemplate() {
 			const { save } = await import("@tauri-apps/plugin-dialog");
 			const selection = await save({
 				title: t("customThemes.saveDialogTitle"),
-				defaultPath: "glyph-theme.json",
+				defaultPath: "atlas-theme.json",
 				filters: JSON_FILTERS,
 			});
 			if (!selection) return;

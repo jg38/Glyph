@@ -1,4 +1,4 @@
-import { KEY_GLYPHS, formatShortcutPartsForPlatform } from "../../lib/shortcuts/platform";
+import { KEY_SYMBOLS, formatShortcutPartsForPlatform } from "../../lib/shortcuts/platform";
 import { SHORTCUT_CATEGORIES } from "../../lib/shortcuts/registry";
 import { SETTINGS_TABS } from "../settings/settingsConfig";
 import { localizedSettingsTabLabel } from "../settings/settingsSearch";
@@ -153,14 +153,14 @@ export function paletteActions({
 			id: "action:create-note",
 			label: t("commandPalette.createNote", { title: text }),
 			actionId: "create-note",
-			actionKeys: hasMatches ? CREATE_NOTE_KEYS : [KEY_GLYPHS.Enter],
+			actionKeys: hasMatches ? CREATE_NOTE_KEYS : [KEY_SYMBOLS.Enter],
 		};
 		const askAi: PaletteResult = {
 			...base,
 			id: "action:ask-ai",
 			label: t("commandPalette.askAi", { query: text }),
 			actionId: "ask-ai",
-			actionKeys: [KEY_GLYPHS.Tab],
+			actionKeys: [KEY_SYMBOLS.Tab],
 		};
 		return canAskAi ? [createNote, askAi] : [createNote];
 	}

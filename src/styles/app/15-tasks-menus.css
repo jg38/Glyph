@@ -47,8 +47,8 @@
 	min-width: 200px;
 }
 
-.tasksSearchListOptions .glyphMenuItem,
-.tasksCheckList .glyphMenuItem {
+.tasksSearchListOptions .atlasMenuItem,
+.tasksCheckList .atlasMenuItem {
 	width: 100%;
 	flex: 0 0 auto;
 	justify-content: flex-start;
@@ -60,21 +60,21 @@
 	text-align: start;
 }
 
-.tasksSearchListOptions .glyphMenuItem[data-highlighted] {
+.tasksSearchListOptions .atlasMenuItem[data-highlighted] {
 	background: var(--bg-hover);
 }
 
-.tasksSearchListOptions .glyphMenuItemIcon {
+.tasksSearchListOptions .atlasMenuItemIcon {
 	width: var(--icon-sm);
 	height: var(--icon-sm);
 	color: var(--text-tertiary);
 }
 
-.tasksCheckList .glyphMenuItem:hover {
+.tasksCheckList .atlasMenuItem:hover {
 	background: var(--bg-hover);
 }
 
-.tasksSearchListOptions .glyphMenuItemTrailing {
+.tasksSearchListOptions .atlasMenuItemTrailing {
 	max-width: 45%;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -89,7 +89,7 @@
 	font-weight: var(--font-medium);
 }
 
-.glyphMenuItem .tasksPriorityIcon:empty {
+.atlasMenuItem .tasksPriorityIcon:empty {
 	visibility: hidden;
 }
 
@@ -122,9 +122,9 @@
 	gap: 8px;
 	padding: 0 4px 0 12px;
 	border-radius: 999px;
-	background: var(--glyph-toast-fill);
+	background: var(--atlas-toast-fill);
 	box-shadow: var(--shadow-float);
-	color: var(--glyph-toast-text);
+	color: var(--atlas-toast-text);
 	font-size: var(--text-sm);
 	white-space: nowrap;
 	overflow: hidden;
@@ -142,7 +142,7 @@
 	bottom: 0;
 	left: 14px;
 	height: 1px;
-	background: color-mix(in srgb, var(--glyph-toast-text) 55%, transparent);
+	background: color-mix(in srgb, var(--atlas-toast-text) 55%, transparent);
 	transform-origin: left center;
 	animation: tasks-undo-drain var(--tasks-undo-ms) linear forwards;
 }
@@ -167,15 +167,15 @@
 	border: 0;
 	border-radius: 999px;
 	background: transparent;
-	color: var(--glyph-toast-text);
+	color: var(--atlas-toast-text);
 	font: inherit;
 	font-weight: var(--font-semibold);
 	cursor: pointer;
 }
 
 .tasksUndoBarAction:is(:hover, :focus-visible) {
-	background: color-mix(in srgb, var(--glyph-toast-text) 12%, transparent);
-	color: var(--glyph-toast-text);
+	background: color-mix(in srgb, var(--atlas-toast-text) 12%, transparent);
+	color: var(--atlas-toast-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

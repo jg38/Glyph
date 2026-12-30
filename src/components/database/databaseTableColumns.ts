@@ -1,6 +1,6 @@
 import type { DatabaseColumn } from "../../lib/database/types";
 
-/** Status is the title's marker: a 16px inset plus a 14px glyph slot, so it sits about 10px from
+/** Status is the title's marker: a 16px inset plus a 14px symbol slot, so it sits about 10px from
     the title (the title cell keeps an 8px inset). */
 export const DATABASE_TABLE_STATUS_WIDTH = 30;
 
@@ -23,7 +23,7 @@ export function columnSizeLimits(column: DatabaseColumn) {
 }
 
 /** A column's width until the user resizes it, sized to what its values need: compact dates
-    (with room for a "Completed on" header), a priority glyph and label, a toggle, a few tags. */
+    (with room for a "Completed on" header), a priority symbol and label, a toggle, a few tags. */
 function defaultTableColumnWidth(column: DatabaseColumn): number {
 	if (column.type === "title") return DATABASE_TABLE_COLUMN_SIZE_LIMITS.title.minSize;
 	if (isStatusColumn(column)) return DATABASE_TABLE_STATUS_WIDTH;

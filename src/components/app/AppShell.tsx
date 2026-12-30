@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { join } from "@tauri-apps/api/path";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { openPath } from "@tauri-apps/plugin-opener";
@@ -21,7 +21,6 @@ import {
 	useGitSyncContext,
 	useSpace,
 	useUILayoutContext,
-	useUpdaterContext,
 } from "../../contexts";
 import { useCommandShortcuts } from "../../hooks/useCommandShortcuts";
 import { useDeeplinkDispatch } from "../../hooks/useDeeplinkDispatch";
@@ -30,6 +29,8 @@ import { useFileTree } from "../../hooks/useFileTree";
 import { useMenuListeners } from "../../hooks/useMenuListeners";
 import { usePeriodNote } from "../../hooks/usePeriodNote";
 import { useResizablePanel } from "../../hooks/useResizablePanel";
+import { DURABLE_SETTINGS } from "../../lib/settings/definitions";
+import { FileShortcutContext } from "../../utils/keyboard";
 import { useShortcutBindings } from "../../hooks/useShortcutBindings";
 import type { TagRefactorAction } from "../../hooks/useTagRefactor";
 import { ACTIVITY_TIMELINE_TAB_ID, ARCHIVE_TAB_ID, INBOX_TAB_ID } from "../../lib/activityTimeline";
@@ -67,8 +68,6 @@ import {
 } from "../../utils/path";
 import { onWindowDragMouseDown } from "../../utils/window";
 import { dispatchAiContextAttach } from "../ai/aiContextEvents";
-import { CommunityInviteDialog } from "../community/CommunityInviteDialog";
-import { useCommunityInviteLaunch } from "../community/useCommunityInvite";
 import { FolioListContext } from "../folio/FolioListContext";
 import { useFolioListScope } from "../folio/useFolioListScope";
 import { prefetchNotesHome } from "../home/homeQueries";
@@ -77,8 +76,7 @@ import { CalendarPaletteController, preloadCalendarPalette } from "./CalendarPal
 import { IndexingNotice } from "./IndexingNotice";
 import { MainContent } from "./MainContent";
 import { Sidebar } from "./Sidebar";
-import { SidebarToggleButton } from "./SidebarToggleButton";
-import { WindowChromeUpdateButton } from "./WindowChromeUpdateButton";
+import { NotesListToggleButton, SidebarToggleButton } from "./SidebarToggleButton";
 import { trackWindowChromeActionsWidth } from "./windowChromeWidth";
 import { loadDatabasesPane, loadNotesHome } from "./prefetchablePanes";
 import { useAppCommands } from "./useAppCommands";
@@ -98,9 +96,9 @@ const LazyCommandPalette = lazy(loadCommandPalette);
 const SIDEBAR_MIN_WIDTH = 220;
 const SIDEBAR_MAX_WIDTH = 600;
 const SIDEBAR_AUTO_COLLAPSE_WIDTH = 760;
-const GIT_SYNC_ERROR_TOAST_ID = "glyph-git-sync-error";
+const GIT_SYNC_ERROR_TOAST_ID = "atlas-git-sync-error";
 // Registered with the OS so they fire while other apps are focused; handling them
-// locally too would trigger the action twice when Glyph is focused.
+// locally too would trigger the action twice when Atlas is focused.
 const GLOBAL_SHORTCUT_COMMANDS = {
 	"open-quick-note": "set_quick_note_global_shortcut",
 	"open-quick-search": "set_quick_search_global_shortcut",
@@ -177,9 +175,6 @@ export function AppShell({ isOnboarding, onRerunOnboarding }: AppShellProps) {
 	} = useUILayoutContext();
 	const zenModeRef = useRef(zenMode);
 	zenModeRef.current = zenMode;
-	const communityInviteMounted = Boolean(spacePath) && !zenMode && !isOnboarding;
-	const communityInviteOpen =
-		useCommunityInviteLaunch({ claim: false }).open && communityInviteMounted;
 	const { aiEnabled, setAiPanelOpen } = useAISidebarContext();
 	const { getCurrentMarkdown, saveCurrentEditor, saveAllEditors, setCurrentEditorMode } =
 		useEditorContext();
@@ -213,7 +208,6 @@ export function AppShell({ isOnboarding, onRerunOnboarding }: AppShellProps) {
 	} | null>(null);
 	const [commandPaletteSessionId, setCommandPaletteSessionId] = useState(0);
 	const [rightSidebarOpen, setRightSidebarOpen] = useState(false);
-	const autoUpdater = useUpdaterContext();
 	const [sidebarAutoCollapsed, setSidebarAutoCollapsed] = useState(() =>
 		typeof window === "undefined" ? false : window.innerWidth <= SIDEBAR_AUTO_COLLAPSE_WIDTH,
 	);
@@ -1170,7 +1164,16 @@ export function AppShell({ isOnboarding, onRerunOnboarding }: AppShellProps) {
 		},
 	});
 
+	const { mutate: saveLayout, isPending: layoutPending } = useMutation({
+		mutationFn: DURABLE_SETTINGS.folioMode.write,
+		onError: (error) => setError(error instanceof Error ? error.message : String(error)),
+	});
+	const toggleNotesList = useCallback(() => {
+		if (!layoutPending) saveLayout(!folioMode);
+	}, [folioMode, layoutPending, saveLayout]);
+
 	const commands = useAppCommands({
+		toggleNotesList: zenMode || layoutPending ? undefined : toggleNotesList,
 		activeDirPath,
 		activeFilePath,
 		activeMarkdownTabPath,
@@ -1293,8 +1296,7 @@ export function AppShell({ isOnboarding, onRerunOnboarding }: AppShellProps) {
 	);
 
 	useCommandShortcuts({
-		// The settings dialog and the community invite own the keyboard while open.
-		handlers: isOnboarding || settingsOpen || communityInviteOpen ? [] : shortcutHandlers,
+		handlers: isOnboarding || settingsOpen ? [] : shortcutHandlers,
 		paletteOpen,
 	});
 	useEffect(() => {
@@ -1316,7 +1318,7 @@ export function AppShell({ isOnboarding, onRerunOnboarding }: AppShellProps) {
 		}
 	}, [getBinding]);
 
-	return (
+	const shell = (
 		<div
 			className={cn(
 				"appShell",
@@ -1341,11 +1343,14 @@ export function AppShell({ isOnboarding, onRerunOnboarding }: AppShellProps) {
 							onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
 						/>
 					)}
-					<WindowChromeUpdateButton
-						updateReady={autoUpdater.updateReady}
-						updateVersion={autoUpdater.updateVersion}
-						onInstallUpdate={autoUpdater.installAndRelaunch}
-					/>
+					{spacePath && !isOnboarding && !settingsOpen ? (
+						<NotesListToggleButton
+							expanded={folioMode}
+							pending={layoutPending}
+							shortcut={getBinding("toggle-notes-list")}
+							onToggle={toggleNotesList}
+						/>
+					) : null}
 				</div>
 			) : null}
 			{!zenMode ? (
@@ -1512,7 +1517,14 @@ export function AppShell({ isOnboarding, onRerunOnboarding }: AppShellProps) {
 				</>
 			) : null}
 			<SettingsDialog />
-			{communityInviteMounted ? <CommunityInviteDialog /> : null}
 		</div>
+	);
+
+	return (
+		<FileShortcutContext.Provider
+			value={isOnboarding || settingsOpen || paletteOpen || !spacePath ? null : getBinding}
+		>
+			{shell}
+		</FileShortcutContext.Provider>
 	);
 }

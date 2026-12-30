@@ -94,43 +94,6 @@
 	line-height: 1.65;
 }
 
-.aboutDeveloperLinks {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin-top: 22px;
-}
-
-.aboutDeveloperLink {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	height: 28px;
-	padding: 0 10px;
-	border: 1px solid var(--border-default);
-	border-radius: var(--radius-md);
-	background: var(--bg-primary);
-	box-shadow: none;
-	color: var(--text-primary);
-	cursor: pointer;
-	font: inherit;
-	font-size: var(--text-sm);
-	font-weight: var(--font-medium);
-}
-
-.aboutDeveloperLink > span {
-	color: var(--text-tertiary);
-}
-
-.aboutDeveloperLink:hover {
-	background: var(--bg-hover);
-}
-
-.aboutDeveloperLink:focus-visible {
-	outline: 2px solid color-mix(in srgb, var(--interactive-accent) 50%, transparent);
-	outline-offset: 2px;
-}
-
 @keyframes aboutDeveloperReveal {
 	from {
 		opacity: 0;

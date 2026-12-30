@@ -33,7 +33,7 @@ button:hover:not(
 			.databaseBoardColorRibbonClear,
 			.databasesViewTab,
 			.databasesCollectionSwitcher,
-			.glyphSelectTrigger,
+			.atlasSelectTrigger,
 			.commandPaletteItem,
 			.sidebarViewTab,
 			.settingsTabButton,
@@ -42,8 +42,8 @@ button:hover:not(
 			[class^="tasks"],
 			[class*=" tasks"],
 			[class*="taskDatePicker"],
-			.tasksSearchListOptions .glyphMenuItem,
-			.tasksCheckList .glyphMenuItem,
+			.tasksSearchListOptions .atlasMenuItem,
+			.tasksCheckList .atlasMenuItem,
 			[data-sileo-toast]
 		)
 	) {
@@ -62,7 +62,7 @@ button:active:not(
 			.databaseBoardColorRibbonClear,
 			.databasesViewTab,
 			.databasesCollectionSwitcher,
-			.glyphSelectTrigger,
+			.atlasSelectTrigger,
 			.commandPaletteItem,
 			.sidebarViewTab,
 			.settingsTabButton,
@@ -71,8 +71,8 @@ button:active:not(
 			[class^="tasks"],
 			[class*=" tasks"],
 			[class*="taskDatePicker"],
-			.tasksSearchListOptions .glyphMenuItem,
-			.tasksCheckList .glyphMenuItem,
+			.tasksSearchListOptions .atlasMenuItem,
+			.tasksCheckList .atlasMenuItem,
 			[data-sileo-toast]
 		)
 	) {

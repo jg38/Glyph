@@ -7,8 +7,8 @@ const GitSyncContext = createContext<GitSyncController | null>(null);
 
 export function GitSyncProvider({ children }: { children: ReactNode }) {
 	const { spacePath } = useSpace();
-	const { saveAllEditors } = useEditorContext();
-	const gitSync = useGitSync({ spacePath, saveEditors: saveAllEditors });
+	const { prepareEditorsForExternalMutation } = useEditorContext();
+	const gitSync = useGitSync({ spacePath, saveEditors: prepareEditorsForExternalMutation });
 	return <GitSyncContext.Provider value={gitSync}>{children}</GitSyncContext.Provider>;
 }
 

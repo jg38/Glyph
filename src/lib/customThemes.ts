@@ -15,7 +15,7 @@ function normalizeHexColor(value: string): string | null {
 
 const CUSTOM_THEME_VERSION = 2;
 const CUSTOM_THEME_ID_PREFIX = "custom:";
-export const CUSTOM_THEME_STYLE_ELEMENT_ID = "glyphCustomThemes";
+export const CUSTOM_THEME_STYLE_ELEMENT_ID = "atlasCustomThemes";
 const MAX_CUSTOM_THEME_NAME_LENGTH = 40;
 
 export type CustomUiThemeId = `${typeof CUSTOM_THEME_ID_PREFIX}${string}`;
@@ -65,7 +65,7 @@ export interface CustomTheme {
 	dark: CustomThemeColors;
 }
 
-/** Mirrors the shipped Glyph light/dark themes so edits start from real values. */
+/** Mirrors the shipped Atlas light/dark themes so edits start from real values. */
 const CUSTOM_THEME_TEMPLATE: CustomTheme = {
 	version: CUSTOM_THEME_VERSION,
 	name: "My Theme",

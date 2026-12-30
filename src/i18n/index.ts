@@ -1,3 +1,4 @@
+import { appName } from "../lib/appBrand";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { loadSettings } from "../lib/settings";
@@ -33,6 +34,7 @@ export async function initI18n(): Promise<typeof i18n> {
 		ns: [...namespaces],
 		interpolation: {
 			escapeValue: false,
+			defaultVariables: { appName },
 		},
 		returnNull: false,
 	});

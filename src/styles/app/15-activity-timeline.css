@@ -10,7 +10,7 @@
 	padding: calc(var(--header-height) + 28px) clamp(40px, 4vw, 56px) clamp(34px, 5vw, 64px);
 	background: var(--bg-primary);
 	gap: 26px;
-	/* Rows fade out at the window's bottom edge instead of being cut mid-glyph. */
+	/* Rows fade out at the window's bottom edge instead of being cut mid-atlas. */
 	mask-image: linear-gradient(to top, transparent, #000 var(--scroll-fade-size));
 }
 

@@ -21,49 +21,49 @@ export const EDITOR_TEXT_COLORS = [
 	{
 		id: "gray",
 		label: "Gray",
-		cssVar: "--glyph-inline-color-gray",
+		cssVar: "--atlas-inline-color-gray",
 		fallbackHex: "#626f86",
 	},
 	{
 		id: "brown",
 		label: "Brown",
-		cssVar: "--glyph-inline-color-brown",
+		cssVar: "--atlas-inline-color-brown",
 		fallbackHex: "#9f6b53",
 	},
 	{
 		id: "orange",
 		label: "Orange",
-		cssVar: "--glyph-inline-color-orange",
+		cssVar: "--atlas-inline-color-orange",
 		fallbackHex: "#d9730d",
 	},
 	{
 		id: "yellow",
 		label: "Yellow",
-		cssVar: "--glyph-inline-color-yellow",
+		cssVar: "--atlas-inline-color-yellow",
 		fallbackHex: "#cb912f",
 	},
 	{
 		id: "green",
 		label: "Green",
-		cssVar: "--glyph-inline-color-green",
+		cssVar: "--atlas-inline-color-green",
 		fallbackHex: "#448361",
 	},
 	{
 		id: "blue",
 		label: "Blue",
-		cssVar: "--glyph-inline-color-blue",
+		cssVar: "--atlas-inline-color-blue",
 		fallbackHex: "#0c66e4",
 	},
 	{
 		id: "purple",
 		label: "Purple",
-		cssVar: "--glyph-inline-color-purple",
+		cssVar: "--atlas-inline-color-purple",
 		fallbackHex: "#7e5bef",
 	},
 	{
 		id: "red",
 		label: "Red",
-		cssVar: "--glyph-inline-color-red",
+		cssVar: "--atlas-inline-color-red",
 		fallbackHex: "#e03e3e",
 	},
 ] as const satisfies readonly EditorTextColorOption[];
@@ -92,11 +92,11 @@ export function getEditorTextColorStyle(color: EditorTextColor) {
 }
 
 export function getEditorTextColorMarkdownOpenTag(color: EditorTextColor) {
-	return `<span data-glyph-color="${color}" style="${getEditorTextColorStyle(color)}">`;
+	return `<span data-atlas-color="${color}" style="${getEditorTextColorStyle(color)}">`;
 }
 
 export function getEditorTextColorBridgeOpenToken(color: EditorTextColor) {
-	return `{{glyph-color:${color}}}`;
+	return `{{atlas-color:${color}}}`;
 }
 
-export const EDITOR_TEXT_COLOR_BRIDGE_CLOSE_TOKEN = "{{/glyph-color}}";
+export const EDITOR_TEXT_COLOR_BRIDGE_CLOSE_TOKEN = "{{/atlas-color}}";

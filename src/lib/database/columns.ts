@@ -4,7 +4,7 @@ import type { DatabaseColumn, DatabasePropertyOption } from "./types";
 const RESERVED_PROPERTY_KEYS = new Set([
 	"created",
 	"folder",
-	"glyph",
+	"atlas",
 	"linked_notes",
 	"path",
 	"tags",

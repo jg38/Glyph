@@ -62,7 +62,7 @@ export function TaskFilterBar({ filters, onChange }: TaskFilterBarProps) {
 						{available.map((kind) => (
 							<DropdownMenuItem key={kind} onClick={() => addFilter(kind)}>
 								<DropdownMenuItemIcon icon={TASK_FILTER_ICONS[kind]} />
-								<span className="glyphMenuItemLabel">{t(`tasks.filters.kinds.${kind}`)}</span>
+								<span className="atlasMenuItemLabel">{t(`tasks.filters.kinds.${kind}`)}</span>
 							</DropdownMenuItem>
 						))}
 					</DropdownMenuContent>

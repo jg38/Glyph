@@ -9,7 +9,7 @@ import {
 	PopoverTitle,
 } from "../../ui/shadcn/popover";
 import type { MathEditRequest } from "../extensions/math/mathOptions";
-import { GLYPH_KATEX_OPTIONS } from "../extensions/math/mathOptions";
+import { ATLAS_KATEX_OPTIONS } from "../extensions/math/mathOptions";
 import { LatexSourceEditor } from "./LatexSourceEditor";
 
 interface MathNodeEditorProps {
@@ -46,7 +46,7 @@ export function MathNodeEditor({
 		const frame = window.requestAnimationFrame(() => {
 			try {
 				katex.render(draft || "\\;", preview, {
-					...GLYPH_KATEX_OPTIONS,
+					...ATLAS_KATEX_OPTIONS,
 					displayMode: request.kind === "block",
 					throwOnError: true,
 				});

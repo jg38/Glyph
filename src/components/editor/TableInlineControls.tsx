@@ -184,7 +184,7 @@ const TableAxisControl = memo(function TableAxisControl({
 							onClick={() => runCapturedCommand(item.command)}
 						>
 							<DropdownMenuItemIcon icon={item.icon} />
-							<span className="glyphMenuItemLabel">{item.label}</span>
+							<span className="atlasMenuItemLabel">{item.label}</span>
 						</DropdownMenuItem>
 					);
 				})}

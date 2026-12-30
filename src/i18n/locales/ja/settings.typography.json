@@ -3,7 +3,7 @@
 	"sectionDescription": "インターフェース書体、コードスタイル、読書スケールを個別に調整します。",
 	"interfaceFont": {
 		"label": "インターフェースフォント",
-		"description": "ナビゲーション、設定、Glyph のほとんどの UI テキストに使用されます。"
+		"description": "ナビゲーション、設定、Atlas のほとんどの UI テキストに使用されます。"
 	},
 	"editorFont": {
 		"label": "エディタフォント",

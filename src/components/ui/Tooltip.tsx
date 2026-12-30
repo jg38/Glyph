@@ -24,9 +24,9 @@ interface TooltipProps {
 
 function TooltipKeys({ shortcut }: { shortcut: Shortcut }) {
 	return (
-		<span className="glyphTooltipKeys" aria-hidden="true">
+		<span className="atlasTooltipKeys" aria-hidden="true">
 			{formatShortcutPartsForPlatform(shortcut).map((key) => (
-				<kbd key={key} className="glyphTooltipKey">
+				<kbd key={key} className="atlasTooltipKey">
 					{key}
 				</kbd>
 			))}
@@ -43,15 +43,15 @@ export function Tooltip({ label, shortcut, children }: TooltipProps) {
 			<TooltipPrimitive.Trigger render={children} />
 			<TooltipPrimitive.Portal>
 				<TooltipPrimitive.Positioner
-					className="glyphTooltipPositioner"
+					className="atlasTooltipPositioner"
 					side="bottom"
 					sideOffset={TOOLTIP_SIDE_OFFSET_PX}
 				>
 					<TooltipPrimitive.Popup
-						className="glyphTooltip"
+						className="atlasTooltip"
 						data-keycaps={keycapsOnly ? "true" : undefined}
 					>
-						{keycapsOnly ? null : <span className="glyphTooltipLabel">{label}</span>}
+						{keycapsOnly ? null : <span className="atlasTooltipLabel">{label}</span>}
 						{shortcut ? <TooltipKeys shortcut={shortcut} /> : null}
 					</TooltipPrimitive.Popup>
 				</TooltipPrimitive.Positioner>

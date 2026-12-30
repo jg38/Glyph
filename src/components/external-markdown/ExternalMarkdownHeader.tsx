@@ -9,7 +9,7 @@ interface ExternalMarkdownHeaderProps {
 	mode: EditorViewMode;
 	onModeChange: (mode: EditorViewMode) => void;
 	onReveal: () => void;
-	onOpenInGlyph: () => void;
+	onOpenInAtlas: () => void;
 }
 
 export function ExternalMarkdownHeader({
@@ -19,7 +19,7 @@ export function ExternalMarkdownHeader({
 	mode,
 	onModeChange,
 	onReveal,
-	onOpenInGlyph,
+	onOpenInAtlas,
 }: ExternalMarkdownHeaderProps) {
 	return (
 		<div className="externalMarkdownOverlayChrome">
@@ -47,9 +47,9 @@ export function ExternalMarkdownHeader({
 						type="button"
 						className="externalMarkdownHeaderButton"
 						title="Save and open this note in the main window"
-						onClick={onOpenInGlyph}
+						onClick={onOpenInAtlas}
 					>
-						Open in Glyph
+						Open in Atlas
 					</button>
 				) : null}
 				<div className="externalMarkdownModeSwitch">

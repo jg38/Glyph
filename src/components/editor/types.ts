@@ -13,7 +13,7 @@ export type RolloverMoveTarget = "today" | "tomorrow";
  * view shows (re-highlighting, resolved image URLs). They change no Markdown,
  * so they must not sync the note back out or mark it edited.
  */
-export const VIEW_ONLY_TRANSACTION_META = "glyph:view-only";
+export const VIEW_ONLY_TRANSACTION_META = "atlas:view-only";
 
 /** Position of a task within the editor's unfinished-task list. */
 export interface RolloverTaskPosition {

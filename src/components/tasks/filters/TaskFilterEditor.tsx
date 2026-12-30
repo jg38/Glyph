@@ -4,7 +4,7 @@ import { TASK_PRIORITIES, isTaskPriority } from "@/lib/taskFields/taskPriority";
 import { priorityFilterLabelKey } from "../model/taskPriority";
 import { TASK_STATUS_KINDS } from "@/lib/taskFields/taskStatus";
 import { TaskPriorityIcon } from "../row/TaskPriorityIcon";
-import { TaskStatusGlyph } from "../row/TaskStatusGlyph";
+import { TaskStatusSymbol } from "../row/TaskStatusSymbol";
 import type { TaskFilterState } from "../viewState/taskViewState";
 import { TaskCheckList } from "./TaskCheckList";
 import { FolderFilterEditor, NoteFilterEditor, TagFilterEditor } from "./TaskFilterListEditors";
@@ -27,7 +27,7 @@ function StatusFilterEditor({ filters, onChange }: Omit<TaskFilterEditorProps, "
 			items={TASK_STATUS_KINDS.map((kind) => ({
 				id: kind,
 				label: t(`tasks.status.${kind}`),
-				icon: <TaskStatusGlyph status={kind} />,
+				icon: <TaskStatusSymbol status={kind} />,
 				selected: filters.statuses.includes(kind),
 			}))}
 			onToggle={(id) => {

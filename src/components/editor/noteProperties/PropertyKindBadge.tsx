@@ -19,7 +19,7 @@ import {
 interface PropertyKindBadgeProps {
 	kind: string;
 	locked: boolean;
-	/** The property's name: known keys (title, aliases, created, status) show their own glyph. */
+	/** The property's name: known keys (title, aliases, created, status) show their own symbol. */
 	propertyKey?: string;
 	onSelect: (kind: PropertyKind) => void;
 }
@@ -66,7 +66,7 @@ export function PropertyKindBadge({
 					{PROPERTY_KINDS.map((menuKind) => (
 						<DropdownMenuRadioItem key={menuKind} value={menuKind} closeOnClick>
 							<DropdownMenuItemIcon icon={PROPERTY_KIND_ICONS[menuKind]} />
-							<span className="glyphMenuItemLabel">{t(`propertyKind.kinds.${menuKind}`)}</span>
+							<span className="atlasMenuItemLabel">{t(`propertyKind.kinds.${menuKind}`)}</span>
 						</DropdownMenuRadioItem>
 					))}
 				</DropdownMenuRadioGroup>

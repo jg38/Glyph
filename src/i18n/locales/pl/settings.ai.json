@@ -13,21 +13,21 @@
 			"agents": {
 				"label": "Agenci",
 				"description": "Użyj agenta AI lub konta połączonego z tym Makiem.",
-				"providerDescription": "Wybierz agenta, którego ma używać Glyph. Każdy agent zachowuje własną konfigurację."
+				"providerDescription": "Wybierz agenta, którego ma używać Atlas. Każdy agent zachowuje własną konfigurację."
 			},
 			"local": {
 				"label": "Lokalnie",
 				"description": "Uruchamiaj modele prywatnie na tym Macu.",
-				"providerDescription": "Wybierz lokalne środowisko modeli, z którym ma się połączyć Glyph."
+				"providerDescription": "Wybierz lokalne środowisko modeli, z którym ma się połączyć Atlas."
 			},
 			"api": {
 				"description": "Połącz się bezpośrednio za pomocą klucza API dostawcy.",
-				"providerDescription": "Wybierz dostawcę, którego interfejsu API i modeli ma używać Glyph."
+				"providerDescription": "Wybierz dostawcę, którego interfejsu API i modeli ma używać Atlas."
 			}
 		}
 	},
 	"model": {
-		"description": "Glyph pobiera dostępne modele wybranego dostawcy, gdy pozwalają na to dane logowania.",
+		"description": "Atlas pobiera dostępne modele wybranego dostawcy, gdy pozwalają na to dane logowania.",
 		"placeholder": "Wybierz model...",
 		"connecting": "Łączenie...",
 		"needsApiKey": "Zapisz klucz API, aby wczytać modele tego dostawcy.",

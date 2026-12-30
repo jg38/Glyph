@@ -306,7 +306,7 @@ mod tests {
 
     fn temp_space() -> std::path::PathBuf {
         let root =
-            std::env::temp_dir().join(format!("glyph-search-matches-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("atlas-search-matches-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&root).unwrap();
         root
     }

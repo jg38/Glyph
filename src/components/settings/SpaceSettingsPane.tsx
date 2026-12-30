@@ -396,7 +396,7 @@ export function SpaceSettingsPane() {
 					<SettingsRow
 						searchId="space-daily-notes-folder"
 						label="Folder"
-						description="Glyph stores dated notes relative to the active space."
+						description="Atlas stores dated notes relative to the active space."
 						stacked
 						interactive={false}
 					>

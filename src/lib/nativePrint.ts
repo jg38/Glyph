@@ -1,7 +1,7 @@
 import { invoke } from "./tauri";
 
-const PRINT_ROOT_ID = "glyph-native-print-document";
-const PRINT_STYLE_ID = "glyph-native-print-styles";
+const PRINT_ROOT_ID = "atlas-native-print-document";
+const PRINT_STYLE_ID = "atlas-native-print-styles";
 const PRINT_IMAGE_WAIT_TIMEOUT_MS = 10_000;
 
 function afterNextPaint(): Promise<void> {

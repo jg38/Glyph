@@ -1,12 +1,12 @@
-# Contributing to Glyph
+# Contributing to Atlas
 
-Thanks for your interest in Glyph.
+Thanks for your interest in Atlas.
 
-Glyph is an offline-first desktop notes app built with React, TypeScript, Tauri, and Rust. The project is currently maintained with a strong macOS focus.
+Atlas is an offline-first desktop notes app built with React, TypeScript, Tauri, and Rust. The project is currently maintained with a strong macOS focus.
 
 ## ⚠️ Pull requests are not accepted at this time
 
-Glyph is maintained by one person and I am not reviewing or merging external pull requests right now. Unsolicited PRs will be closed without review, even if the change is good.
+Atlas is maintained by one person and I am not reviewing or merging external pull requests right now. Unsolicited PRs will be closed without review, even if the change is good.
 
 That said, I do want to hear about problems. If you have found something crucial, like a data-loss bug, a security issue, or a broken core workflow:
 
@@ -15,19 +15,18 @@ That said, I do want to hear about problems. If you have found something crucial
 
 For security issues, please reach out on Discord first rather than filing a public issue.
 
-The rest of this document is for people building Glyph from source for their own use. It is not an invitation to send patches.
+The rest of this document is for people building Atlas from source for their own use. It is not an invitation to send patches.
 
 ## Scope and support
 
-- Glyph is currently supported on macOS.
+- Atlas is currently supported on macOS.
 - Windows-specific issues and support requests are not being accepted right now.
 - Linux support is also not an active focus.
 
 ## Before you start
 
 - Check existing issues before opening a new one.
-- For bugs, use the bug report form and include whether you are using an official GitHub release build, a trial/licensed build, or a self-built community build.
-- Use the licensing/support issue form for trial, activation, or Gumroad questions.
+- For bugs, use the bug report form and include whether you are using a release or self-built community build.
 
 ## Development setup
 
@@ -85,16 +84,15 @@ cd src-tauri && cargo check
 - Aim for roughly 200 lines per file; split into submodules when a file outgrows that.
 - Keep CSS simple and lean on the existing component system instead of over-engineering styles.
 - In Rust code, prefer the existing safe helpers such as `paths::join_under()` for space paths and atomic writes where appropriate.
-- Do not log secrets, license keys, or other sensitive user data.
+- Do not log secrets, or other sensitive user data.
 - Follow the existing architecture instead of introducing parallel abstractions.
 - Use a hard cutover approach. Do not add backward-compatibility layers for old behavior.
 
-## If you fork Glyph
+## If you fork Atlas
 
-Glyph is AGPL-3.0, so you are free to fork and modify it. Keep in mind:
+Atlas is AGPL-3.0, so you are free to fork and modify it. Keep in mind:
 
 - Self-built community builds are not supported. Please say which build you are on when reporting a bug.
-- Licensing and update code paths behave differently in official builds versus self-built builds.
 
 ## If you are unsure
 

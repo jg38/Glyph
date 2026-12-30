@@ -7,8 +7,8 @@ export interface UiThemeOption<T extends string> {
 
 export const LIGHT_THEME_OPTIONS = [
 	{
-		id: "glyph-default",
-		label: "Glyph",
+		id: "atlas-default",
+		label: "Atlas",
 	},
 	{
 		id: "alucard",
@@ -90,8 +90,8 @@ export const LIGHT_THEME_OPTIONS = [
 
 export const DARK_THEME_OPTIONS = [
 	{
-		id: "glyph-default-dark",
-		label: "Glyph",
+		id: "atlas-default-dark",
+		label: "Atlas",
 	},
 	{
 		id: "ayu-dark",
@@ -184,18 +184,18 @@ type UiBuiltInDarkThemeId = (typeof DARK_THEME_OPTIONS)[number]["id"];
 export type UiLightThemeId = UiBuiltInLightThemeId | CustomUiThemeId;
 export type UiDarkThemeId = UiBuiltInDarkThemeId | CustomUiThemeId;
 
-export const GLYPH_DEFAULT_LIGHT_THEME_ID: UiLightThemeId = "glyph-default";
-export const GLYPH_DEFAULT_DARK_THEME_ID: UiDarkThemeId = "glyph-default-dark";
+export const ATLAS_DEFAULT_LIGHT_THEME_ID: UiLightThemeId = "atlas-default";
+export const ATLAS_DEFAULT_DARK_THEME_ID: UiDarkThemeId = "atlas-default-dark";
 
 const LIGHT_THEME_IDS = new Set<string>(LIGHT_THEME_OPTIONS.map((option) => option.id));
 const DARK_THEME_IDS = new Set<string>(DARK_THEME_OPTIONS.map((option) => option.id));
 
 export function asUiLightThemeId(value: unknown): UiLightThemeId {
-	return isUiLightThemeId(value) ? value : GLYPH_DEFAULT_LIGHT_THEME_ID;
+	return isUiLightThemeId(value) ? value : ATLAS_DEFAULT_LIGHT_THEME_ID;
 }
 
 export function asUiDarkThemeId(value: unknown): UiDarkThemeId {
-	return isUiDarkThemeId(value) ? value : GLYPH_DEFAULT_DARK_THEME_ID;
+	return isUiDarkThemeId(value) ? value : ATLAS_DEFAULT_DARK_THEME_ID;
 }
 
 export function isUiLightThemeId(value: unknown): value is UiLightThemeId {
@@ -218,8 +218,8 @@ export function isReservedUiThemeName(name: string): boolean {
 	);
 }
 
-export function getGlyphDefaultThemeId(mode: "light" | "dark"): UiLightThemeId | UiDarkThemeId {
-	return mode === "light" ? GLYPH_DEFAULT_LIGHT_THEME_ID : GLYPH_DEFAULT_DARK_THEME_ID;
+export function getAtlasDefaultThemeId(mode: "light" | "dark"): UiLightThemeId | UiDarkThemeId {
+	return mode === "light" ? ATLAS_DEFAULT_LIGHT_THEME_ID : ATLAS_DEFAULT_DARK_THEME_ID;
 }
 
 export function sortUiThemeOptions<T extends string>(
@@ -230,7 +230,7 @@ export function sortUiThemeOptions<T extends string>(
 		return [...options];
 	}
 
-	const defaultId = getGlyphDefaultThemeId(mode);
+	const defaultId = getAtlasDefaultThemeId(mode);
 	const defaultOption = options.find((option) => option.id === defaultId);
 	if (!defaultOption) {
 		return [...options].sort((a, b) => a.label.localeCompare(b.label));

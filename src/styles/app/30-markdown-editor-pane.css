@@ -463,7 +463,7 @@
 	color: var(--text-tertiary);
 }
 
-/* Same icon column as the property rows (.notePropertyRow): 18px slot, 8px gap, tertiary glyph. */
+/* Same icon column as the property rows (.notePropertyRow): 18px slot, 8px gap, tertiary symbol. */
 .markdownEditorInfoRowLabel {
 	min-width: 0;
 	display: flex;

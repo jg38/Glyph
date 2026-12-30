@@ -28,6 +28,6 @@
 	white-space: pre;
 }
 
-.taskOptionMenuHint + .glyphMenuItemCheck {
+.taskOptionMenuHint + .atlasMenuItemCheck {
 	margin-left: 6px;
 }

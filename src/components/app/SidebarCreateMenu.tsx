@@ -100,8 +100,8 @@ function CreateMenuItem({
 	return (
 		<DropdownMenuItem onClick={onClick}>
 			<DropdownMenuItemIcon icon={icon} />
-			<span className="glyphMenuItemLabel">{label}</span>
-			{shortcut ? <span className="glyphMenuItemTrailing">{shortcut}</span> : null}
+			<span className="atlasMenuItemLabel">{label}</span>
+			{shortcut ? <span className="atlasMenuItemTrailing">{shortcut}</span> : null}
 		</DropdownMenuItem>
 	);
 }

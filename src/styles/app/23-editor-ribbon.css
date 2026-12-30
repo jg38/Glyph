@@ -93,8 +93,8 @@
 	cursor: not-allowed;
 }
 
-/* 8px before the glyph, like the icon inset of a 30px button, so both ends of the ribbon
-   have the same padding to the first and last glyph. */
+/* 8px before the symbol, like the icon inset of a 30px button, so both ends of the ribbon
+   have the same padding to the first and last symbol. */
 .rfNodeNoteEditorRibbon .ribbonMenuBtn {
 	width: auto;
 	padding: 0 4px 0 8px;
@@ -114,7 +114,7 @@
 	transform: translateX(-50%);
 }
 
-.ribbonSwatchGlyph {
+.ribbonSwatchAtlas {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -128,7 +128,7 @@
 	line-height: 1;
 }
 
-/* The colour bar under the highlighter pulls the pair's optical centre down; lift the glyph. */
+/* The colour bar under the highlighter pulls the pair's optical centre down; lift the symbol. */
 .rfNodeNoteEditorRibbon .ribbonBtn:has(.ribbonSwatchBar) svg {
 	transform: translateY(-2.5px);
 }

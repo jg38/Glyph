@@ -3,7 +3,7 @@
 	"sectionDescription": "Tune interface type, code styling, and reading scale independently.",
 	"interfaceFont": {
 		"label": "Interface font",
-		"description": "Used for navigation, settings, and most UI copy across Glyph."
+		"description": "Used for navigation, settings, and most UI copy across Atlas."
 	},
 	"editorFont": {
 		"label": "Editor font",

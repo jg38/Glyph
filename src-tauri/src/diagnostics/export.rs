@@ -6,18 +6,17 @@ use std::time::{Duration, SystemTime};
 use super::{copy_logs_into, logging_enabled, redact};
 use crate::io_atomic;
 
-const BUNDLE_FOLDER_NAME: &str = "Glyph Diagnostics";
+const BUNDLE_FOLDER_NAME: &str = "Atlas Diagnostics";
 const MAX_CRASH_REPORTS: usize = 10;
 const MAX_CRASH_REPORT_AGE: Duration = Duration::from_secs(30 * 24 * 60 * 60);
 
 pub(super) struct BundleInfo {
     pub app_version: String,
-    pub release_channel: String,
 }
 
 pub(super) fn default_file_name() -> String {
     format!(
-        "Glyph Diagnostics {}.zip",
+        "Atlas Diagnostics {}.zip",
         chrono::Local::now().format("%Y-%m-%d %H.%M.%S")
     )
 }
@@ -26,7 +25,7 @@ pub(super) fn default_file_name() -> String {
 /// to the user's chosen destination.
 pub(super) fn write_bundle(info: &BundleInfo, destination: &Path) -> Result<(), String> {
     let staging_root =
-        std::env::temp_dir().join(format!("glyph-diagnostics-{}", uuid::Uuid::new_v4()));
+        std::env::temp_dir().join(format!("atlas-diagnostics-{}", uuid::Uuid::new_v4()));
     let result = write_bundle_in(&staging_root, info, destination);
     let _ = fs::remove_dir_all(&staging_root);
     result
@@ -75,7 +74,7 @@ fn write_bundle_in(
 }
 
 /// macOS writes native crash reports here; they cover crashes in WebKit and
-/// AppKit that never reach Glyph's own log.
+/// AppKit that never reach Atlas's own log.
 fn recent_crash_reports() -> Vec<PathBuf> {
     let Some(home) = std::env::var_os("HOME") else {
         return Vec::new();
@@ -89,11 +88,11 @@ fn recent_crash_reports() -> Vec<PathBuf> {
         .filter_map(Result::ok)
         .filter_map(|entry| {
             let name = entry.file_name().to_string_lossy().to_lowercase();
-            let is_glyph_report = (name.starts_with("glyph-")
-                || name.starts_with("glyph.")
-                || name.starts_with("glyph_"))
+            let is_atlas_report = (name.starts_with("atlas-")
+                || name.starts_with("atlas.")
+                || name.starts_with("atlas_"))
                 && (name.ends_with(".ips") || name.ends_with(".crash"));
-            if !is_glyph_report {
+            if !is_atlas_report {
                 return None;
             }
             let modified = entry.metadata().ok()?.modified().ok()?;
@@ -122,8 +121,7 @@ fn sw_vers(flag: &str) -> String {
 fn summary(info: &BundleInfo, crash_report_count: usize) -> String {
     let logging = if logging_enabled() { "on" } else { "off" };
     [
-        format!("Glyph version: {}", info.app_version),
-        format!("Release channel: {}", info.release_channel),
+        format!("Atlas version: {}", info.app_version),
         format!(
             "macOS: {} ({})",
             sw_vers("-productVersion"),

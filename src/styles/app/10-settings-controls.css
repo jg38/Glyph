@@ -414,7 +414,7 @@
 	transition: background-color var(--transition-fast);
 }
 
-.settingsSelectTrigger .glyphSelectChevron {
+.settingsSelectTrigger .atlasSelectChevron {
 	color: var(--text-secondary);
 }
 
@@ -431,7 +431,7 @@
 	align-self: flex-end;
 }
 
-.settingsSelectTrigger .glyphSelectIcon {
+.settingsSelectTrigger .atlasSelectIcon {
 	display: none;
 }
 

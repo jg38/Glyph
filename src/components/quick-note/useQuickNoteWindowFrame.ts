@@ -8,7 +8,7 @@ import {
 } from "@tauri-apps/api/window";
 import { useEffect, useRef, useState } from "react";
 
-const FRAME_STORAGE_KEY = "glyph.quickNote.logicalFrame";
+const FRAME_STORAGE_KEY = "atlas.quickNote.logicalFrame";
 const MIN_WINDOW_HEIGHT = 210;
 const MAX_WINDOW_HEIGHT = 620;
 /** Rounding and OS chrome make exact size matches unreliable. */

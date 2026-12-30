@@ -2,7 +2,6 @@ import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { useSpace, useUILayoutContext } from "../../contexts";
 import { spaceDisplayName } from "../../lib/spaceRegistry";
-import { SettingsNavFooter } from "./SettingsNavFooter";
 import { SettingsNavSearchField } from "./SettingsNavSearchField";
 import { SETTINGS_TAB_GROUPS, type SettingsTabGroup } from "./settingsConfig";
 import { localizedSettingsTabLabel } from "./settingsSearch";
@@ -65,7 +64,6 @@ export const SettingsNav = memo(function SettingsNav() {
 					</section>
 				))}
 			</div>
-			<SettingsNavFooter />
 		</div>
 	);
 });

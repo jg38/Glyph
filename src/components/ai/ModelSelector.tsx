@@ -89,7 +89,7 @@ export function ModelSelector({ profileId, value, onChange, provider }: ModelSel
 				{modelsQuery.isPending || (modelsQuery.isFetching && !models?.length) ? (
 					<DropdownMenuItem disabled>
 						<DropdownMenuItemIcon icon={Loading03Icon} />
-						<span className="glyphMenuItemLabel">{t("ai.modelSelector.loading")}</span>
+						<span className="atlasMenuItemLabel">{t("ai.modelSelector.loading")}</span>
 					</DropdownMenuItem>
 				) : models?.length ? (
 					models.map((model) => {
@@ -99,12 +99,12 @@ export function ModelSelector({ profileId, value, onChange, provider }: ModelSel
 								{modelLogoProvider && providerLogoMap[modelLogoProvider] ? (
 									<ProviderLogo
 										provider={modelLogoProvider}
-										className={`glyphMenuItemIcon ${styles.menuLogo}`}
+										className={`atlasMenuItemIcon ${styles.menuLogo}`}
 									/>
 								) : (
 									<DropdownMenuItemIcon icon={AiChipIcon} />
 								)}
-								<span className="glyphMenuItemLabel" title={model.name}>
+								<span className="atlasMenuItemLabel" title={model.name}>
 									{model.name}
 								</span>
 								{model.id === value ? <DropdownMenuItemCheck /> : null}
@@ -115,17 +115,17 @@ export function ModelSelector({ profileId, value, onChange, provider }: ModelSel
 					<>
 						<DropdownMenuItem disabled title={extractErrorMessage(modelsQuery.error)}>
 							<DropdownMenuItemIcon icon={Alert02Icon} />
-							<span className="glyphMenuItemLabel">{t("ai.modelSelector.loadFailed")}</span>
+							<span className="atlasMenuItemLabel">{t("ai.modelSelector.loadFailed")}</span>
 						</DropdownMenuItem>
 						<DropdownMenuItem closeOnClick={false} onClick={() => void modelsQuery.refetch()}>
 							<DropdownMenuItemIcon icon={RefreshIcon} />
-							<span className="glyphMenuItemLabel">{t("ai.modelSelector.retry")}</span>
+							<span className="atlasMenuItemLabel">{t("ai.modelSelector.retry")}</span>
 						</DropdownMenuItem>
 					</>
 				) : (
 					<DropdownMenuItem disabled>
 						<DropdownMenuItemIcon icon={InformationCircleIcon} />
-						<span className="glyphMenuItemLabel">{t("ai.modelSelector.empty")}</span>
+						<span className="atlasMenuItemLabel">{t("ai.modelSelector.empty")}</span>
 					</DropdownMenuItem>
 				)}
 			</DropdownMenuContent>

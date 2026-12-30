@@ -3,7 +3,7 @@ import { BlockMath, InlineMath } from "@tiptap/extension-mathematics";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import {
-	GLYPH_KATEX_OPTIONS,
+	ATLAS_KATEX_OPTIONS,
 	type MathEditRequest,
 	blockMathMarkdown,
 	inlineDisplayMathMarkdown,
@@ -13,7 +13,7 @@ import {
 	matchInlineMath,
 } from "./mathOptions";
 
-interface CreateGlyphMathExtensionsOptions {
+interface CreateAtlasMathExtensionsOptions {
 	onEditRequest: (request: MathEditRequest) => void;
 }
 
@@ -27,8 +27,8 @@ function displayFromToken(token: MarkdownToken): boolean {
 	return value === true;
 }
 
-export function createGlyphMathExtensions({ onEditRequest }: CreateGlyphMathExtensionsOptions) {
-	const GlyphInlineMath = InlineMath.extend({
+export function createAtlasMathExtensions({ onEditRequest }: CreateAtlasMathExtensionsOptions) {
+	const AtlasInlineMath = InlineMath.extend({
 		addAttributes() {
 			return {
 				latex: {
@@ -151,10 +151,10 @@ export function createGlyphMathExtensions({ onEditRequest }: CreateGlyphMathExte
 			];
 		},
 	}).configure({
-		katexOptions: GLYPH_KATEX_OPTIONS,
+		katexOptions: ATLAS_KATEX_OPTIONS,
 	});
 
-	const GlyphBlockMath = BlockMath.extend({
+	const AtlasBlockMath = BlockMath.extend({
 		parseMarkdown(token) {
 			return { type: "blockMath", attrs: { latex: latexFromToken(token) } };
 		},
@@ -179,9 +179,9 @@ export function createGlyphMathExtensions({ onEditRequest }: CreateGlyphMathExte
 			return [];
 		},
 	}).configure({
-		katexOptions: GLYPH_KATEX_OPTIONS,
+		katexOptions: ATLAS_KATEX_OPTIONS,
 		onClick: (node, pos) => onEditRequest({ kind: "block", latex: String(node.attrs.latex), pos }),
 	});
 
-	return [GlyphInlineMath, GlyphBlockMath];
+	return [AtlasInlineMath, AtlasBlockMath];
 }

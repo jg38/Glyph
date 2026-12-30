@@ -1,7 +1,7 @@
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 
-use crate::glyph_paths;
+use crate::atlas_paths;
 use crate::index::paths as index_paths;
 
 #[derive(Serialize)]
@@ -26,10 +26,10 @@ This folder is yours. Every note in it is a plain Markdown file, so other apps c
 
 "#;
 
-pub fn ensure_glyph_dirs(root: &Path) -> Result<(), String> {
-    let _ = glyph_paths::ensure_glyph_dir(root)?;
-    let _ = glyph_paths::ensure_glyph_cache_dir(root)?;
-    let _ = glyph_paths::ensure_glyph_app_dir(root)?;
+pub fn ensure_atlas_dirs(root: &Path) -> Result<(), String> {
+    let _ = atlas_paths::ensure_atlas_dir(root)?;
+    let _ = atlas_paths::ensure_atlas_cache_dir(root)?;
+    let _ = atlas_paths::ensure_atlas_app_dir(root)?;
     Ok(())
 }
 
@@ -44,7 +44,7 @@ pub fn canonicalize_dir(path: &Path) -> Result<PathBuf, String> {
 pub fn create_or_open_impl(root: &Path) -> Result<(SpaceInfo, bool), String> {
     index_paths::register_space(root)?;
     index_paths::remove_stale_in_space_db(root);
-    ensure_glyph_dirs(root)?;
+    ensure_atlas_dirs(root)?;
     let _ = cleanup_tmp_files(root);
     let (welcome_note_path, welcome_note_created) = ensure_welcome_note_for_launch(root);
     Ok((
@@ -58,10 +58,10 @@ pub fn create_or_open_impl(root: &Path) -> Result<(SpaceInfo, bool), String> {
 }
 
 fn ensure_welcome_note_for_launch(root: &Path) -> (Option<String>, bool) {
-    let Ok(glyph_app_dir) = glyph_paths::glyph_app_dir(root) else {
+    let Ok(atlas_app_dir) = atlas_paths::atlas_app_dir(root) else {
         return (None, false);
     };
-    let marker = glyph_app_dir.join(WELCOME_NOTE_MARKER);
+    let marker = atlas_app_dir.join(WELCOME_NOTE_MARKER);
     if marker.exists() {
         return (None, false);
     }
@@ -122,7 +122,7 @@ fn cleanup_tmp_files(root: &Path) -> Result<(), String> {
         Ok(())
     }
 
-    if let Ok(dir) = glyph_paths::glyph_dir(root) {
+    if let Ok(dir) = atlas_paths::atlas_dir(root) {
         if dir.is_dir() {
             let _ = recurse(&dir);
         }

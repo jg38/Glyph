@@ -1,42 +1,8 @@
-<p align="center">
-  <img src=".github/assets/logo.png" alt="Glyph logo" width="140" />
-</p>
+# Atlas
 
-<h1 align="center">Glyph</h1>
+![Atlas](public/atlas.png)
 
-<p align="center">
-  <strong>Offline-first notes for macOS</strong><br />
-  Your notes are plain Markdown files on your Mac. Glyph makes them fast to write, search, and organize — no account, no server.
-</p>
-
-<p align="center">
-  <a href="https://github.com/SidhuK/Glyph/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/SidhuK/Glyph?style=flat-square" /></a>
-  <a href="https://github.com/SidhuK/Glyph/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/SidhuK/Glyph/total?style=flat-square" /></a>
-  <a href="https://github.com/SidhuK/Glyph/actions/workflows/pr-checks.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/SidhuK/Glyph/pr-checks.yml?branch=main&style=flat-square&label=CI" /></a>
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/github/license/SidhuK/Glyph?style=flat-square" /></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/SidhuK/Glyph/releases/latest"><strong>Download</strong></a> ·
-  <a href="https://karatsidhu.gumroad.com/l/sqxfay"><strong>Buy a license</strong></a> ·
-  <a href="https://discord.gg/cNqrBfFx7D"><strong>Discord</strong></a>
-</p>
-
-![Glyph with the sidebar, the notes list, a note open in the editor, and the AI chat panel](.github/assets/screenshot.png)
-
-## Install
-
-Glyph runs on Apple Silicon Macs.
-
-**Homebrew**
-
-```bash
-brew install --cask sidhuk/glyph/glyph
-```
-
-**Manual:** download the latest `.dmg` from [GitHub Releases](https://github.com/SidhuK/Glyph/releases/latest) and drag Glyph into Applications. The app updates itself.
-
-Official builds include a **7-day free trial**, after which a one-time license from [Gumroad](https://karatsidhu.gumroad.com/l/sqxfay) is required. The source code is AGPL-3.0, so you are also free to [build it yourself](#build-from-source).
+Offline-first Markdown notes for Apple Silicon Macs. Atlas Dev uses its own application identifier and does not register file or URL handlers.
 
 ## Features
 
@@ -51,46 +17,32 @@ Official builds include a **7-day free trial**, after which a one-time license f
 - **Excalidraw drawings** — sketch diagrams right next to your notes.
 - **Export** — print or export any note to PDF or Word.
 - **Git sync** — optionally sync a space through your own Git remote.
-- **Optional AI** — chat with your notes using OpenAI, Anthropic, Gemini, OpenRouter, Ollama, or any OpenAI-compatible endpoint, or drive coding agents such as Claude Code and Codex from inside Glyph.
+- **Optional AI** — chat with your notes using OpenAI, Anthropic, Gemini, OpenRouter, Ollama, or any OpenAI-compatible endpoint, or drive coding agents such as Claude Code and Codex from inside Atlas.
 - **Themes** — dozens of built-in light and dark themes, including Catppuccin, Gruvbox, Solarized, and Rose Pine.
 - **Localized** — English, German, Spanish, French, Japanese, Korean, Polish, and Brazilian Portuguese.
 
 ## Your data
 
 - **Notes** are ordinary Markdown files in the folder you opened as a space.
-- **Space metadata** (settings, AI history and API keys, caches) lives in a `.glyph/` folder inside that space.
-- **The search index** lives in Glyph's Application Support folder. It is derived entirely from your notes and is safe to delete — Glyph rebuilds it.
+- **Space metadata** (settings, AI history and API keys, caches) lives in a `.atlas/` folder inside that space.
+- **The search index** lives in Atlas's Application Support folder. It is derived entirely from your notes and is safe to delete — Atlas rebuilds it.
 
-Glyph has no cloud service and no account. Nothing leaves your Mac unless you turn on a feature that needs the network: AI requests go directly to the provider you configure, Git sync talks only to your own remote, and the app checks GitHub for updates and Gumroad for license activation.
+Atlas has no cloud service and no account. Nothing leaves your Mac unless you turn on a feature that needs the network: AI requests go directly to the provider you configure and Git sync talks to your own remote. Local builds are updated manually by rebuilding from source.
 
 ## Build from source
 
-Requires macOS on Apple Silicon, Node.js 24, [Vite+](https://vite.plus), Rust stable, and the Xcode Command Line Tools.
+Use Node.js 24, pnpm 10.28.2, stable Rust and the Xcode Command Line Tools. From the repository root, install dependencies once and build each edition separately.
 
 ```bash
-vp install
-vp run tauri dev     # run the app in development
-vp run tauri build   # build Glyph.app
+pnpm install --frozen-lockfile
+pnpm tauri build --bundles app -- --locked
+pnpm tauri build --config src-tauri/tauri.dev.conf.json --bundles app -- --locked
 ```
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full setup and checks.
+For a checkout with the local sandbox installed, use `bash .sandbox.local/build.sh` and `bash .sandbox.local/runtime/build.sh` instead. The scripts sign and verify both bundles.
 
-Built with [Tauri 2](https://tauri.app), Rust, React 19, TypeScript, TipTap, and CodeMirror.
+## Data and license
 
-## Contributing & support
+This fork uses its own metadata and index formats. Test with copies of notes. Old metadata, saved identifiers and embedded editor markers are not migrated.
 
-> ⚠️ **Pull requests are not being accepted right now.**
-> Glyph is developed by a single maintainer and unsolicited PRs will be closed.
-> If you've found something crucial, [open an issue](https://github.com/SidhuK/Glyph/issues/new/choose)
-> or reach out on [Discord](https://discord.gg/cNqrBfFx7D).
-
-- **Bugs and feature requests:** [open an issue](https://github.com/SidhuK/Glyph/issues/new/choose).
-- **Questions and discussion:** [Discord](https://discord.gg/cNqrBfFx7D).
-- **Security model:** see [`SECURITY.md`](SECURITY.md).
-- **Release notes:** [GitHub Releases](https://github.com/SidhuK/Glyph/releases).
-
-Glyph is macOS only. Windows and Linux are not supported.
-
-## License
-
-Glyph's source code is licensed under the [GNU Affero General Public License v3.0](LICENSE). Official release binaries are commercially licensed with a 7-day trial.
+Based on [the original project by Karat Sidhu](https://github.com/SidhuK/Glyph). Distributed under the [GNU AGPL v3](LICENSE).

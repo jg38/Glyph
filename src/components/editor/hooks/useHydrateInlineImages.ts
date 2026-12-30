@@ -99,7 +99,7 @@ function decrementInlineImageHydrationConsumers(sourcePath: string) {
 }
 
 function isDirectImageUrl(src: string): boolean {
-	return /^(https?:|data:|blob:|asset:|tauri:|file:|glyphasset:|\/\/)/i.test(src);
+	return /^(https?:|data:|blob:|asset:|tauri:|file:|atlasasset:|\/\/)/i.test(src);
 }
 
 function dedupeCandidates(href: string): string[] {
@@ -263,30 +263,30 @@ export function useHydrateInlineImages(editor: Editor | null, sourcePath: string
 		const hydrateImage = (image: HTMLImageElement) => {
 			const current = image.getAttribute("src")?.trim() ?? "";
 			if (!current) return;
-			const originalSrc = image.getAttribute("data-glyph-origin-src")?.trim() ?? current;
+			const originalSrc = image.getAttribute("data-atlas-origin-src")?.trim() ?? current;
 			if (!originalSrc || isDirectImageUrl(originalSrc)) return;
-			if (image.getAttribute("data-glyph-origin-src") !== originalSrc) {
-				image.setAttribute("data-glyph-origin-src", originalSrc);
+			if (image.getAttribute("data-atlas-origin-src") !== originalSrc) {
+				image.setAttribute("data-atlas-origin-src", originalSrc);
 			}
 			const resolverKind = getResolverKindForImage(image);
 			const key = getInlineImageCacheKey(sourcePath, originalSrc, resolverKind);
-			if (image.getAttribute("data-glyph-hydrated-key") === key) return;
-			image.dataset.glyphHydrationState = "loading";
+			if (image.getAttribute("data-atlas-hydrated-key") === key) return;
+			image.dataset.atlasHydrationState = "loading";
 			void resolveInlineImageSrc(sourcePath, originalSrc, resolverKind).then((src) => {
 				if (cancelled || editor.isDestroyed || !image.isConnected) return;
-				const currentOrigin = image.getAttribute("data-glyph-origin-src")?.trim() ?? "";
+				const currentOrigin = image.getAttribute("data-atlas-origin-src")?.trim() ?? "";
 				const currentKey = currentOrigin
 					? getInlineImageCacheKey(sourcePath, currentOrigin, getResolverKindForImage(image))
 					: "";
 				if (currentKey !== key) return;
 				if (!src) {
-					image.dataset.glyphHydrationState = "failed";
+					image.dataset.atlasHydrationState = "failed";
 					return;
 				}
 				hydrateImageNodesInDocument(editor, image, originalSrc, src);
-				image.setAttribute("data-glyph-hydrated-key", key);
+				image.setAttribute("data-atlas-hydrated-key", key);
 				image.setAttribute("src", src);
-				image.dataset.glyphHydrationState = "ready";
+				image.dataset.atlasHydrationState = "ready";
 			});
 		};
 
@@ -302,21 +302,21 @@ export function useHydrateInlineImages(editor: Editor | null, sourcePath: string
 				image.loading = "lazy";
 				image.decoding = "async";
 				const current = image.getAttribute("src")?.trim() ?? "";
-				const originalSrc = image.getAttribute("data-glyph-origin-src")?.trim() ?? current;
+				const originalSrc = image.getAttribute("data-atlas-origin-src")?.trim() ?? current;
 				if (!originalSrc || isDirectImageUrl(originalSrc)) continue;
-				if (image.getAttribute("data-glyph-origin-src") !== originalSrc) {
-					image.setAttribute("data-glyph-origin-src", originalSrc);
+				if (image.getAttribute("data-atlas-origin-src") !== originalSrc) {
+					image.setAttribute("data-atlas-origin-src", originalSrc);
 				}
 				const resolverKind = getResolverKindForImage(image);
 				const key = getInlineImageCacheKey(sourcePath, originalSrc, resolverKind);
-				if (image.getAttribute("data-glyph-hydrated-key") === key) continue;
-				if (image.dataset.glyphHydrationState === "loading") continue;
+				if (image.getAttribute("data-atlas-hydrated-key") === key) continue;
+				if (image.dataset.atlasHydrationState === "loading") continue;
 				if (!intersectionObserver) {
 					hydrateImage(image);
 					continue;
 				}
 				if (observedImages.has(image)) continue;
-				image.dataset.glyphHydrationState = "pending";
+				image.dataset.atlasHydrationState = "pending";
 				observedImages.add(image);
 				intersectionObserver.observe(image);
 			}

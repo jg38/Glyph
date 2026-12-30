@@ -46,7 +46,7 @@
 }
 
 /* Search field, page title and close button share one line 34px below the sheet's top edge;
-   the close glyph stays inside the 28px content gutter. */
+   the close symbol stays inside the 28px content gutter. */
 .settingsDialogClose {
 	position: absolute;
 	top: 20px;
@@ -284,35 +284,6 @@
 .settingsPanelSearchSummary {
 	color: var(--text-tertiary);
 	font-size: var(--text-sm);
-}
-
-.settingsSidebarFooter {
-	display: flex;
-	align-items: center;
-	flex-shrink: 0;
-	margin-top: auto;
-	padding: 4px 10px 12px;
-}
-
-.settingsFeedbackLink {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	height: 24px;
-	padding: 0 6px;
-	border-radius: var(--radius-md);
-	color: var(--text-tertiary);
-	font-size: var(--text-xs);
-	font-weight: var(--font-normal);
-}
-
-.settingsFeedbackLink:hover,
-.settingsFeedbackLink:focus-visible {
-	background: transparent;
-	color: var(--text-secondary);
-	text-decoration: underline;
-	text-underline-offset: 3px;
-	outline: none;
 }
 
 .settingsTabPanel {

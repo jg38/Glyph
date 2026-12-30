@@ -69,10 +69,6 @@
 			"menuLabel": "글머리 기호 목록",
 			"description": "글머리 기호 목록을 전환합니다."
 		},
-		"buy-glyph-license": {
-			"label": "Glyph 라이선스 구매",
-			"description": "Glyph 구매 페이지를 엽니다."
-		},
 		"callout_error": {
 			"label": "오류 콜아웃",
 			"menuLabel": "오류 콜아웃",
@@ -301,6 +297,22 @@
 			"label": "새 캔버스",
 			"description": "현재 폴더에 Excalidraw 캔버스를 만듭니다."
 		},
+		"delete-note": {
+			"label": "노트 삭제",
+			"description": "확인 후 파일 또는 노트 목록에서 선택한 노트를 휴지통으로 이동합니다."
+		},
+		"delete-folder": {
+			"label": "폴더 삭제",
+			"description": "확인 후 선택한 폴더와 내용을 휴지통으로 이동합니다."
+		},
+		"rename-item": {
+			"label": "노트 또는 폴더 이름 변경",
+			"description": "파일 또는 노트 목록에서 선택한 항목의 이름을 변경합니다."
+		},
+		"toggle-notes-list": {
+			"label": "노트 목록 전환",
+			"description": "작업 공간에서 노트 목록을 표시하거나 숨깁니다."
+		},
 		"new-folder": {
 			"label": "새 폴더",
 			"description": "새 폴더를 만듭니다."
@@ -374,10 +386,6 @@
 			"menuLabel": "Git Sync 설정 열기",
 			"description": "설정의 Git Sync 섹션을 엽니다."
 		},
-		"open-license-settings": {
-			"label": "라이선스 설정 열기",
-			"description": "설정의 라이선스 섹션을 엽니다."
-		},
 		"open-local-connections": {
 			"label": "로컬 연결 열기",
 			"description": "현재 노트의 로컬 연결을 엽니다."
@@ -446,37 +454,6 @@
 			"label": "초기 설정 다시 실행…",
 			"menuLabel": "초기 설정 다시 실행…",
 			"description": "처음 실행할 때의 설정을 다시 진행합니다."
-		},
-		"open-glyph-website": {
-			"label": "Glyph 웹사이트",
-			"menuLabel": "Glyph 웹사이트",
-			"description": "Glyph 웹사이트를 엽니다."
-		},
-		"open-glyph-changelog": {
-			"label": "변경 기록",
-			"menuLabel": "변경 기록",
-			"description": "게시된 Glyph 변경 기록을 엽니다."
-		},
-		"open-glyph-privacy": {
-			"label": "개인정보 처리방침",
-			"menuLabel": "개인정보 처리방침",
-			"description": "Glyph 개인정보 처리방침을 엽니다."
-		},
-		"open-glyph-terms": {
-			"label": "서비스 약관",
-			"menuLabel": "서비스 약관",
-			"description": "Glyph 서비스 약관을 엽니다."
-		},
-		"open-glyph-discord": {
-			"description": "Glyph 커뮤니티 Discord를 엽니다."
-		},
-		"open-glyph-github": {
-			"description": "GitHub에서 Glyph 저장소를 엽니다."
-		},
-		"open-glyph-x": {
-			"label": "X에서 팔로우",
-			"menuLabel": "X에서 팔로우",
-			"description": "X에서 Karat Sidhu를 엽니다."
 		},
 		"split-editor-above": {
 			"label": "편집기를 위로 분할",

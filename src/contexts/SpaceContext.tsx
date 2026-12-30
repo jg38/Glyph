@@ -85,7 +85,7 @@ function normalizeSpacePaths(paths: readonly string[], currentSpacePath: string 
 
 // Space-level errors surface as top toasts; there is no persistent error state.
 function setError(message: string) {
-	if (message) toast.error(message, { id: "glyph-space-error" });
+	if (message) toast.error(message, { id: "atlas-space-error" });
 }
 
 function requestSpace(request: SpaceOpenRequest) {

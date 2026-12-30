@@ -24,7 +24,7 @@ export function settingsStoreFirstLoadAgeMs(): number {
 export async function withSettingsStoreWriteLock<T>(operation: () => Promise<T>): Promise<T> {
 	const locks = typeof navigator !== "undefined" && "locks" in navigator ? navigator.locks : null;
 	if (locks) {
-		return locks.request("glyph-settings-store-write", operation);
+		return locks.request("atlas-settings-store-write", operation);
 	}
 	const run = settingsStoreWriteQueue.then(operation, operation);
 	settingsStoreWriteQueue = run.catch(() => {});

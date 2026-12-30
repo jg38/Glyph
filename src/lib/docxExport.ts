@@ -22,7 +22,7 @@ async function prepareDocxHtml(html: string, spacePath: string): Promise<string>
 	const paths = Array.from(
 		new Set(
 			images
-				.map((image) => image.getAttribute("data-glyph-export-path")?.trim() ?? "")
+				.map((image) => image.getAttribute("data-atlas-export-path")?.trim() ?? "")
 				.filter(Boolean),
 		),
 	);
@@ -37,7 +37,7 @@ async function prepareDocxHtml(html: string, spacePath: string): Promise<string>
 		}
 	}
 	for (const image of images) {
-		const path = image.getAttribute("data-glyph-export-path")?.trim() ?? "";
+		const path = image.getAttribute("data-atlas-export-path")?.trim() ?? "";
 		if (path) {
 			const dataUrl = dataByPath.get(path);
 			if (!dataUrl) throw new Error(`Could not read image: ${path}`);
@@ -64,7 +64,7 @@ export async function buildDocxBytes(
 	const { default: convertHtmlToDocx } = await import("@turbodocx/html-to-docx");
 	const result = await convertHtmlToDocx(preparedHtml, null, {
 		title: displayNameFromPath(notePath),
-		creator: "Glyph",
+		creator: "Atlas",
 		imageProcessing: { svgHandling: "native" },
 	});
 	if (result instanceof Blob) {

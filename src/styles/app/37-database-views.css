@@ -256,7 +256,7 @@ button.databaseToolbarChip.databasesAddViewButton:hover {
 	min-width: 0;
 }
 
-.databaseViewOptionsRowControl > .glyphSelectTrigger.databaseViewOptionsSelect {
+.databaseViewOptionsRowControl > .atlasSelectTrigger.databaseViewOptionsSelect {
 	width: 184px;
 	height: 26px;
 	padding: 0 6px 0 8px;
@@ -265,7 +265,7 @@ button.databaseToolbarChip.databasesAddViewButton:hover {
 
 /* Ordering shares its row with the direction toggle; keep the select's left edge aligned. */
 .databaseViewOptionsRowControl
-	> .glyphSelectTrigger.databaseViewOptionsSelect:has(~ .databaseViewOptionsIconButton) {
+	> .atlasSelectTrigger.databaseViewOptionsSelect:has(~ .databaseViewOptionsIconButton) {
 	width: 154px;
 }
 
@@ -618,7 +618,7 @@ button.databaseToolbarChip.databasesAddViewButton:hover {
 	grid-area: remove;
 }
 
-.databaseViewFilterRow .glyphSelectTrigger,
+.databaseViewFilterRow .atlasSelectTrigger,
 .databaseViewFilterValue {
 	width: 100%;
 	height: 26px;

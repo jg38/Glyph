@@ -4,6 +4,7 @@ import {
 	type CSSProperties,
 	memo,
 	useCallback,
+	useContext,
 	useDeferredValue,
 	useMemo,
 	useRef,
@@ -22,7 +23,7 @@ import { prefetchNote } from "../../lib/navigationPrefetch";
 import type { FileTreeSortMode } from "../../lib/settings";
 import type { FileTreeAppearance } from "../../lib/tauri";
 import { toast } from "../../lib/toast";
-import { isDeleteKey, isEditableTarget } from "../../utils/keyboard";
+import { FileShortcutContext, fileShortcutAction, isEditableTarget } from "../../utils/keyboard";
 import { isMarkdownPath, normalizeRelPath, parentDir } from "../../utils/path";
 import { AppearancePicker } from "../AppearancePicker";
 import { EDITOR_TEXT_COLORS, type EditorTextColor, isEditorTextColor } from "../editor/textColors";
@@ -136,6 +137,7 @@ export const FolioNotesListPane = memo(function FolioNotesListPane({
 	onDuplicateFile,
 }: FolioNotesListPaneProps) {
 	const { t } = useTranslation("shell");
+	const fileBinding = useContext(FileShortcutContext);
 	const { listScope: scope, renamingPath, setRenamingPath } = useFolioListContext();
 	const { spacePath } = useSpace();
 	const { folioSortMode, setFolioScope, setFolioSortMode, templateFolder } = useUILayoutContext();
@@ -510,6 +512,27 @@ export const FolioNotesListPane = memo(function FolioNotesListPane({
 					return;
 				}
 				if (isEditableTarget(event.target)) return;
+				const row =
+					event.target instanceof HTMLElement
+						? event.target.closest<HTMLElement>("[data-folio-note-path]")
+						: null;
+				const path = event.currentTarget.contains(row)
+					? row?.dataset.folioNotePath
+					: sortedNotes[selectedIndex]?.note_path;
+				if (path) {
+					const binding = row || event.target === event.currentTarget ? fileBinding : null;
+					const action = fileShortcutAction(event.nativeEvent, binding, "file", path);
+					if (action) {
+						event.preventDefault();
+						event.stopPropagation();
+						if (action === "rename") {
+							if (onRenameFile) setRenamingPath(path);
+						} else {
+							void deleteNote(path);
+						}
+						return;
+					}
+				}
 				if (event.key === "ArrowDown" || event.key === "ArrowUp") {
 					event.preventDefault();
 					void openAdjacentNote(event.key === "ArrowDown" ? 1 : -1);
@@ -520,20 +543,6 @@ export const FolioNotesListPane = memo(function FolioNotesListPane({
 					const note = selectedIndex >= 0 ? sortedNotes[selectedIndex] : null;
 					if (note) openNote(note.note_path);
 					return;
-				}
-				if (isDeleteKey(event)) {
-					const row =
-						event.target instanceof HTMLElement
-							? event.target.closest<HTMLElement>("[data-folio-note-path]")
-							: null;
-					const pathFromFocusedRow = event.currentTarget.contains(row)
-						? row?.dataset.folioNotePath
-						: null;
-					const selectedNote = selectedIndex >= 0 ? sortedNotes[selectedIndex] : null;
-					const path = pathFromFocusedRow ?? selectedNote?.note_path;
-					if (!path) return;
-					event.preventDefault();
-					void deleteNote(path);
 				}
 			}}
 		>

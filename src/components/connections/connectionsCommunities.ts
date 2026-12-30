@@ -144,7 +144,7 @@ export function detectConnectionsCommunities(
 			? louvain(graph, {
 					getEdgeWeight: "weight",
 					resolution: LOUVAIN_RESOLUTION,
-					rng: seededRandom(hashString("glyph-connections-communities")),
+					rng: seededRandom(hashString("atlas-connections-communities")),
 				})
 			: {};
 	const tagIds = new Set(layoutGraph.tags.map((tag) => tag.id));

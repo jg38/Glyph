@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { CustomUiThemeId } from "../../../lib/customThemes";
 import {
 	type UiThemeOption,
-	getGlyphDefaultThemeId,
+	getAtlasDefaultThemeId,
 	sortUiThemeOptions,
 } from "../../../lib/uiThemes";
 import { CustomThemeCardMenu } from "./CustomThemeCardMenu";
@@ -55,7 +55,7 @@ export function ThemeCardRow({
 }: ThemeCardRowProps) {
 	const { t } = useTranslation("settings.appearance");
 	const groupName = `settings-${mode}-theme`;
-	const defaultId = getGlyphDefaultThemeId(mode);
+	const defaultId = getAtlasDefaultThemeId(mode);
 	const defaults = builtIns.filter((option) => option.id === defaultId);
 	const others = sortUiThemeOptions(
 		builtIns.filter((option) => option.id !== defaultId),

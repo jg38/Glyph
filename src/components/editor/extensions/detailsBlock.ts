@@ -13,7 +13,7 @@ function inertTokenizer(name: string): MarkdownTokenizer {
 }
 
 // Reads and writes `<details>` HTML directly instead of TipTap's `:::details` syntax.
-export const GlyphDetails = Details.extend({
+export const AtlasDetails = Details.extend({
 	markdownTokenizer: detailsMarkdownTokenizer,
 	parseMarkdown: parseDetailsMarkdown,
 	renderMarkdown: renderDetailsMarkdown,
@@ -25,7 +25,7 @@ export const GlyphDetails = Details.extend({
 	},
 });
 
-export const GlyphDetailsSummary = DetailsSummary.extend({
+export const AtlasDetailsSummary = DetailsSummary.extend({
 	markdownTokenizer: inertTokenizer("detailsSummary"),
 }).configure({
 	HTMLAttributes: {
@@ -33,7 +33,7 @@ export const GlyphDetailsSummary = DetailsSummary.extend({
 	},
 });
 
-export const GlyphDetailsContent = DetailsContent.extend({
+export const AtlasDetailsContent = DetailsContent.extend({
 	markdownTokenizer: inertTokenizer("detailsContent"),
 	renderMarkdown: renderDetailsContentMarkdown,
 }).configure({
@@ -42,4 +42,4 @@ export const GlyphDetailsContent = DetailsContent.extend({
 	},
 });
 
-export const glyphDetailsExtensions = [GlyphDetails, GlyphDetailsSummary, GlyphDetailsContent];
+export const atlasDetailsExtensions = [AtlasDetails, AtlasDetailsSummary, AtlasDetailsContent];

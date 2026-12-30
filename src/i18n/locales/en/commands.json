@@ -70,10 +70,6 @@
 			"menuLabel": "Bullet List",
 			"description": "Toggle a bullet list."
 		},
-		"buy-glyph-license": {
-			"label": "Buy Glyph license",
-			"description": "Open the purchase page for Glyph."
-		},
 		"callout_error": {
 			"label": "Error callout",
 			"menuLabel": "Error Callout",
@@ -324,6 +320,22 @@
 			"label": "New canvas",
 			"description": "Create a new Excalidraw canvas in the current folder."
 		},
+		"delete-note": {
+			"label": "Delete note",
+			"description": "Move the focused note in Files or the notes list to Trash after confirmation."
+		},
+		"delete-folder": {
+			"label": "Delete folder",
+			"description": "Move the focused folder and its contents to Trash after confirmation."
+		},
+		"rename-item": {
+			"label": "Rename note or folder",
+			"description": "Rename the focused item in Files or the notes list."
+		},
+		"toggle-notes-list": {
+			"label": "Toggle notes list",
+			"description": "Show or hide the notes list in the workspace."
+		},
 		"new-folder": {
 			"label": "New folder",
 			"description": "Create a new folder."
@@ -400,10 +412,6 @@
 			"label": "Open Git Sync settings",
 			"menuLabel": "Open Git Sync Settings",
 			"description": "Open the Git Sync section in settings."
-		},
-		"open-license-settings": {
-			"label": "Open license settings",
-			"description": "Open the license section in settings."
 		},
 		"open-local-connections": {
 			"label": "Open local connections",
@@ -483,41 +491,6 @@
 			"label": "Re-run onboarding…",
 			"menuLabel": "Re-run Onboarding…",
 			"description": "Go through the first-launch setup again."
-		},
-		"open-glyph-website": {
-			"label": "Glyph website",
-			"menuLabel": "Glyph Website",
-			"description": "Open the Glyph website."
-		},
-		"open-glyph-changelog": {
-			"label": "Changelog",
-			"menuLabel": "Changelog",
-			"description": "Open the published Glyph changelog."
-		},
-		"open-glyph-privacy": {
-			"label": "Privacy policy",
-			"menuLabel": "Privacy Policy",
-			"description": "Open the Glyph privacy policy."
-		},
-		"open-glyph-terms": {
-			"label": "Terms of service",
-			"menuLabel": "Terms of Service",
-			"description": "Open the Glyph terms of service."
-		},
-		"open-glyph-discord": {
-			"label": "Discord",
-			"menuLabel": "Discord",
-			"description": "Open the Glyph community Discord."
-		},
-		"open-glyph-github": {
-			"label": "GitHub",
-			"menuLabel": "GitHub",
-			"description": "Open the Glyph repository on GitHub."
-		},
-		"open-glyph-x": {
-			"label": "Follow on X",
-			"menuLabel": "Follow on X",
-			"description": "Open Karat Sidhu on X."
 		},
 		"split-editor-above": {
 			"label": "Split editor above",

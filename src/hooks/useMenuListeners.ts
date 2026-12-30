@@ -1,8 +1,7 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useUILayoutContext } from "../contexts";
 import { dispatchAppCommand } from "../lib/commands/commandDispatcher";
 import { extractErrorMessage } from "../lib/errorUtils";
-import { buildHelpMenuCommandHandlers } from "../lib/helpMenu";
 import type { PeriodKind } from "../lib/periodNotes";
 import { invoke } from "../lib/tauri";
 import { useTauriEvent } from "../lib/tauriEvents";
@@ -109,10 +108,6 @@ export function useMenuListeners({
 	onEditorAction,
 }: UseMenuListenersProps): void {
 	const { openSettings } = useUILayoutContext();
-	const helpMenuCommandHandlers = useMemo(
-		() => buildHelpMenuCommandHandlers(openSettings),
-		[openSettings],
-	);
 	const handleOpenRecentSpace = useCallback(
 		(payload: { path: string }) => {
 			if (enabled) void onOpenRecentSpaceAtPath(payload.path);
@@ -144,7 +139,7 @@ export function useMenuListeners({
 				"open-git-sync-settings": onOpenGitSettings,
 				"open-about": () => openSettings("about"),
 				"open-settings": () => openSettings(),
-				...helpMenuCommandHandlers,
+				"open-shortcuts-settings": () => openSettings("shortcuts"),
 				"rerun-onboarding": onRerunOnboarding,
 				"toggle-ai": onToggleAiPane,
 				"ai-attach-current-note": onAttachCurrentNoteToAi,
@@ -166,7 +161,6 @@ export function useMenuListeners({
 		[
 			closeSpace,
 			enabled,
-			helpMenuCommandHandlers,
 			onAttachAllOpenNotesToAi,
 			onAttachCurrentNoteToAi,
 			onCloseTab,

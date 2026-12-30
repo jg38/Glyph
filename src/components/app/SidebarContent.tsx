@@ -305,7 +305,7 @@ export const SidebarContent = memo(function SidebarContent({
 	} = useHoverPrefetch(() => {
 		onPrefetchDatabases();
 	});
-	const spaceLabel = spacePath ? spaceDisplayName(spacePath) : "Glyph";
+	const spaceLabel = spacePath ? spaceDisplayName(spacePath) : "Atlas";
 	const folioSpaceContainerPath = useMemo(() => {
 		if (!folioMode) return null;
 		return rootEntries.find((entry) => isSpaceContainerEntry(entry, spaceLabel))?.rel_path ?? null;
@@ -426,26 +426,22 @@ export const SidebarContent = memo(function SidebarContent({
 			if (activeSidebarView.kind === view) return;
 			setSidebarView({ kind: view });
 			if (activeSidebarView.kind === "folder" && !browsesNotes) {
-				onSelectDir("");
+				handleBrowseFolder("");
 			}
 			if (view === "tags") {
 				void ensureTagsFresh();
 			}
 		},
-		[activeSidebarView.kind, ensureTagsFresh, browsesNotes, handleBrowseFolder, onSelectDir],
+		[activeSidebarView.kind, ensureTagsFresh, browsesNotes, handleBrowseFolder],
 	);
 	const sidebarPaneSlide = useSidebarPaneSlide(activeSidebarView, sidebarFolderTabs);
 	const handleSelectSidebarFolder = useCallback(
 		(folderPath: string) => {
 			if (!sidebarFolderTabs.includes(folderPath)) return;
 			setSidebarView({ kind: "folder", path: folderPath });
-			if (browsesNotes) {
-				handleBrowseFolder(folderPath);
-				return;
-			}
-			onSelectDir(folderPath);
+			handleBrowseFolder(folderPath);
 		},
-		[browsesNotes, handleBrowseFolder, onSelectDir, sidebarFolderTabs],
+		[handleBrowseFolder, sidebarFolderTabs],
 	);
 	const handleToggleSidebarFolderTab = useCallback(
 		async (folderPath: string) => {
@@ -762,7 +758,7 @@ export const SidebarContent = memo(function SidebarContent({
 							foldersOnly={folioMode}
 							onToggleDir={onToggleDir}
 							onLoadDir={onLoadDir}
-							onSelectDir={browsesNotes ? handleBrowseFolder : onSelectDir}
+							onSelectDir={handleBrowseFolder}
 							onOpenFile={onOpenFile}
 							onPrefetchFile={onPrefetchFile}
 							onNewFileInDir={onNewFileInDir}

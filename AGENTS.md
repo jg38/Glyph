@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Glyph is a macOS-only Tauri app: React/TypeScript frontend in `src/` (`@` maps to `src`), Rust backend in `src-tauri/`. Write code and suggestions for macOS only.
+Atlas is a macOS-only Tauri app: React/TypeScript frontend in `src/` (`@` maps to `src`), Rust backend in `src-tauri/`. Write code and suggestions for macOS only.
 
 ## Commands
 
@@ -24,7 +24,7 @@ Before pushing to main, and only when the user asks you to push:
 vp check && vp test && vp build && cd src-tauri && cargo check && cargo test
 ```
 
-PR screenshots and recordings go on the `pr-assets` branch, never in `main` or a feature branch. It has no shared history with `main` and is never merged. Add files from a separate worktree (`git worktree add ../glyph-pr-assets pr-assets`) under a folder named after the PR's branch, push, and link them from the PR description as `https://raw.githubusercontent.com/SidhuK/Glyph/pr-assets/<folder>/<file>`.
+PR screenshots and recordings go on the `pr-assets` branch, never in `main` or a feature branch. It has no shared history with `main` and is never merged. Add files from a separate worktree (`git worktree add ../atlas-pr-assets pr-assets`) under a folder named after the PR's branch, push, and link them from the PR description as `https://raw.githubusercontent.com/SidhuK/Glyph/pr-assets/<folder>/<file>`.
 
 ## Ask first
 

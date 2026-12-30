@@ -3,7 +3,7 @@
 	"sectionDescription": "인터페이스 서체, 코드 스타일, 읽기 배율을 각각 조정합니다.",
 	"interfaceFont": {
 		"label": "인터페이스 글꼴",
-		"description": "탐색, 설정, Glyph UI의 대부분 텍스트에 사용됩니다."
+		"description": "탐색, 설정, Atlas UI의 대부분 텍스트에 사용됩니다."
 	},
 	"editorFont": {
 		"label": "편집기 글꼴",

@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>Glyph (Linux preview)</title>
+		<title>Atlas (Linux preview)</title>
 		<style>
 			html, body, #screen {
 				width: 100%;
@@ -39,7 +39,7 @@
 		</style>
 	</head>
 	<body>
-		<div id="status">Connecting to the Glyph desktop…</div>
+		<div id="status">Connecting to the Atlas desktop…</div>
 		<button id="view-mode" type="button">Actual size</button>
 		<div id="screen"></div>
 		<script type="module">
@@ -59,12 +59,12 @@
 			rfb.addEventListener('disconnect', (event) => {
 				status.hidden = false;
 				status.textContent = event.detail.clean
-					? 'The Glyph desktop disconnected. Reload to reconnect.'
-					: 'Could not connect to the Glyph desktop. Reload to retry.';
+					? 'The Atlas desktop disconnected. Reload to reconnect.'
+					: 'Could not connect to the Atlas desktop. Reload to retry.';
 			});
 			rfb.addEventListener('securityfailure', () => {
 				status.hidden = false;
-				status.textContent = 'The Glyph desktop rejected the connection.';
+				status.textContent = 'The Atlas desktop rejected the connection.';
 			});
 			viewMode.addEventListener('click', () => {
 				const fit = !rfb.scaleViewport;

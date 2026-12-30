@@ -21,7 +21,7 @@ describe("looksLikeMarkdownPaste", () => {
 		expect(looksLikeMarkdownPaste("Use *italic* text")).toBe(true);
 		expect(looksLikeMarkdownPaste("Use ~~done~~ text")).toBe(true);
 		expect(looksLikeMarkdownPaste("Use `code` here")).toBe(true);
-		expect(looksLikeMarkdownPaste("Read [Glyph](https://example.com)")).toBe(true);
+		expect(looksLikeMarkdownPaste("Read [Atlas](https://example.com)")).toBe(true);
 		expect(looksLikeMarkdownPaste("![Diagram](https://example.com/diagram.png)")).toBe(true);
 		expect(looksLikeMarkdownPaste("Jump to [[Daily Note]]")).toBe(true);
 	});

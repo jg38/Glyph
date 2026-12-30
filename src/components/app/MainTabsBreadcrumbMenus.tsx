@@ -25,7 +25,7 @@ export const ROOT_PATH_KEY = "__root__";
 function BreadcrumbPartIcon({ part }: { part: BreadcrumbPart }) {
 	if (part.kind === "folder") return <DropdownMenuItemIcon icon={Folder01Icon} />;
 	const { Icon } = getFileTypeInfo(part.path, isMarkdownPath(part.path));
-	return <Icon size="var(--icon-sm)" className="glyphMenuItemIcon" aria-hidden="true" />;
+	return <Icon size="var(--icon-sm)" className="atlasMenuItemIcon" aria-hidden="true" />;
 }
 
 export function BreadcrumbOverflowMenu({
@@ -66,7 +66,7 @@ export function BreadcrumbOverflowMenu({
 						}}
 					>
 						<BreadcrumbPartIcon part={part} />
-						<span className="glyphMenuItemLabel">{part.label}</span>
+						<span className="atlasMenuItemLabel">{part.label}</span>
 					</DropdownMenuItem>
 				))}
 			</DropdownMenuContent>

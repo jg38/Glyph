@@ -34,7 +34,7 @@ const availableTags = [
 
 describe("tag utils", () => {
 	it("splits a tag into its parent folders and leaf", () => {
-		expect(splitTagPath("#project/glyph")).toEqual({ parent: "project/", leaf: "glyph" });
+		expect(splitTagPath("#project/atlas")).toEqual({ parent: "project/", leaf: "atlas" });
 		expect(splitTagPath("a/b/c")).toEqual({ parent: "a/b/", leaf: "c" });
 		expect(splitTagPath("#design")).toEqual({ parent: "", leaf: "design" });
 	});

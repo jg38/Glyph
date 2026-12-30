@@ -2,17 +2,17 @@ import katex from "katex";
 import "katex/dist/katex.min.css";
 import type { TokenizerAndRendererExtension } from "marked";
 import {
-	GLYPH_KATEX_OPTIONS,
+	ATLAS_KATEX_OPTIONS,
 	matchBlockMath,
 	matchInlineDisplayMath,
 	matchInlineMath,
 } from "./mathOptions";
 
 // Read-only marked renderers (e.g. AI chat) use these to match the note editor's math syntax.
-// Output must still be sanitized; GLYPH_KATEX_OPTIONS keeps `trust: false`.
+// Output must still be sanitized; ATLAS_KATEX_OPTIONS keeps `trust: false`.
 
 function renderLatex(latex: string, displayMode: boolean): string {
-	return katex.renderToString(latex, { ...GLYPH_KATEX_OPTIONS, displayMode });
+	return katex.renderToString(latex, { ...ATLAS_KATEX_OPTIONS, displayMode });
 }
 
 const inlineMathMarkedExtension: TokenizerAndRendererExtension = {

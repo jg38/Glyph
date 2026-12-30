@@ -7,7 +7,7 @@ import {
 	ViewPlugin,
 	type ViewUpdate,
 } from "@codemirror/view";
-import { addGlyphInlineDecorations, findFrontmatterEnd } from "./contentDecorations";
+import { addAtlasInlineDecorations, findFrontmatterEnd } from "./contentDecorations";
 import { createRawMarkdownEventHandlers } from "./interactions";
 import { addLiveSyntaxDecoration, rawMarkdownLivePreview } from "./livePresentation";
 import { decorateRecognizedTable } from "./tableDecorations";
@@ -274,7 +274,7 @@ function buildVisibleDecorations(view: EditorView): DecorationSet {
 		const last = view.state.doc.lineAt(visible.to).number;
 		for (let lineNumber = first; lineNumber <= last; lineNumber += 1) {
 			const line = view.state.doc.line(lineNumber);
-			if (line.from > frontmatterTo) addGlyphInlineDecorations(ranges, view, line.from, line.text);
+			if (line.from > frontmatterTo) addAtlasInlineDecorations(ranges, view, line.from, line.text);
 		}
 	}
 	return Decoration.set(ranges, true);

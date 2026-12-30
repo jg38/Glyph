@@ -7,7 +7,7 @@ import { CheckmarkCircle02Icon, CheckmarkSquare02Icon } from "@hugeicons/core-fr
 import { getTodayDateString } from "../../lib/dailyNotes";
 import { extractErrorMessage } from "../../lib/errorUtils";
 import { isImeComposing } from "../../lib/imeComposition";
-import { KEY_GLYPHS } from "../../lib/shortcuts/platform";
+import { KEY_SYMBOLS } from "../../lib/shortcuts/platform";
 import { fetchAllTags } from "../../contexts/FileTreeContext";
 import {
 	type QuickAddToken,
@@ -217,7 +217,7 @@ export function QuickNoteTaskForm({
 							/>
 							<span className="quickNoteSaveLabel">{t("quickNoteWindow.addTask")}</span>
 							<kbd className="quickNoteSaveShortcut" aria-hidden="true">
-								{KEY_GLYPHS.Enter}
+								{KEY_SYMBOLS.Enter}
 							</kbd>
 						</>
 					)}

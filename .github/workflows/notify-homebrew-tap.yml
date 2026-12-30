@@ -7,11 +7,12 @@ on:
 
 jobs:
   dispatch:
-    if: github.event.release.prerelease == false
+    if: github.event.release.prerelease == false && vars.ATLAS_HOMEBREW_TAP != ''
     runs-on: ubuntu-latest
     steps:
       - name: Dispatch tap sync
         env:
+          TAP_REPOSITORY: ${{ vars.ATLAS_HOMEBREW_TAP }}
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_DISPATCH_TOKEN }}
         run: |
           set -euo pipefail
@@ -25,5 +26,5 @@ jobs:
             -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${GH_TOKEN}" \
-            https://api.github.com/repos/SidhuK/homebrew-glyph/dispatches \
-            -d '{"event_type":"glyph_release_published"}'
+            "https://api.github.com/repos/${TAP_REPOSITORY}/dispatches" \
+            -d '{"event_type":"atlas_release_published"}'

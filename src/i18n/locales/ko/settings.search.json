@@ -53,13 +53,13 @@
 		"general-language": {
 			"title": "언어",
 			"section": "언어 및 지역",
-			"description": "Glyph 표시 언어를 선택합니다.",
+			"description": "Atlas 표시 언어를 선택합니다.",
 			"keywords": ["locale", "번역", "i18n", "언어", "language", "translation"]
 		},
 		"general-date-format": {
 			"title": "날짜 형식",
 			"section": "언어 및 지역",
-			"description": "Glyph 전체에서 완전한 날짜가 표시되는 방식을 선택합니다.",
+			"description": "Atlas 전체에서 완전한 날짜가 표시되는 방식을 선택합니다.",
 			"keywords": ["날짜", "형식", "달력", "US", "European", "Friendly", "ISO", "표시"]
 		},
 		"general-resume-last-session": {
@@ -99,13 +99,13 @@
 		"appearance-light-theme": {
 			"title": "라이트 테마",
 			"section": "모양",
-			"description": "라이트 모드에서 Glyph가 사용하는 팔레트를 선택합니다.",
+			"description": "라이트 모드에서 Atlas가 사용하는 팔레트를 선택합니다.",
 			"keywords": ["테마", "색상", "라이트", "theme", "color", "light"]
 		},
 		"appearance-dark-theme": {
 			"title": "다크 테마",
 			"section": "모양",
-			"description": "다크 모드에서 Glyph가 사용하는 팔레트를 선택합니다.",
+			"description": "다크 모드에서 Atlas가 사용하는 팔레트를 선택합니다.",
 			"keywords": ["테마", "색상", "다크", "theme", "color", "dark"]
 		},
 		"appearance-translucent-app": {
@@ -415,12 +415,6 @@
 			"title": "파일 트리 정렬",
 			"section": "파일 트리",
 			"keywords": ["사이드바", "폴더", "파일", "순서", "sidebar", "folders", "files", "order"]
-		},
-		"about-community-invite": {
-			"title": "커뮤니티 초대",
-			"section": "커뮤니티",
-			"description": "GitHub 스타와 Discord 초대를 켜거나 끕니다.",
-			"keywords": ["github", "스타", "discord", "커뮤니티", "오픈 소스", "응원"]
 		},
 		"space-show-non-markdown-files": {
 			"title": "Markdown이 아닌 파일 표시",

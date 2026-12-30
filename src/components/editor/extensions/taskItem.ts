@@ -38,7 +38,7 @@ function orderedTaskListHTMLAttributes(attributes: Record<string, unknown>) {
 		"data-ordered": "true",
 		"data-delimiter": style.delimiter,
 		"data-start": String(style.start),
-		style: `counter-reset: glyph-task-number ${String(style.start - 1)}`,
+		style: `counter-reset: atlas-task-number ${String(style.start - 1)}`,
 	};
 }
 
@@ -47,7 +47,7 @@ function startFromTaskListElement(element: HTMLElement): number {
 	return Number.isInteger(start) && start >= 0 ? start : 1;
 }
 
-export const GlyphTaskList = TaskList.extend({
+export const AtlasTaskList = TaskList.extend({
 	markdownTokenName: "list",
 	markdownTokenizer: MARKED_NATIVE_LIST_TOKENIZER,
 	addAttributes() {
@@ -76,7 +76,7 @@ export const GlyphTaskList = TaskList.extend({
 
 function taskStatusSyncPlugin(taskItemType: NodeType): Plugin {
 	return new Plugin({
-		key: new PluginKey("glyph-task-status-sync"),
+		key: new PluginKey("atlas-task-status-sync"),
 		appendTransaction(transactions, _oldState, newState) {
 			if (!transactions.some((transaction) => transaction.docChanged)) return null;
 			const tr = newState.tr;
@@ -90,7 +90,7 @@ function taskStatusSyncPlugin(taskItemType: NodeType): Plugin {
 	});
 }
 
-export const GlyphTaskItem = TaskItem.extend({
+export const AtlasTaskItem = TaskItem.extend({
 	addAttributes() {
 		return {
 			...this.parent?.(),

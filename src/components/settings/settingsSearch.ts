@@ -23,13 +23,6 @@ export interface SettingsSearchDef {
 const SETTINGS_SEARCH_TARGET_CLASS = "settingsSearchTarget";
 
 const SETTINGS_SEARCH_DEFS: readonly SettingsSearchDef[] = [
-	{ id: "general-license", tab: "general" },
-	{ id: "general-trial-status", tab: "general" },
-	{ id: "general-activated", tab: "general" },
-	{ id: "general-license-key", tab: "general" },
-	{ id: "general-activate-glyph", tab: "general" },
-	{ id: "general-official-build", tab: "general" },
-	{ id: "general-license-help", tab: "general" },
 	{ id: "general-language", tab: "general" },
 	{ id: "general-date-format", tab: "general" },
 	{ id: "general-resume-last-session", tab: "general" },
@@ -126,17 +119,6 @@ const SETTINGS_SEARCH_DEFS: readonly SettingsSearchDef[] = [
 	{ id: "general-file-tree-folder-counts", tab: "general" },
 	{ id: "general-file-tree-sort", tab: "general" },
 	{ id: "about-app", tab: "about" },
-	{ id: "about-website", tab: "about" },
-	{ id: "about-discord", tab: "about" },
-	{ id: "about-community-invite", tab: "about" },
-	{ id: "about-terms", tab: "about" },
-	{ id: "about-privacy", tab: "about" },
-	{ id: "about-updates", tab: "about" },
-	{ id: "about-alpha-releases", tab: "about" },
-	{ id: "about-license-status", tab: "about" },
-	{ id: "about-community-build", tab: "about" },
-	{ id: "about-update-status", tab: "about" },
-	{ id: "about-changelog", tab: "about" },
 	{ id: "about-developer-mode", tab: "about" },
 	{ id: "developer-diagnostic-logging", tab: "developer" },
 ];

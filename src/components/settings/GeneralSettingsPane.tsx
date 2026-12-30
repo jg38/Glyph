@@ -1,8 +1,6 @@
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { useCallback, useEffect, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { type AppLanguage, LANGUAGE_OPTIONS } from "../../i18n/locales";
-import { GLYPH_LINKS } from "../../lib/helpMenu";
 import {
 	DATE_DISPLAY_FORMAT_OPTIONS,
 	DEFAULT_DATE_DISPLAY_FORMAT,
@@ -12,7 +10,6 @@ import {
 } from "../../lib/settings";
 import { DURABLE_SETTINGS } from "../../lib/settings/definitions";
 import { useTauriEvent } from "../../lib/tauriEvents";
-import { LicenseSettingsCard } from "../licensing/LicenseSettingsCard";
 import { FileTreeSettingsSection } from "./FileTreeSettingsSection";
 import { SettingsRow, SettingsSection, SettingsToggle } from "./SettingsScaffold";
 import { SettingsSelect } from "./SettingsSelect";
@@ -111,28 +108,10 @@ export function GeneralSettingsPane() {
 					</SettingsRow>
 				</SettingsSection>
 				<FileTreeSettingsSection folderCounts={folderCounts} setError={setError} />
-				<LicenseSettingsCard />
 				<SettingsSection title={t("region.sectionTitle")}>
 					<SettingsRow
 						searchId="general-language"
 						label={t("language.label")}
-						description={
-							<Trans
-								ns="settings.general"
-								i18nKey="language.communityNotice"
-								components={{
-									discord: (
-										<button
-											type="button"
-											className="settingsInlineLink"
-											onClick={() => {
-												void openUrl(GLYPH_LINKS.discord);
-											}}
-										/>
-									),
-								}}
-							/>
-						}
 						htmlFor="settings-language-select"
 					>
 						<SettingsSelect

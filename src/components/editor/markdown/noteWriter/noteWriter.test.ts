@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { replaceNoteFrontmatter, splitNoteSource } from "../../../../lib/noteSource";
 import { splitYamlFrontmatter } from "../../../../lib/notePreview";
 import { createEditorExtensions } from "../../extensions";
-import { createGlyphMathExtensions } from "../../extensions/math/markdownMath";
+import { createAtlasMathExtensions } from "../../extensions/math/markdownMath";
 import { preprocessMarkdownForEditor } from "../editorMarkdownBridge";
 import { noteMarkdown, rememberNoteSource } from "./index";
 
@@ -16,7 +16,7 @@ function openNote(markdown: string): Editor {
 	const editor = new Editor({
 		element: document.createElement("div"),
 		extensions: createEditorExtensions({
-			additionalExtensions: createGlyphMathExtensions({ onEditRequest: () => undefined }),
+			additionalExtensions: createAtlasMathExtensions({ onEditRequest: () => undefined }),
 		}),
 		content: preprocessMarkdownForEditor(splitYamlFrontmatter(markdown).body),
 		contentType: "markdown",
@@ -139,7 +139,7 @@ describe("noteWriter", () => {
 		const { from } = blockRange(editor, 1);
 		const attrs = {
 			...editor.state.doc.child(1).attrs,
-			src: "glyphasset://localhost/my%20img.png",
+			src: "atlasasset://localhost/my%20img.png",
 		};
 		editor.view.dispatch(editor.state.tr.setNodeMarkup(from, undefined, attrs));
 		expect(save(editor, markdown)).toBe(markdown);

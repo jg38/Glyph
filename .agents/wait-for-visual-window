@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Prints the X window id of Glyph's main window once it is visible on the
+# Prints the X window id of Atlas's main window once it is visible on the
 # virtual display. Usage: wait-for-visual-window [timeout-seconds]
-# Set GLYPH_WINDOW to a title regex for another window, such as 'Quick Note'.
+# Set ATLAS_WINDOW to a title regex for another window, such as 'Quick Note'.
 set -euo pipefail
 
 export DISPLAY=:99
@@ -12,7 +12,7 @@ fi
 deadline=$((SECONDS + ${1:-600}))
 
 while ((SECONDS < deadline)); do
-	window="$(xdotool search --onlyvisible --name "${GLYPH_WINDOW:-^Glyph\$}" 2>/dev/null | tail -1 || true)"
+	window="$(xdotool search --onlyvisible --name "${ATLAS_WINDOW:-^Atlas\$}" 2>/dev/null | tail -1 || true)"
 	if [[ -n "$window" ]]; then
 		printf '%s\n' "$window"
 		exit 0
@@ -20,5 +20,5 @@ while ((SECONDS < deadline)); do
 	sleep 0.25
 done
 
-echo "Window ${GLYPH_WINDOW:-^Glyph\$} did not appear on $DISPLAY within ${1:-600}s." >&2
+echo "Window ${ATLAS_WINDOW:-^Atlas\$} did not appear on $DISPLAY within ${1:-600}s." >&2
 exit 1

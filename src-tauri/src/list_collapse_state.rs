@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use tauri::{State, WebviewWindow};
 
 use crate::{
-    glyph_paths::{ensure_glyph_dir, glyph_dir},
+    atlas_paths::{ensure_atlas_dir, atlas_dir},
     io_atomic,
     space::SpaceState,
     space_fs::helpers::deny_hidden_rel_path,
@@ -59,7 +59,7 @@ fn normalize_branches(mut branches: Vec<String>) -> Vec<String> {
 }
 
 fn load(root: &Path) -> Result<Store, String> {
-    let path = glyph_dir(root)?.join(STORE_FILE);
+    let path = atlas_dir(root)?.join(STORE_FILE);
     let mut store = match std::fs::read(&path) {
         Ok(bytes) => match serde_json::from_slice::<Store>(&bytes) {
             Ok(store) => store,
@@ -91,7 +91,7 @@ fn load(root: &Path) -> Result<Store, String> {
 }
 
 fn save(root: &Path, store: &Store) -> Result<(), String> {
-    let path = ensure_glyph_dir(root)?.join(STORE_FILE);
+    let path = ensure_atlas_dir(root)?.join(STORE_FILE);
     let bytes = serde_json::to_vec_pretty(store).map_err(|error| error.to_string())?;
     io_atomic::write_atomic(&path, &bytes).map_err(|error| error.to_string())
 }

@@ -1,5 +1,5 @@
 import { i18n } from "../../../i18n";
-import { KEY_GLYPHS } from "../../../lib/shortcuts/platform";
+import { KEY_SYMBOLS } from "../../../lib/shortcuts/platform";
 import { normalizeTagDraftPrefix, splitTagPath, tagColorFromName } from "../noteProperties/utils";
 
 export interface TagSuggestionItem {
@@ -77,7 +77,7 @@ export function renderTagSuggestionRow(
 	if (item.isNew) button.dataset.new = "";
 	button.append(
 		...(item.isNew ? newTagContent(item) : existingTagContent(item, query)),
-		keycap(KEY_GLYPHS.Enter),
+		keycap(KEY_SYMBOLS.Enter),
 	);
 	button.addEventListener("mousedown", (event) => {
 		event.preventDefault();
@@ -96,9 +96,9 @@ function keyHint(keys: string[], label?: string): HTMLSpanElement {
 export function tagSuggestionFooter(): HTMLElement {
 	const footer = span("tagSuggestionFooter");
 	footer.append(
-		keyHint([KEY_GLYPHS.ArrowUp, KEY_GLYPHS.ArrowDown], i18n.t("editor:tagSuggest.select")),
-		keyHint([KEY_GLYPHS.Enter], i18n.t("editor:tagSuggest.insert")),
-		keyHint([KEY_GLYPHS.Escape]),
+		keyHint([KEY_SYMBOLS.ArrowUp, KEY_SYMBOLS.ArrowDown], i18n.t("editor:tagSuggest.select")),
+		keyHint([KEY_SYMBOLS.Enter], i18n.t("editor:tagSuggest.insert")),
+		keyHint([KEY_SYMBOLS.Escape]),
 	);
 	return footer;
 }

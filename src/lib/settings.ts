@@ -37,7 +37,7 @@ import {
 } from "./shortcuts";
 import { SHORTCUT_ACTIONS, type ShortcutActionId, isShortcutActionId } from "./shortcuts/registry";
 import { invoke } from "./tauri";
-import { GLYPH_DEFAULT_DARK_THEME_ID, GLYPH_DEFAULT_LIGHT_THEME_ID } from "./uiThemes";
+import { ATLAS_DEFAULT_DARK_THEME_ID, ATLAS_DEFAULT_LIGHT_THEME_ID } from "./uiThemes";
 
 export {
 	DEFAULT_QUICK_NOTES_FOLDER,
@@ -62,7 +62,6 @@ export type {
 	FileTreeSortMode,
 	FocusMode,
 	RecentFile,
-	ReleaseChannel,
 	ShortcutBindings,
 	ShortcutSettings,
 	ThemeMode,
@@ -85,7 +84,7 @@ const DEFAULT_SHORTCUT_SETTINGS: ShortcutSettings = {
 	bindings: {},
 };
 
-/** Falls back to the Glyph preset when a selected custom theme no longer exists. */
+/** Falls back to the Atlas preset when a selected custom theme no longer exists. */
 function resolveSelectedThemeId<T extends string>(
 	themeId: T,
 	customThemes: readonly CustomTheme[],
@@ -483,18 +482,16 @@ export async function loadSettings(scope?: SettingsScope): Promise<AppSettings> 
 	const dateDisplayFormat = DURABLE_SETTINGS.dateDisplayFormat.load(entries);
 	const aiAssistantMode = DURABLE_SETTINGS.aiAssistantMode.load(entries);
 	const theme = DURABLE_SETTINGS.theme.load(entries);
-	const autoUpdateCheckInterval = DURABLE_SETTINGS.autoUpdateCheckInterval.load(entries);
-	const releaseChannel = DURABLE_SETTINGS.releaseChannel.load(entries);
 	const customThemes = DURABLE_SETTINGS.customThemes.load(entries);
 	const lightThemeId = resolveSelectedThemeId(
 		DURABLE_SETTINGS.lightThemeId.load(entries),
 		customThemes,
-		GLYPH_DEFAULT_LIGHT_THEME_ID,
+		ATLAS_DEFAULT_LIGHT_THEME_ID,
 	);
 	const darkThemeId = resolveSelectedThemeId(
 		DURABLE_SETTINGS.darkThemeId.load(entries),
 		customThemes,
-		GLYPH_DEFAULT_DARK_THEME_ID,
+		ATLAS_DEFAULT_DARK_THEME_ID,
 	);
 	const fontFamily = DURABLE_SETTINGS.fontFamily.load(entries);
 	const editorFontFamily =
@@ -524,7 +521,6 @@ export async function loadSettings(scope?: SettingsScope): Promise<AppSettings> 
 	const developerMode = DURABLE_SETTINGS.developerMode.load(entries);
 	const diagnosticLogging = DURABLE_SETTINGS.diagnosticLogging.load(entries);
 	const resumeLastSession = DURABLE_SETTINGS.resumeLastSession.load(entries);
-	const communityInvite = DURABLE_SETTINGS.communityInvite.load(entries);
 	const dailyNotesFolder = loadSpaceSettingValue(
 		SPACE_SETTINGS.dailyNotesFolder,
 		entries,
@@ -667,8 +663,6 @@ export async function loadSettings(scope?: SettingsScope): Promise<AppSettings> 
 			aiEnabled,
 			language,
 			theme,
-			autoUpdateCheckInterval,
-			releaseChannel,
 			lightThemeId,
 			darkThemeId,
 			customThemes,
@@ -700,7 +694,6 @@ export async function loadSettings(scope?: SettingsScope): Promise<AppSettings> 
 			developerMode,
 			diagnosticLogging,
 			resumeLastSession,
-			communityInvite,
 			aiAssistantMode,
 			dateDisplayFormat,
 		},
@@ -887,16 +880,6 @@ export async function setTemplatesFolder(
 			quarterlyNoteTemplate: nextFolder === null ? null : undefined,
 		},
 	});
-}
-
-export async function setAutoUpdateLastCheckedAt(timestamp: number | null): Promise<void> {
-	const store = await getSettingsStore();
-	if (typeof timestamp !== "number" || !Number.isFinite(timestamp) || timestamp <= 0) {
-		await store.delete(INTERNAL_SETTING_KEYS.autoUpdateLastCheckedAt);
-	} else {
-		await store.set(INTERNAL_SETTING_KEYS.autoUpdateLastCheckedAt, Math.floor(timestamp));
-	}
-	await saveSettingsStore(store);
 }
 
 export async function getRecentFiles(): Promise<RecentFile[]> {

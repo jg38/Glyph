@@ -136,7 +136,7 @@ export function QuickSearchPanel({ spacePath }: { spacePath: string }) {
 			<CommandPaletteFooter
 				selectedResult={selectedResult}
 				escapeLabel="dismiss"
-				openLabel="openInGlyph"
+				openLabel="openInAtlas"
 				showScopes={false}
 				canRemoveScope={false}
 			/>

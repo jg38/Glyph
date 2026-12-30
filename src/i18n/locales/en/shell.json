@@ -4,6 +4,8 @@
 		"skipped": "Could not read or write these files. Their links may need manual updates:\n{{paths}}"
 	},
 	"sidebar": {
+		"showNotesList": "Show notes list",
+		"hideNotesList": "Hide notes list",
 		"collapse": "Collapse sidebar",
 		"expand": "Expand sidebar",
 		"newNote": "New note",
@@ -263,8 +265,8 @@
 			"description": "Choose what each one becomes. Your notes are updated right away.",
 			"menuItem": "Change old statuses…",
 			"settingsSection": "Note statuses",
-			"settingsDescription_one": "{{count}} note uses a status Glyph no longer offers.",
-			"settingsDescription_other": "{{count}} notes use statuses Glyph no longer offers.",
+			"settingsDescription_one": "{{count}} note uses a status Atlas no longer offers.",
+			"settingsDescription_other": "{{count}} notes use statuses Atlas no longer offers.",
 			"review": "Review…",
 			"noteCount_one": "{{count}} note",
 			"noteCount_other": "{{count}} notes",
@@ -383,7 +385,7 @@
 			"iconFailed": "The tag icon could not be moved",
 			"reasons": {
 				"unsafe_frontmatter": "Its properties use a layout that can't be edited safely",
-				"tag_outside_editable_text": "The tag also appears where Glyph can't rewrite it, such as in another property",
+				"tag_outside_editable_text": "The tag also appears where Atlas can't rewrite it, such as in another property",
 				"changed_since_preview": "Changed since the preview",
 				"not_in_preview": "Tagged after the preview",
 				"io": "Could not read or write the note"
@@ -425,7 +427,7 @@
 	},
 	"deeplink": {
 		"openFailed": "Could not open link",
-		"malformed": "This Glyph link is not valid.",
+		"malformed": "This Atlas link is not valid.",
 		"spaceNotFound": "That space could not be found.",
 		"noteNotFound": "That note could not be found.",
 		"noteNotMarkdown": "That link does not point to a Markdown note."
@@ -500,7 +502,7 @@
 			"back": "Back",
 			"moveHere": "Move here",
 			"cancel": "Cancel",
-			"openInGlyph": "Open in Glyph",
+			"openInAtlas": "Open in Atlas",
 			"dismiss": "Dismiss"
 		},
 		"groups": {
@@ -619,25 +621,42 @@
 		"tryAgain": "Try again in a moment."
 	},
 	"gitSync": {
+		"setup": {
+			"scope": "Sync only {{folder}} on {{branch}}",
+			"parent": "Uses the parent repository’s origin and active branch. Atlas keeps a private copy of Git history and leaves your checkout’s branch and staging area unchanged.",
+			"saveFailed": "Atlas could not save all open notes. Sync stopped.",
+			"review": "Publish {{total}} pending file changes, the managed .gitignore and branch history? Up to 12 pending paths are shown.",
+			"title": "Set up Git",
+			"description": "Connect a dedicated notes repository or clone one into an empty folder.",
+			"help": "Use an empty remote for new notes. Optional author details apply only to this repository. Connecting checks access and initializes Git if needed. Sync now publishes eligible files and branch history.",
+			"name": "Author name",
+			"email": "Author email",
+			"init": "Initialize locally",
+			"clone": "Clone into folder…",
+			"connect": "Connect this space",
+			"cloned": "Open {{path}} as a space to connect it.",
+			"safety": "Sync stops when both sides change the same file. Resolve it in Git before retrying.",
+			"auto": "Available after the first successful manual sync. Runs on open and at the selected interval."
+		},
 		"commitTitle": "Sync with Git",
 		"commitDescription": "Optionally add a message to the local commit created by this manual sync.",
-		"commitMessagePlaceholder": "Optional. Defaults to Glyph sync",
+		"commitMessagePlaceholder": "Optional. Defaults to Atlas sync",
 		"cancel": "Cancel",
 		"sync": "Sync now",
 		"manualCommitMessages": "Manual commit messages",
-		"manualCommitMessagesDescription": "Ask for a message before each manual sync. When off, Glyph uses \"Glyph sync\".",
+		"manualCommitMessagesDescription": "Ask for a message before each manual sync. When off, Atlas uses \"Atlas sync\".",
 		"interval": {
 			"label": "Interval",
-			"description": "How often Glyph should run scheduled syncs.",
+			"description": "How often Atlas should run scheduled syncs.",
 			"ariaLabel": "Git sync interval",
 			"minutes_one": "{{count}} min",
 			"minutes_other": "{{count}} min"
 		},
 		"conflict": {
 			"sectionTitle": "Conflict resolution",
-			"sectionDescription": "Choose which side Glyph should favor when local and remote edits conflict.",
+			"sectionDescription": "Choose which side Atlas should favor when local and remote edits conflict.",
 			"label": "Policy",
-			"description": "Glyph resolves conflicts automatically.",
+			"description": "Atlas resolves conflicts automatically.",
 			"ariaLabel": "Conflict policy",
 			"options": {
 				"local_wins": "Local wins",
@@ -734,7 +753,7 @@
 		"zoomLevel": "Zoom level",
 		"resetDefaults": "Reset to defaults",
 		"largeGraphTitle": "Large connections graph",
-		"largeGraphBody": "This space contains {{count}} notes. Building the full connections graph may take a while and make Glyph temporarily less responsive.",
+		"largeGraphBody": "This space contains {{count}} notes. Building the full connections graph may take a while and make Atlas temporarily less responsive.",
 		"largeGraphContinue": "Continue",
 		"legend": {
 			"aria": "Legend",
@@ -766,7 +785,7 @@
 	"canvas": {
 		"dropNote": "Drop note to add it to the canvas",
 		"loadError": "Could not open canvas: {{message}}",
-		"invalidAgentCanvas": "its glyphCanvas block has an invalid node or edge",
+		"invalidAgentCanvas": "its atlasCanvas block has an invalid node or edge",
 		"saveError": "Could not save canvas: {{message}}"
 	},
 	"tasks": {
@@ -1100,8 +1119,8 @@
 	"quickSearch": {
 		"title": "Quick search",
 		"placeholder": "Search notes, tags, and collections…",
-		"noSpace": "Open a space in Glyph to search it.",
-		"openFailed": "Could not open in Glyph: {{message}}",
+		"noSpace": "Open a space in Atlas to search it.",
+		"openFailed": "Could not open in Atlas: {{message}}",
 		"hideFailed": "Could not close quick search: {{message}}",
 		"noResults": "No matching notes, tags or collections."
 	},
@@ -1138,51 +1157,11 @@
 		"kindTask": "Task",
 		"addsTaskTo": "Adds to {{path}}",
 		"addTask": "Add task",
-		"noSpace": "Open a space in Glyph to add tasks.",
+		"noSpace": "Open a space in Atlas to add tasks.",
 		"words_one": "{{count}} word",
 		"words_other": "{{count}} words",
 		"characters_one": "{{count}} character",
 		"characters_other": "{{count}} characters"
-	},
-	"community": {
-		"eyebrow": "Open source · Built in the open",
-		"title": "Glyph grows with its community",
-		"description": "Glyph is open source. If it has earned a place in your day, here is exactly what helping looks like.",
-		"github": {
-			"title": "Star on GitHub",
-			"description": "Stars help more people discover Glyph. It takes one click.",
-			"cta": "Star the repo",
-			"doneTitle": "Thank you, stargazer!",
-			"doneDescription": "You just made Glyph a little easier to find.",
-			"doneCta": "Open GitHub again"
-		},
-		"discord": {
-			"title": "Join the Discord",
-			"description": "Share ideas, get help and vote on what ships next.",
-			"cta": "Say hello",
-			"doneTitle": "Welcome aboard!",
-			"doneDescription": "We can't wait to hear what you're building.",
-			"doneCta": "Open Discord again"
-		},
-		"later": "Maybe later",
-		"done": "Done",
-		"dontAskAgain": "Don't ask again",
-		"errors": {
-			"openFailed": "Couldn't open the link.",
-			"saveFailed": "Couldn't save your choice."
-		},
-		"howTo": {
-			"star": "Star",
-			"starred": "Starred",
-			"watch": "Watch",
-			"fork": "Fork",
-			"public": "Public",
-			"oneClick": "One click. Done.",
-			"thatsYou": "That's you!",
-			"invitedTo": "You've been invited to join",
-			"accept": "Accept Invite",
-			"welcome": "Welcome, you. We hope you brought pizza."
-		}
 	},
 	"pdf": {
 		"loadError": "Could not open PDF: {{message}}",

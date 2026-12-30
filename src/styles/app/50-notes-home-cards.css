@@ -42,35 +42,35 @@
 }
 
 .noteCardTitle[data-tint="gray"] {
-	color: var(--glyph-inline-color-gray);
+	color: var(--atlas-inline-color-gray);
 }
 
 .noteCardTitle[data-tint="brown"] {
-	color: var(--glyph-inline-color-brown);
+	color: var(--atlas-inline-color-brown);
 }
 
 .noteCardTitle[data-tint="orange"] {
-	color: var(--glyph-inline-color-orange);
+	color: var(--atlas-inline-color-orange);
 }
 
 .noteCardTitle[data-tint="yellow"] {
-	color: var(--glyph-inline-color-yellow);
+	color: var(--atlas-inline-color-yellow);
 }
 
 .noteCardTitle[data-tint="green"] {
-	color: var(--glyph-inline-color-green);
+	color: var(--atlas-inline-color-green);
 }
 
 .noteCardTitle[data-tint="blue"] {
-	color: var(--glyph-inline-color-blue);
+	color: var(--atlas-inline-color-blue);
 }
 
 .noteCardTitle[data-tint="purple"] {
-	color: var(--glyph-inline-color-purple);
+	color: var(--atlas-inline-color-purple);
 }
 
 .noteCardTitle[data-tint="red"] {
-	color: var(--glyph-inline-color-red);
+	color: var(--atlas-inline-color-red);
 }
 
 .homeLines {

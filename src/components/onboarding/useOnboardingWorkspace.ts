@@ -5,7 +5,6 @@ import { useEditorContext, useSpace, useUILayoutContext } from "../../contexts";
 import type { SpaceOpenRequest, SpaceOpenResult } from "../../contexts/SpaceContext";
 import { dispatchAppCommand } from "../../lib/commands/commandDispatcher";
 import { extractErrorMessage } from "../../lib/errorUtils";
-import { buildHelpMenuCommandHandlers } from "../../lib/helpMenu";
 import { selectSpaceFolder } from "../../lib/selectSpaceFolder";
 import { SPACE_SETTINGS, loadSettings, writeSpaceSetting } from "../../lib/settings";
 import { startupSettledWithin, trackStartupWork } from "../../lib/startupReveal";
@@ -128,7 +127,6 @@ export function useOnboardingWorkspace(onExited: () => void) {
 
 	const handleMenuCommand = ({ command_id }: { command_id: string }) => {
 		void dispatchAppCommand(command_id, {
-			...buildHelpMenuCommandHandlers(() => {}),
 			"open-space": openPickedFolder,
 			"create-space": openPickedFolder,
 			"close-active-tab": () => getCurrentWindow().close(),

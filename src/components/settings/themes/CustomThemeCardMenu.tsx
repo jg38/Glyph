@@ -31,8 +31,8 @@ export function CustomThemeCardMenu({ name, disabled, onRemove }: CustomThemeCar
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end">
 				<DropdownMenuItem variant="destructive" onClick={onRemove}>
-					<Trash2 size="var(--icon-sm)" className="glyphMenuItemIcon" aria-hidden="true" />
-					<span className="glyphMenuItemLabel">{t("themeCards.remove")}</span>
+					<Trash2 size="var(--icon-sm)" className="atlasMenuItemIcon" aria-hidden="true" />
+					<span className="atlasMenuItemLabel">{t("themeCards.remove")}</span>
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

@@ -7,7 +7,7 @@ import { directChildrenOf } from "../model/taskIdentity";
 import { circleToggleChar, isOpenStatus } from "@/lib/taskFields/taskStatus";
 import { taskDisplayTitle } from "../model/taskTitle";
 import { useTasks } from "../TasksContext";
-import { TaskStatusGlyph } from "./TaskStatusGlyph";
+import { TaskStatusSymbol } from "./TaskStatusSymbol";
 
 export function TaskSubtasks({ record }: { record: TaskRecord }) {
 	const { t } = useTranslation("shell");
@@ -35,7 +35,7 @@ export function TaskSubtasks({ record }: { record: TaskRecord }) {
 							})}
 							onClick={() => writeStatus(child, circleToggleChar(child))}
 						>
-							<TaskStatusGlyph status={child.status_kind} />
+							<TaskStatusSymbol status={child.status_kind} />
 						</button>
 						<span className="tasksSubtaskTitle">{title}</span>
 						{child.subtask_total > 0 ? (

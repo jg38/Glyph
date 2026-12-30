@@ -281,7 +281,7 @@
 	opacity: 0.4;
 }
 
-/* The ring takes no space, so these insets include its 1px: the left one puts the @ glyph on
+/* The ring takes no space, so these insets include its 1px: the left one puts the @ symbol on
    the placeholder column. */
 .aiComposerBar {
 	padding: 0 9px 9px 5px;

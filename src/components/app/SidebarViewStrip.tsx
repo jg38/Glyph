@@ -88,11 +88,11 @@ export function SidebarViewStrip({
 				>
 					<DropdownMenuItem onClick={onExpandAllDirs}>
 						<DropdownMenuItemIcon icon={ExpandParagraphIcon} />
-						<span className="glyphMenuItemLabel">{t("sidebar.expandAllFolders")}</span>
+						<span className="atlasMenuItemLabel">{t("sidebar.expandAllFolders")}</span>
 					</DropdownMenuItem>
 					<DropdownMenuItem onClick={onCollapseAllDirs}>
 						<DropdownMenuItemIcon icon={ArrowShrinkIcon} />
-						<span className="glyphMenuItemLabel">{t("sidebar.collapseAllFolders")}</span>
+						<span className="atlasMenuItemLabel">{t("sidebar.collapseAllFolders")}</span>
 					</DropdownMenuItem>
 				</FileTreeSortMenu>
 			) : null}

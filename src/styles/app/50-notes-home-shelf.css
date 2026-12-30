@@ -31,7 +31,7 @@
 	line-height: calc(17 * var(--home-unit));
 }
 
-.glyphFolder,
+.atlasFolder,
 .miniFolder {
 	--body: oklch(from var(--hue) var(--l) max(c, 0.13) h);
 	--light: color-mix(in oklab, var(--body) 76%, white);
@@ -40,12 +40,12 @@
 	--mark: white;
 }
 
-.dark .glyphFolder,
+.dark .atlasFolder,
 .dark .miniFolder {
 	--body: oklch(from var(--hue) var(--l) clamp(0.13, c, 0.15) h);
 }
 
-.glyphFolder[data-color="none"],
+.atlasFolder[data-color="none"],
 .miniFolder[data-color="none"] {
 	--body: oklch(0.925 0.027 78);
 	--light: oklch(0.955 0.02 78);
@@ -54,32 +54,32 @@
 	--mark: oklch(0.66 0.045 72);
 }
 
-.glyphFolder[data-color="gray"] {
+.atlasFolder[data-color="gray"] {
 	--body: oklch(0.72 0.01 260);
 }
 
-.glyphFolder {
+.atlasFolder {
 	position: relative;
 	display: block;
 	perspective: 420px;
 }
 
-.dark .glyphFolder {
+.dark .atlasFolder {
 	filter: brightness(0.9);
 }
 
-.glyphFolderBack,
-.glyphFolderFront > svg {
+.atlasFolderBack,
+.atlasFolderFront > svg {
 	position: absolute;
 	left: 0;
 	overflow: visible;
 }
 
-.glyphFolderBack {
+.atlasFolderBack {
 	fill: var(--back);
 }
 
-.glyphFolderFront {
+.atlasFolderFront {
 	position: absolute;
 	left: 0;
 	z-index: 3;
@@ -88,23 +88,23 @@
 		drop-shadow(0 5px 8px color-mix(in srgb, var(--shade) 32%, transparent));
 }
 
-.dark .glyphFolderFront {
+.dark .atlasFolderFront {
 	filter: drop-shadow(0 -1px 1.5px rgb(0 0 0 / 0.25)) drop-shadow(0 5px 8px rgb(0 0 0 / 0.3));
 }
 
-.glyphFolderLight {
+.atlasFolderLight {
 	stop-color: var(--light);
 }
 
-.glyphFolderBody {
+.atlasFolderBody {
 	stop-color: var(--body);
 }
 
-.glyphFolderShade {
+.atlasFolderShade {
 	stop-color: var(--shade);
 }
 
-.glyphFolderMark {
+.atlasFolderMark {
 	position: absolute;
 	right: 12px;
 	bottom: 11px;
@@ -113,13 +113,13 @@
 	opacity: 0.85;
 }
 
-.glyphFolderMark[data-chosen] {
+.atlasFolderMark[data-chosen] {
 	right: 10px;
 	bottom: 9px;
 	opacity: 1;
 }
 
-.glyphStar {
+.atlasStar {
 	display: block;
 	width: 17px;
 	height: 17px;
@@ -128,7 +128,7 @@
 	fill: none;
 }
 
-.glyphFolderSheet {
+.atlasFolderSheet {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -146,7 +146,7 @@
 	line-height: 10px;
 }
 
-.glyphFolderSheet strong {
+.atlasFolderSheet strong {
 	display: block;
 	color: #2b2927;
 	font-size: 7.5px;
@@ -154,7 +154,7 @@
 	white-space: nowrap;
 }
 
-.glyphFolderSheet span {
+.atlasFolderSheet span {
 	display: block;
 	white-space: pre-line;
 }

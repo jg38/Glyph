@@ -86,7 +86,7 @@ export function FileTreeSortMenu({
 								}}
 							>
 								<DropdownMenuItemIcon icon={FILE_TREE_SORT_ICONS[mode]} />
-								<span className="glyphMenuItemLabel">{fileTreeSortLabel(mode)}</span>
+								<span className="atlasMenuItemLabel">{fileTreeSortLabel(mode)}</span>
 							</DropdownMenuRadioItem>
 						</Fragment>
 					))}

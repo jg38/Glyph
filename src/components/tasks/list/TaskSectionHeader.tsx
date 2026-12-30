@@ -3,12 +3,12 @@ import { Calendar03Icon, File01Icon, HashtagIcon } from "@hugeicons/core-free-ic
 import type { TaskSectionIcon, TaskSectionRow } from "../model/taskRows";
 import { RescheduleButton } from "../menus/RescheduleButton";
 import { TaskPriorityIcon } from "../row/TaskPriorityIcon";
-import { TaskStatusGlyph } from "../row/TaskStatusGlyph";
+import { TaskStatusSymbol } from "../row/TaskStatusSymbol";
 
 function SectionIcon({ icon }: { icon: TaskSectionIcon }) {
 	switch (icon.kind) {
 		case "status":
-			return <TaskStatusGlyph status={icon.status} />;
+			return <TaskStatusSymbol status={icon.status} />;
 		case "priority":
 			return <TaskPriorityIcon priority={icon.priority} />;
 		case "note":

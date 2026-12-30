@@ -3,7 +3,7 @@
 	"sectionDescription": "Oberflächenschrift, Codestil und Leseskala unabhängig einstellen.",
 	"interfaceFont": {
 		"label": "Oberflächenschrift",
-		"description": "Wird für Navigation, Einstellungen und die meisten UI-Texte in Glyph verwendet."
+		"description": "Wird für Navigation, Einstellungen und die meisten UI-Texte in Atlas verwendet."
 	},
 	"editorFont": {
 		"label": "Editorschrift",

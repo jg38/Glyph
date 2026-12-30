@@ -1,7 +1,7 @@
 import { transformMarkdownOutsideCode } from "./markdownFence";
 
-export const INLINE_TOC_MARKDOWN_MARKER = "<!-- glyph:toc -->";
-export const INLINE_TOC_EDITOR_MARKER = "{{glyph:toc}}";
+export const INLINE_TOC_MARKDOWN_MARKER = "<!-- atlas:toc -->";
+export const INLINE_TOC_EDITOR_MARKER = "{{atlas:toc}}";
 
 function replaceMarkerLines(input: string, fromMarker: string, toMarker: string) {
 	const normalizedFromMarker = fromMarker.toLowerCase();

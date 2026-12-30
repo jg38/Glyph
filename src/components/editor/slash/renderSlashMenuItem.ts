@@ -24,7 +24,7 @@ function iconTile(icon: SlashIcon | string, tone?: SlashTone): HTMLSpanElement {
 	const tile = span("slashCommandIcon");
 	if (typeof icon === "string") {
 		tile.textContent = icon;
-		tile.dataset.glyph = "";
+		tile.dataset.atlas = "";
 	} else {
 		tile.innerHTML = iconMarkup(icon);
 	}

@@ -18,23 +18,23 @@
 			"agents": {
 				"label": "Agents",
 				"description": "Use an AI agent or account connected to this Mac.",
-				"providerDescription": "Choose the agent Glyph should use. Each agent keeps its own saved setup."
+				"providerDescription": "Choose the agent Atlas should use. Each agent keeps its own saved setup."
 			},
 			"local": {
 				"label": "Local",
 				"description": "Run models privately on this Mac.",
-				"providerDescription": "Choose the local model runtime Glyph should connect to."
+				"providerDescription": "Choose the local model runtime Atlas should connect to."
 			},
 			"api": {
 				"label": "API",
 				"description": "Connect directly with a provider API key.",
-				"providerDescription": "Choose the provider whose API and models Glyph should use."
+				"providerDescription": "Choose the provider whose API and models Atlas should use."
 			}
 		}
 	},
 	"model": {
 		"label": "Model",
-		"description": "Glyph fetches available models for the selected provider when credentials allow it.",
+		"description": "Atlas fetches available models for the selected provider when credentials allow it.",
 		"placeholder": "Select a model...",
 		"connecting": "Connecting...",
 		"needsApiKey": "Save an API key to load models for this provider.",

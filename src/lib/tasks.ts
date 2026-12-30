@@ -1,1 +1,1 @@
-export const TASKS_TAB_ID = "__glyph_tasks__";
+export const TASKS_TAB_ID = "__atlas_tasks__";

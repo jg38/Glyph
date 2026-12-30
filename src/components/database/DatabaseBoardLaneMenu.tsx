@@ -63,8 +63,8 @@ export function DatabaseBoardLaneMenu({
 				{onRenameLane ? (
 					<>
 						<DropdownMenuItem onClick={() => onRenameLane(lane)}>
-							<Edit size="var(--icon-sm)" className="glyphMenuItemIcon" aria-hidden="true" />
-							<span className="glyphMenuItemLabel">
+							<Edit size="var(--icon-sm)" className="atlasMenuItemIcon" aria-hidden="true" />
+							<span className="atlasMenuItemLabel">
 								{t("collections.laneMenu.rename", { lane: lane.label })}
 							</span>
 						</DropdownMenuItem>
@@ -86,7 +86,7 @@ export function DatabaseBoardLaneMenu({
 										: ArrowRight02Icon
 							}
 						/>
-						<span className="glyphMenuItemLabel">
+						<span className="atlasMenuItemLabel">
 							{t("collections.laneMenu.position", { position: index + 1, lane: targetLane.label })}
 						</span>
 					</DropdownMenuItem>

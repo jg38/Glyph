@@ -564,7 +564,7 @@ mod tests {
     impl TempSpace {
         fn new() -> Self {
             let root =
-                std::env::temp_dir().join(format!("glyph-duplicate-test-{}", uuid::Uuid::new_v4()));
+                std::env::temp_dir().join(format!("atlas-duplicate-test-{}", uuid::Uuid::new_v4()));
             std::fs::create_dir_all(&root).expect("temp space should be created");
             Self { root }
         }
@@ -586,7 +586,7 @@ mod tests {
 
     fn init_test_index_for_space(root: &Path) {
         let index_root = std::env::temp_dir().join(format!(
-            "glyph-duplicate-index-root-{}",
+            "atlas-duplicate-index-root-{}",
             uuid::Uuid::new_v4()
         ));
         paths::init_test_index_root(index_root);

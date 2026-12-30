@@ -7,7 +7,7 @@ interface AppearanceIconProps {
 	className?: string;
 }
 
-/** Renders a user-chosen appearance icon: a native emoji glyph or a built-in icon id. */
+/** Renders a user-chosen appearance icon: a native emoji symbol or a built-in icon id. */
 export function AppearanceIcon({
 	iconName,
 	size = "var(--icon-md)",

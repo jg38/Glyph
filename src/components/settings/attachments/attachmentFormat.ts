@@ -46,7 +46,7 @@ export function attachmentKindIcon(kind: AttachmentKind) {
 	}
 }
 
-/** Formats the `glyphasset://` protocol can serve as an inline thumbnail. */
+/** Formats the `atlasasset://` protocol can serve as an inline thumbnail. */
 const THUMBNAIL_EXTENSIONS = new Set(["png", "jpg", "jpeg", "webp", "gif", "svg", "bmp", "avif"]);
 
 export function hasThumbnail(kind: AttachmentKind, extension: string): boolean {

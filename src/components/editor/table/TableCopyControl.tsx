@@ -72,7 +72,7 @@ export const TableCopyControl = memo(function TableCopyControl({
 					{MENU_FORMATS.map((item) => (
 						<DropdownMenuItem key={item.format} onClick={() => onCopy(item.format)}>
 							<DropdownMenuItemIcon icon={item.icon} />
-							<span className="glyphMenuItemLabel">{t(item.labelKey)}</span>
+							<span className="atlasMenuItemLabel">{t(item.labelKey)}</span>
 						</DropdownMenuItem>
 					))}
 				</DropdownMenuContent>

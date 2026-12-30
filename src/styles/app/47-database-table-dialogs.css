@@ -234,7 +234,7 @@
 	display: none;
 }
 
-/* The status glyph fills the column's 14px slot, in the cells and the header alike. */
+/* The status symbol fills the column's 14px slot, in the cells and the header alike. */
 .databaseBodyCell[data-column-placement="status"] .propertyValueTextIcon,
 .databaseHeaderStatusIcon {
 	flex: 0 0 14px;
@@ -736,7 +736,7 @@
 	align-items: center;
 }
 
-/* With a status column the group icon fills the status glyph's 14px slot (30px column minus its
+/* With a status column the group icon fills the status symbol's 14px slot (30px column minus its
    16px inset), so the group label starts on the row titles' left edge. */
 .databaseGroupCell[data-status-gutter="true"] .databaseGroupIconSlot {
 	flex-basis: 14px;
@@ -896,8 +896,8 @@
 	color: var(--text-primary);
 }
 
-/* The status header names its column with a neutral glyph; a small sort arrow sits at its top
-   right, in the gap before the title, so the glyph stays on the rows' status column. */
+/* The status header names its column with a neutral symbol; a small sort arrow sits at its top
+   right, in the gap before the title, so the symbol stays on the rows' status column. */
 .databaseHeaderButton.databaseHeaderStatusButton {
 	position: relative;
 	overflow: visible;

@@ -5,7 +5,7 @@ use rusqlite::{Connection, Transaction, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 use tauri::{Emitter, State, WebviewWindow};
 
-use crate::glyph_paths::{ensure_glyph_dir, glyph_dir};
+use crate::atlas_paths::{ensure_atlas_dir, atlas_dir};
 use crate::note_mutation::{SpaceChange, CHANGED_EVENT};
 use crate::paths::{join_under, rewrite_entry_path, should_remove_entry};
 use crate::space_fs::helpers::deny_hidden_rel_path;
@@ -32,7 +32,7 @@ fn normalize_folder(path: &str) -> Result<String, String> {
 }
 
 fn load(space_root: &Path) -> Result<BTreeSet<String>, String> {
-    let bytes = match std::fs::read(glyph_dir(space_root)?.join(STORE_FILE)) {
+    let bytes = match std::fs::read(atlas_dir(space_root)?.join(STORE_FILE)) {
         Ok(bytes) => bytes,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(BTreeSet::new()),
         Err(error) => return Err(error.to_string()),
@@ -58,7 +58,7 @@ fn save(space_root: &Path, folders: BTreeSet<String>) -> Result<(), String> {
         folders,
     };
     let bytes = serde_json::to_vec_pretty(&store).map_err(|error| error.to_string())?;
-    let path = ensure_glyph_dir(space_root)?.join(STORE_FILE);
+    let path = ensure_atlas_dir(space_root)?.join(STORE_FILE);
     io_atomic::write_atomic(&path, &bytes).map_err(|error| error.to_string())
 }
 

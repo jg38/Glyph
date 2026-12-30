@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { getGitSyncPresentation } from "./gitSyncUi";
+import { canShowGitHistory, getGitSyncPresentation } from "./gitSyncUi";
 import type { GitSyncStatus } from "./tauri";
 
 function makeStatus(overrides: Partial<GitSyncStatus> = {}): GitSyncStatus {
@@ -9,8 +9,9 @@ function makeStatus(overrides: Partial<GitSyncStatus> = {}): GitSyncStatus {
 		repo_detected: true,
 		repo_root_matches_space: true,
 		unsupported_parent_repo: false,
+		space_prefix: null,
 		repo_mode: "adopted_existing_repo",
-		remote_url: "https://github.com/SidhuK/Glyph",
+		remote_url: "https://example.com/notes/atlas",
 		branch: "main",
 		enabled: true,
 		paused: false,
@@ -29,7 +30,7 @@ function makeStatus(overrides: Partial<GitSyncStatus> = {}): GitSyncStatus {
 		last_attempted_at_ms: null,
 		last_error: null,
 		consecutive_auto_sync_failures: 0,
-		detected_remote_url: "https://github.com/SidhuK/Glyph",
+		detected_remote_url: "https://example.com/notes/atlas",
 		detected_branch: "main",
 		local_change_count: 3,
 		ahead_count: 1,
@@ -42,6 +43,24 @@ function makeStatus(overrides: Partial<GitSyncStatus> = {}): GitSyncStatus {
 }
 
 describe("gitSyncUi", () => {
+	it("enables history and sync for a connected parent folder only", () => {
+		const status = makeStatus({
+			repo_root_matches_space: false,
+			space_prefix: "work/my notes/",
+			repo_mode: "parent_space",
+		});
+		expect(canShowGitHistory(status)).toBe(true);
+		expect(getGitSyncPresentation(status).canSyncNow).toBe(true);
+		expect(canShowGitHistory({ ...status, repo_mode: null, configured: false })).toBe(false);
+		expect(getGitSyncPresentation({ ...status, unsupported_parent_repo: true }).canSyncNow).toBe(
+			false,
+		);
+	});
+	it("allows retry after a failed push but blocks unresolved overlaps", () => {
+		const status = makeStatus({ configured: true, last_error: "Push failed" });
+		expect(getGitSyncPresentation(status).canSyncNow).toBe(true);
+		expect(getGitSyncPresentation({ ...status, conflict_risk: "note.md" }).canSyncNow).toBe(false);
+	});
 	it("maps syncing state to a non-blocking message", () => {
 		const presentation = getGitSyncPresentation(
 			makeStatus({

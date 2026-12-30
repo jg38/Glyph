@@ -222,7 +222,7 @@ export function useWorkspaceSession({
 					await flushPendingSave();
 				} catch (cause) {
 					console.error("Failed to save workspace session before closing", cause);
-					toast.error("Could not close Glyph", {
+					toast.error("Could not close Atlas", {
 						description: "The open tabs could not be saved. Please try again.",
 					});
 					await currentWindow.show();
@@ -239,7 +239,7 @@ export function useWorkspaceSession({
 			.catch((cause) => {
 				console.error("Failed to install workspace close handler", cause);
 				toast.error("Session saving is unavailable", {
-					description: "Restart Glyph before closing to preserve your open tabs.",
+					description: "Restart Atlas before closing to preserve your open tabs.",
 				});
 			});
 		return () => {
@@ -256,7 +256,7 @@ export function useWorkspaceSession({
 				.then(() => invoke("app_confirm_exit"))
 				.catch((cause) => {
 					console.error("Failed to save workspace session before quitting", cause);
-					toast.error("Could not quit Glyph", {
+					toast.error("Could not quit Atlas", {
 						description: "The open tabs could not be saved. Please try again.",
 					});
 				});
@@ -275,7 +275,7 @@ export function useWorkspaceSession({
 				});
 				console.error("Failed to install app exit handler", cause);
 				toast.error("Session saving is unavailable", {
-					description: "Restart Glyph before quitting to preserve your open tabs.",
+					description: "Restart Atlas before quitting to preserve your open tabs.",
 				});
 			});
 		return () => {

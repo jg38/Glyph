@@ -1,7 +1,7 @@
 const INVALID_FOLDER_NAME_CHARS = /[<>:"/\\|?*]/;
 
 export function spaceLabelFromAbsPath(path: string | null): string {
-	if (!path) return "Glyph";
+	if (!path) return "Atlas";
 	const normalized = path.replace(/\\/g, "/").replace(/\/+$/, "");
 	const parts = normalized.split("/").filter(Boolean);
 	return parts[parts.length - 1] ?? path;

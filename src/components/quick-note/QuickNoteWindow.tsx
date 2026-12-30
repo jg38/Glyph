@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { dispatchEditorMenuAction } from "../../lib/appEvents";
 import { extractErrorMessage } from "../../lib/errorUtils";
 import { loadSettings } from "../../lib/settings";
-import { KEY_GLYPHS } from "../../lib/shortcuts/platform";
+import { KEY_SYMBOLS } from "../../lib/shortcuts/platform";
 import { invoke } from "../../lib/tauri";
 import { useTauriEvent } from "../../lib/tauriEvents";
 import { countWords } from "../../lib/textStats";
@@ -114,7 +114,7 @@ export function QuickNoteWindow() {
 			label: displayNameFromPath(targetValue),
 		};
 	}, [folder, targetValue, t]);
-	const shortcutLabel = `⌘${KEY_GLYPHS.Enter}`;
+	const shortcutLabel = `⌘${KEY_SYMBOLS.Enter}`;
 	const wordCount = countWords(draft);
 	const charCount = draft.trim().length;
 

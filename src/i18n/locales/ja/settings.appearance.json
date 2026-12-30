@@ -3,7 +3,7 @@
 		"sectionTitle": "モード",
 		"appearance": {
 			"label": "カラーモード",
-			"description": "システムに合わせるか、Glyph をライトまたはダークに固定します。",
+			"description": "システムに合わせるか、Atlas をライトまたはダークに固定します。",
 			"ariaLabel": "テーマモード"
 		},
 		"modes": {
@@ -41,7 +41,7 @@
 		"sectionDescription": "JSON のパレットをインポートすると、組み込みテーマと同じように使えます。",
 		"template": {
 			"label": "テーマテンプレート",
-			"description": "Glyph 標準のライト・ダークカラーをベースに、16 進カラーと名前を編集してください。",
+			"description": "Atlas 標準のライト・ダークカラーをベースに、16 進カラーと名前を編集してください。",
 			"copy": "JSON をコピー",
 			"save": "ファイルを保存"
 		},
@@ -77,7 +77,7 @@
 			},
 			"default": {
 				"label": "デフォルト",
-				"description": "Glyph のバランスの取れた見た目。"
+				"description": "Atlas のバランスの取れた見た目。"
 			},
 			"round": {
 				"label": "ソフト",

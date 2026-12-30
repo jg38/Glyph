@@ -25,7 +25,7 @@ export function Highlight({ value, className, children }: HighlightProps) {
 			controlledItems
 			value={value}
 			click={false}
-			className={cn("glyphHighlight", className)}
+			className={cn("atlasHighlight", className)}
 		>
 			{children}
 		</HighlightPrimitive>
@@ -42,7 +42,7 @@ interface HighlightItemProps {
 /** Wraps one selectable element so the highlight can rest on it. */
 export function HighlightItem({ value, className, children }: HighlightItemProps) {
 	return (
-		<HighlightItemPrimitive as="div" value={value} className={cn("glyphHighlightItem", className)}>
+		<HighlightItemPrimitive as="div" value={value} className={cn("atlasHighlightItem", className)}>
 			{children}
 		</HighlightItemPrimitive>
 	);

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TaskBoardLane as TaskBoardLaneModel } from "../model/taskBoard";
 import { taskKey } from "../model/taskIdentity";
-import { TaskStatusGlyph } from "../row/TaskStatusGlyph";
+import { TaskStatusSymbol } from "../row/TaskStatusSymbol";
 import { TASK_BOARD_CARD_TYPE, TaskBoardCard } from "./TaskBoardCard";
 
 const CARD_ESTIMATE = 68;
@@ -46,7 +46,7 @@ export function TaskBoardLane({ lane, paneElement }: TaskBoardLaneProps) {
 			aria-label={t("tasks.board.laneLabel", { lane: title, count: lane.records.length })}
 		>
 			<header className="tasksBoardLaneHeader">
-				<TaskStatusGlyph status={lane.id} />
+				<TaskStatusSymbol status={lane.id} />
 				<h2 className="tasksBoardLaneTitle">{title}</h2>
 				<span className="tasksBoardLaneCount">{lane.records.length}</span>
 			</header>

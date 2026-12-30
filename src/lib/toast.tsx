@@ -15,7 +15,7 @@ interface ToastOptions {
 	id?: string;
 }
 
-interface GlyphSileoOptions extends Omit<SileoOptions, "title"> {
+interface AtlasSileoOptions extends Omit<SileoOptions, "title"> {
 	id: string;
 	title: ReactNode;
 }
@@ -24,22 +24,22 @@ let toastId = 0;
 
 function nextToastId() {
 	toastId += 1;
-	return `glyph-toast-${toastId}`;
+	return `atlas-toast-${toastId}`;
 }
 
 function stylesForClassName(className: string | undefined) {
 	if (!className) return undefined;
 	return {
-		title: `glyphToastTitle ${className}Title`,
-		description: `glyphToastDescription ${className}Description`,
-		badge: "glyphToastBadge",
-		button: `glyphToastButton ${className}Button`,
+		title: `atlasToastTitle ${className}Title`,
+		description: `atlasToastDescription ${className}Description`,
+		badge: "atlasToastBadge",
+		button: `atlasToastButton ${className}Button`,
 	} satisfies SileoOptions["styles"];
 }
 
 function titleWithDismiss(id: string, title: string) {
 	return (
-		<span className="glyphToastTitleRow">
+		<span className="atlasToastTitleRow">
 			{title}
 			{/* Not a <button>: sileo renders the whole toast as a <button>, and
 			    buttons cannot nest. data-sileo-button opts out of swipe-to-dismiss. */}
@@ -47,7 +47,7 @@ function titleWithDismiss(id: string, title: string) {
 				type="button"
 				value="✕"
 				data-sileo-button
-				className="glyphToastClose"
+				className="atlasToastClose"
 				aria-label="Dismiss notification"
 				onClick={(event) => {
 					event.preventDefault();
@@ -61,7 +61,7 @@ function titleWithDismiss(id: string, title: string) {
 
 function toSileoOptions(title: string, options: ToastOptions = {}): SileoOptions {
 	const id = options.id ?? nextToastId();
-	const sileoOptions: GlyphSileoOptions = {
+	const sileoOptions: AtlasSileoOptions = {
 		id,
 		title: titleWithDismiss(id, title),
 	};

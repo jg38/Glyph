@@ -1,6 +1,6 @@
 import { EditorView } from "@codemirror/view";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { isGlyphDeeplink } from "../../../lib/deeplink";
+import { isAtlasDeeplink } from "../../../lib/deeplink";
 import { openDeeplink } from "../../../lib/deeplinkOpen";
 import {
 	dispatchInternalAnchorClick,
@@ -106,7 +106,7 @@ export function createRawMarkdownEventHandlers(getRelPath: () => string) {
 			const markdownLink = target?.closest<HTMLElement>(".cm-raw-markdown-link");
 			const href = markdownLink?.dataset.markdownHref;
 			if (!href) return false;
-			if (isGlyphDeeplink(href)) {
+			if (isAtlasDeeplink(href)) {
 				void openDeeplink(href);
 				return true;
 			}

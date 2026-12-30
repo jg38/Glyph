@@ -16,7 +16,7 @@ const EMPHASIS_TOKEN_TYPE: ReadonlyMap<string, string> = new Map([
 	["i", "em"],
 	["em", "em"],
 ]);
-const GLYPH_DATA_ATTRIBUTE_RE = /\sdata-glyph-/i;
+const ATLAS_DATA_ATTRIBUTE_RE = /\sdata-atlas-/i;
 const TAGS_WITH_EDITOR_SUPPORT: ReadonlySet<string> = new Set([
 	"a",
 	"b",
@@ -73,7 +73,7 @@ function inlineTagRaw(value: unknown): string {
 	return value;
 }
 
-function glyphElementToken(source: string, name: string): MarkdownToken | undefined {
+function atlasElementToken(source: string, name: string): MarkdownToken | undefined {
 	const closing = new RegExp(`</${name}\\s*>`, "i").exec(source);
 	if (!closing) return undefined;
 	const raw = source.slice(0, closing.index + closing[0].length);
@@ -103,9 +103,9 @@ function tokenizeInlineTag(
 	const name = (TAG_NAME_RE.exec(raw)?.[1] ?? "").toLowerCase();
 	if (HTML_BREAK_RE.test(raw)) return { type: "br", raw, text: raw };
 	if (EMPHASIS_TOKEN_TYPE.has(name)) return emphasisElementToken(source, name, lexer);
-	if (HTML_MARK_TAGS.has(name) && !raw.startsWith("</")) return glyphElementToken(source, name);
+	if (HTML_MARK_TAGS.has(name) && !raw.startsWith("</")) return atlasElementToken(source, name);
 	if (TAGS_WITH_EDITOR_SUPPORT.has(name)) return undefined;
-	if (GLYPH_DATA_ATTRIBUTE_RE.test(raw)) return glyphElementToken(source, name);
+	if (ATLAS_DATA_ATTRIBUTE_RE.test(raw)) return atlasElementToken(source, name);
 	return { type: "inlineHtmlTag", raw, text: raw };
 }
 

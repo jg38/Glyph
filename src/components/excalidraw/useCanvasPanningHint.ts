@@ -2,7 +2,7 @@ import type { AppState } from "@excalidraw/excalidraw/types";
 import { useState } from "react";
 import { useSpace } from "../../contexts/SpaceContext";
 
-const PANNING_HINT_SEEN_STORAGE_KEY = "glyph.canvas.panningHintSeenSpaces";
+const PANNING_HINT_SEEN_STORAGE_KEY = "atlas.canvas.panningHintSeenSpaces";
 
 function readSeenSpaces(): string[] {
 	try {

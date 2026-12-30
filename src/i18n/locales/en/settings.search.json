@@ -91,7 +91,7 @@
 		"appearance-app-icon": {
 			"title": "Dock icon",
 			"section": "App icon",
-			"description": "Choose the icon Glyph shows in the Dock while running.",
+			"description": "Choose the icon Atlas shows in the Dock while running.",
 			"keywords": [
 				"app",
 				"icon",
@@ -102,61 +102,20 @@
 				"purple",
 				"blue",
 				"star",
-				"glyph",
+				"atlas",
 				"appearance"
 			]
-		},
-		"general-license": {
-			"title": "License",
-			"description": "Trial status, license key, activation, and official build.",
-			"keywords": ["trial", "activate", "activation", "subscription", "purchase"]
-		},
-		"general-trial-status": {
-			"title": "Trial status",
-			"section": "License",
-			"description": "Remaining time on the current trial for this device.",
-			"keywords": ["trial remaining", "expired"]
-		},
-		"general-activated": {
-			"title": "Activated",
-			"section": "License",
-			"description": "Activation date for the local Glyph license.",
-			"keywords": ["licensed", "license date"]
-		},
-		"general-license-key": {
-			"title": "License key",
-			"section": "License",
-			"description": "View the masked license key stored locally.",
-			"keywords": ["serial", "activation key"]
-		},
-		"general-activate-glyph": {
-			"title": "Activate Glyph",
-			"section": "License",
-			"description": "Enter a license key to unlock Glyph permanently.",
-			"keywords": ["activate", "buy", "official build"]
-		},
-		"general-official-build": {
-			"title": "Official build",
-			"section": "License",
-			"description": "Purchase an official license for support and automatic updates.",
-			"keywords": ["community build", "buy", "updates"]
-		},
-		"general-license-help": {
-			"title": "Help",
-			"section": "License",
-			"description": "Get help with licensing, lost keys, or purchase issues.",
-			"keywords": ["support", "remove local activation"]
 		},
 		"general-language": {
 			"title": "Language",
 			"section": "Language & region",
-			"description": "Choose the display language for Glyph.",
+			"description": "Choose the display language for Atlas.",
 			"keywords": ["locale", "translation", "i18n", "language"]
 		},
 		"general-date-format": {
 			"title": "Date format",
 			"section": "Language & region",
-			"description": "Choose how complete dates are displayed across Glyph.",
+			"description": "Choose how complete dates are displayed across Atlas.",
 			"keywords": [
 				"date",
 				"format",
@@ -191,13 +150,13 @@
 		"appearance-light-theme": {
 			"title": "Light theme",
 			"section": "Appearance",
-			"description": "Choose the palette Glyph uses in light mode.",
+			"description": "Choose the palette Atlas uses in light mode.",
 			"keywords": ["theme", "color", "light"]
 		},
 		"appearance-dark-theme": {
 			"title": "Dark theme",
 			"section": "Appearance",
-			"description": "Choose the palette Glyph uses in dark mode.",
+			"description": "Choose the palette Atlas uses in dark mode.",
 			"keywords": ["theme", "color", "dark"]
 		},
 		"appearance-translucent-app": {
@@ -322,7 +281,7 @@
 		"shortcuts-ai": {
 			"title": "AI shortcuts",
 			"section": "AI",
-			"keywords": ["assistant", "chat", "glyph ai"]
+			"keywords": ["assistant", "chat", "atlas ai"]
 		},
 		"shortcuts-editor": {
 			"title": "Editor shortcuts",
@@ -332,7 +291,7 @@
 		"ai-features": {
 			"title": "AI features",
 			"section": "Availability",
-			"description": "Turn AI tools on or off across Glyph.",
+			"description": "Turn AI tools on or off across Atlas.",
 			"keywords": ["assistant", "chat", "enable", "disable"]
 		},
 		"ai-configuration": {
@@ -710,69 +669,9 @@
 			"keywords": ["sidebar", "folders", "files", "order"]
 		},
 		"about-app": {
-			"title": "Glyph",
-			"description": "View Glyph app name, version, attribution, and quick links.",
+			"title": "Atlas",
+			"description": "View Atlas app name, version, attribution, and quick links.",
 			"keywords": ["about", "version", "karat sidhu"]
-		},
-		"about-website": {
-			"title": "Website",
-			"description": "Open the Glyph website.",
-			"keywords": ["glyphformac.com", "home"]
-		},
-		"about-discord": {
-			"title": "Discord",
-			"description": "Open the Glyph community Discord.",
-			"keywords": ["community", "support", "feedback"]
-		},
-		"about-community-invite": {
-			"title": "Community invitation",
-			"section": "Community",
-			"description": "Turn the GitHub star and Discord invitation on or off.",
-			"keywords": ["github", "star", "discord", "community", "open source", "support"]
-		},
-		"about-terms": {
-			"title": "Terms",
-			"description": "Open the Glyph terms page.",
-			"keywords": ["legal", "terms of service"]
-		},
-		"about-privacy": {
-			"title": "Privacy",
-			"description": "Open the Glyph privacy page.",
-			"keywords": ["legal", "privacy policy"]
-		},
-		"about-updates": {
-			"title": "App updates",
-			"section": "Updates",
-			"keywords": ["release", "version", "update"]
-		},
-		"about-alpha-releases": {
-			"title": "Alpha releases",
-			"section": "Updates",
-			"description": "Receive early release builds before they become stable.",
-			"keywords": ["alpha", "prerelease", "beta", "release channel"]
-		},
-		"about-license-status": {
-			"title": "License status",
-			"section": "Updates",
-			"description": "Review whether this build can use automatic updates.",
-			"keywords": ["official build", "community build"]
-		},
-		"about-community-build": {
-			"title": "Community build",
-			"section": "Updates",
-			"keywords": ["license", "build"]
-		},
-		"about-update-status": {
-			"title": "Update status",
-			"section": "Updates",
-			"description": "Latest updater activity from this window.",
-			"keywords": ["checking", "ready", "latest version"]
-		},
-		"about-changelog": {
-			"title": "Changelog",
-			"section": "Updates",
-			"description": "Open the published Glyph changelog.",
-			"keywords": ["release notes", "version", "updates"]
 		},
 		"about-developer-mode": {
 			"title": "Advanced settings",

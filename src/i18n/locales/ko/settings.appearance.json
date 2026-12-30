@@ -3,7 +3,7 @@
 		"sectionTitle": "모드",
 		"appearance": {
 			"label": "색상 모드",
-			"description": "시스템을 따르거나 Glyph를 라이트 또는 다크 모드로 고정합니다.",
+			"description": "시스템을 따르거나 Atlas를 라이트 또는 다크 모드로 고정합니다.",
 			"ariaLabel": "테마 모드"
 		},
 		"modes": {
@@ -41,7 +41,7 @@
 		"sectionDescription": "JSON 팔레트를 가져오면 기본 테마처럼 사용할 수 있습니다.",
 		"template": {
 			"label": "테마 템플릿",
-			"description": "Glyph 기본 라이트·다크 색상에서 시작해, 헥스 코드와 이름을 수정하세요.",
+			"description": "Atlas 기본 라이트·다크 색상에서 시작해, 헥스 코드와 이름을 수정하세요.",
 			"copy": "JSON 복사",
 			"save": "파일 저장"
 		},
@@ -77,7 +77,7 @@
 			},
 			"default": {
 				"label": "기본",
-				"description": "Glyph의 균형 잡힌 모습."
+				"description": "Atlas의 균형 잡힌 모습."
 			},
 			"round": {
 				"label": "소프트",

@@ -14,7 +14,7 @@
 @import "./styles/app/15-tasks.css";
 @import "./styles/app/15-tasks-header.css";
 @import "./styles/app/15-tasks-row.css";
-@import "./styles/app/15-tasks-glyphs.css";
+@import "./styles/app/15-tasks-symbols.css";
 @import "./styles/app/15-tasks-detail.css";
 @import "./styles/app/15-tasks-menus.css";
 @import "./styles/app/15-tasks-controls.css";
@@ -75,7 +75,6 @@
 @import "./styles/app/41-database-board.css";
 @import "./styles/app/47-database-table-dialogs.css";
 @import "./styles/app/49-folio-mode.css";
-@import "./styles/app/38-licensing.css";
 @import "./styles/app/39-floating-toc.css";
 @import "./styles/app/45-local-connections.css";
 @import "./styles/app/46-connections-inspector.css";
@@ -83,15 +82,6 @@
 @import "./styles/app/46-quick-note.css";
 @import "./styles/app/47-quick-search.css";
 @import "./styles/app/47-external-markdown.css";
-@import "./styles/app/50-community-invite.css";
-@import "./styles/app/50-community-orbit.css";
-@import "./styles/app/50-community-orbit-motion.css";
-@import "./styles/app/50a-community-tiles.css";
-@import "./styles/app/50a-community-burst.css";
-@import "./styles/app/50b-community-howto.css";
-@import "./styles/app/50b-community-howto-content.css";
-@import "./styles/app/50b-community-howto-motion.css";
-@import "./styles/app/50c-community-dialog-tiles.css";
 @import "./styles/app/50-notes-home.css";
 @import "./styles/app/50-notes-home-shelf.css";
 @import "./styles/app/50-notes-home-cards.css";

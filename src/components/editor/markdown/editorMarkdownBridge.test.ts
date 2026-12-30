@@ -5,26 +5,26 @@ import { MarkdownManager } from "@tiptap/markdown";
 import StarterKit from "@tiptap/starter-kit";
 import { describe, expect, it } from "vite-plus/test";
 import { calloutDecorationsForNode, parseCalloutMarker } from "../extensions/calloutDecorations";
-import { GlyphMarkdown } from "../extensions/glyphMarkdown";
+import { AtlasMarkdown } from "../extensions/atlasMarkdown";
 import { HtmlCommentBlock, HtmlCommentInline } from "../extensions/htmlComment";
 import {
 	markdownFidelityExtensions,
 	markdownFidelityStarterKitOptions,
 } from "../extensions/markdownFidelity";
-import { GlyphTaskItem, GlyphTaskList } from "../extensions/taskItem";
+import { AtlasTaskItem, AtlasTaskList } from "../extensions/taskItem";
 import { WikiLink } from "../extensions/wikiLink";
 import { applyTaskLineEdit, findTaskItemLine } from "../taskFields/taskItemLine";
 import { planTaskFieldWrite } from "../taskFields/taskLineFields";
 import { postprocessMarkdownFromEditor, preprocessMarkdownForEditor } from "./editorMarkdownBridge";
 
-const glyphStarterKit = [
+const atlasStarterKit = [
 	StarterKit.configure(markdownFidelityStarterKitOptions),
 	...markdownFidelityExtensions,
 ];
 
 function roundTripThroughEditor(markdown: string): string {
 	const manager = new MarkdownManager({
-		extensions: [...glyphStarterKit, HtmlCommentBlock, HtmlCommentInline],
+		extensions: [...atlasStarterKit, HtmlCommentBlock, HtmlCommentInline],
 		markedOptions: { gfm: true, breaks: false },
 	});
 	return postprocessMarkdownFromEditor(
@@ -32,13 +32,13 @@ function roundTripThroughEditor(markdown: string): string {
 	);
 }
 
-function createGlyphMarkdownEditor(markdown: string): Editor {
+function createAtlasMarkdownEditor(markdown: string): Editor {
 	return new Editor({
 		extensions: [
-			...glyphStarterKit,
+			...atlasStarterKit,
 			HtmlCommentBlock,
 			HtmlCommentInline,
-			GlyphMarkdown.configure({ markedOptions: { gfm: true, breaks: false } }),
+			AtlasMarkdown.configure({ markedOptions: { gfm: true, breaks: false } }),
 		],
 		content: preprocessMarkdownForEditor(markdown),
 		contentType: "markdown",
@@ -49,11 +49,11 @@ function createTaskEditor(markdown: string): Editor {
 	return new Editor({
 		element: document.createElement("div"),
 		extensions: [
-			...glyphStarterKit,
-			GlyphTaskList,
-			GlyphTaskItem,
+			...atlasStarterKit,
+			AtlasTaskList,
+			AtlasTaskItem,
 			WikiLink,
-			GlyphMarkdown.configure({ markedOptions: { gfm: true, breaks: false } }),
+			AtlasMarkdown.configure({ markedOptions: { gfm: true, breaks: false } }),
 		],
 		content: preprocessMarkdownForEditor(markdown),
 		contentType: "markdown",
@@ -79,8 +79,8 @@ function setFirstTaskChecked(editor: Editor, checked: boolean): void {
 	editor.view.dispatch(editor.state.tr.setNodeMarkup(pos, undefined, { ...node?.attrs, checked }));
 }
 
-function saveThroughGlyphMarkdown(markdown: string): string {
-	return postprocessMarkdownFromEditor(createGlyphMarkdownEditor(markdown).getMarkdown());
+function saveThroughAtlasMarkdown(markdown: string): string {
+	return postprocessMarkdownFromEditor(createAtlasMarkdownEditor(markdown).getMarkdown());
 }
 
 describe("editorMarkdownBridge", () => {
@@ -158,7 +158,7 @@ describe("editorMarkdownBridge", () => {
 			},
 		];
 		for (const { markdown, marker, hidden } of cases) {
-			const { doc } = createGlyphMarkdownEditor(markdown).state;
+			const { doc } = createAtlasMarkdownEditor(markdown).state;
 			const quote = doc.child(0);
 			expect(parseCalloutMarker(quote.child(0).textContent)).toEqual(marker);
 			const markerLine = calloutDecorationsForNode(quote, 0)[1];
@@ -193,7 +193,7 @@ describe("editorMarkdownBridge", () => {
 	});
 
 	it("saves typed plain-text <, > and & literally unless they would change meaning", () => {
-		const editor = createGlyphMarkdownEditor("placeholder");
+		const editor = createAtlasMarkdownEditor("placeholder");
 		const text = "  >a -> b & c <d> AT&T &copy; 1 < 2 <3@example.com>";
 		editor.commands.setContent({
 			type: "doc",
@@ -215,8 +215,8 @@ describe("editorMarkdownBridge", () => {
 		["`a < b && <c>`", "`a < b && <c>`"],
 		["```\n<div>&amp;</div>\n```", "```\n<div>&amp;</div>\n```"],
 	])("round-trips plain-text entities in %j", (markdown, saved) => {
-		expect(saveThroughGlyphMarkdown(markdown)).toBe(saved);
-		expect(saveThroughGlyphMarkdown(saved)).toBe(saved);
+		expect(saveThroughAtlasMarkdown(markdown)).toBe(saved);
+		expect(saveThroughAtlasMarkdown(saved)).toBe(saved);
 	});
 
 	it.each([" ", "x", "X", "/", "-", ">", "!"])("round-trips the task status %j", (status) => {

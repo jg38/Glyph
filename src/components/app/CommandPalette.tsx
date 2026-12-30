@@ -135,7 +135,7 @@ export function CommandPalette({
 	const scope = moveSource || parsedQuery.scope === "all" ? null : parsedQuery.scope;
 	const normalizedQuery = query.trim();
 	const normalizedSecretQuery = normalizedQuery.toLowerCase();
-	const isSecretPalettePhrase = normalizedSecretQuery === "glyphglyph";
+	const isSecretPalettePhrase = normalizedSecretQuery === "atlasatlas";
 	const {
 		settings,
 		valueFor: settingValue,
@@ -625,7 +625,7 @@ export function CommandPalette({
 								<HugeiconsIcon
 									icon={Search01Icon}
 									size="var(--icon-md)"
-									className="commandPaletteSearchGlyph"
+									className="commandPaletteSearchAtlas"
 									aria-hidden="true"
 								/>
 								{moveSource ? (

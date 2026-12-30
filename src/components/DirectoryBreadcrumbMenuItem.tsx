@@ -37,8 +37,8 @@ export function DirectoryBreadcrumbMenuItem({
 				title={entry.rel_path || entry.name}
 				onClick={() => onSelectFile(entry.rel_path)}
 			>
-				<Icon size="var(--icon-sm)" className="glyphMenuItemIcon" aria-hidden="true" />
-				<span className="glyphMenuItemLabel">
+				<Icon size="var(--icon-sm)" className="atlasMenuItemIcon" aria-hidden="true" />
+				<span className="atlasMenuItemLabel">
 					{entry.is_markdown ? displayNameFromPath(entry.name) : entry.name}
 				</span>
 			</DropdownMenuItem>
@@ -53,7 +53,7 @@ export function DirectoryBreadcrumbMenuItem({
 		>
 			<DropdownMenuSubTrigger>
 				<DropdownMenuItemIcon icon={Folder01Icon} />
-				<span className="glyphMenuItemLabel">{entry.name}</span>
+				<span className="atlasMenuItemLabel">{entry.name}</span>
 			</DropdownMenuSubTrigger>
 			<DropdownMenuSubContent className="breadcrumbMenu">
 				{loading ? (

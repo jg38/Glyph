@@ -41,7 +41,7 @@ fn response_for_request<R: Runtime>(
                 warn!(
                     webview = webview_label,
                     status = status.as_u16(),
-                    "glyphasset request failed"
+                    "atlasasset request failed"
                 );
             }
             http_response(status, &[], Vec::new())

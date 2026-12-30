@@ -80,7 +80,7 @@
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	/* 1px border + 13px puts the glyph on the card text column (14px row padding). */
+	/* 1px border + 13px puts the symbol on the card text column (14px row padding). */
 	padding: 0 10px 0 13px;
 	border: 1px solid transparent;
 	border-radius: var(--search-field-radius);

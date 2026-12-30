@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
-use crate::glyph_paths::ensure_glyph_dir;
+use crate::atlas_paths::ensure_atlas_dir;
 use crate::io_atomic;
 use crate::paths;
 use crate::space_fs::helpers::deny_hidden_rel_path;
@@ -12,7 +12,7 @@ const PINNED_FILES_STORE_FILE: &str = "pinned_files.json";
 const PINNED_FILES_STORE_VERSION: u32 = 1;
 
 fn store_path(space_root: &Path) -> Result<PathBuf, String> {
-    Ok(ensure_glyph_dir(space_root)?.join(PINNED_FILES_STORE_FILE))
+    Ok(ensure_atlas_dir(space_root)?.join(PINNED_FILES_STORE_FILE))
 }
 
 fn default_store() -> PinnedFilesStore {
@@ -122,7 +122,7 @@ mod tests {
     use std::time::{SystemTime, UNIX_EPOCH};
 
     use super::{load_store, save_store, toggle_file};
-    use crate::glyph_paths::ensure_glyph_dir;
+    use crate::atlas_paths::ensure_atlas_dir;
     use crate::paths::{self, rewrite_entry_path, should_remove_entry};
     use crate::pinned_files::types::PinnedFilesStore;
 
@@ -131,7 +131,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("clock before unix epoch")
             .as_nanos();
-        let dir = std::env::temp_dir().join(format!("glyph-pinned-files-{nanos}"));
+        let dir = std::env::temp_dir().join(format!("atlas-pinned-files-{nanos}"));
         fs::create_dir_all(&dir).expect("create temp dir");
         dir
     }
@@ -159,20 +159,20 @@ mod tests {
         let root = unique_temp_dir();
         create_file(&root, "notes/a.md");
         create_file(&root, "notes/b.md");
-        let glyph_dir = ensure_glyph_dir(&root).expect("glyph dir");
+        let atlas_dir = ensure_atlas_dir(&root).expect("atlas dir");
         let store = PinnedFilesStore {
             version: 1,
             files: vec![
                 "".to_string(),
                 "notes/a.md".to_string(),
                 "notes/a.md".to_string(),
-                ".glyph/secret.md".to_string(),
+                ".atlas/secret.md".to_string(),
                 "notes/missing.md".to_string(),
                 "notes/b.md".to_string(),
             ],
         };
         let bytes = serde_json::to_vec_pretty(&store).expect("serialize store");
-        fs::write(glyph_dir.join("pinned_files.json"), bytes).expect("write store");
+        fs::write(atlas_dir.join("pinned_files.json"), bytes).expect("write store");
 
         let (loaded, changed) = load_store(&root).expect("load store");
         assert!(changed);

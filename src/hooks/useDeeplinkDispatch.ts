@@ -5,7 +5,7 @@ import { invoke } from "../lib/tauri";
 import { useTauriEvent } from "../lib/tauriEvents";
 import { toast } from "../lib/toast";
 
-const DEEPLINK_ERROR_TOAST_ID = "glyph-deeplink-error";
+const DEEPLINK_ERROR_TOAST_ID = "atlas-deeplink-error";
 /**
  * A deeplink can only act on the new space once React state reflects the
  * switch. Settings hydration is best-effort and may never land, so the wait is
@@ -30,7 +30,7 @@ export interface UseDeeplinkDispatchOptions {
 }
 
 /**
- * Routes native `glyph://` deeplinks onto the existing open/search/daily flows.
+ * Routes native `atlas-notes://` deeplinks onto the existing open/search/daily flows.
  * Native code has already validated the space and note, so failures arrive as
  * `deeplink:error` codes rather than being re-checked here.
  */

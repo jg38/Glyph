@@ -33,7 +33,7 @@ export function postprocessEscapedDollars(markdown: string): string {
 		.replace(/\uE002/g, "\uE001");
 }
 
-export const GLYPH_KATEX_OPTIONS = {
+export const ATLAS_KATEX_OPTIONS = {
 	maxExpand: 1000,
 	maxSize: 20,
 	output: "htmlAndMathml",

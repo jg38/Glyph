@@ -1,3 +1,4 @@
+import { appIcon } from "@/lib/appBrand";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { DURABLE_SETTINGS, loadSettings } from "../../lib/settings";
@@ -5,7 +6,7 @@ import { useTauriEvent } from "../../lib/tauriEvents";
 import { Button } from "../ui/shadcn/button";
 import { SettingsRow, SettingsSection } from "./SettingsScaffold";
 
-const ICONS = ["default", "blue-star", "blue-glyph", "confetti-star", "blueprint"] as const;
+const ICONS = ["default", "blue-star", "blue-atlas", "confetti-star", "blueprint"] as const;
 const QUERY_KEY = ["appearance-app-icon"] as const;
 
 export function AppearanceAppIconCard() {
@@ -60,7 +61,7 @@ export function AppearanceAppIconCard() {
 								/>
 								<span className="appIconPickerTile flex size-9 items-center justify-center peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--text-primary)] peer-disabled:cursor-wait peer-disabled:opacity-50">
 									<img
-										src={icon === "default" ? "/glyph-app-icon.png" : `/app-icons/${icon}.png`}
+										src={icon === "default" ? appIcon : `/app-icons/${icon}.png`}
 										alt=""
 										width={32}
 										height={32}

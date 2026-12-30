@@ -3,7 +3,7 @@
 	"sectionDescription": "Niezależnie dostosuj czcionkę interfejsu, styl kodu i skalę czytania.",
 	"interfaceFont": {
 		"label": "Czcionka interfejsu",
-		"description": "Używana do nawigacji, ustawień i większości tekstów interfejsu w programie Glyph."
+		"description": "Używana do nawigacji, ustawień i większości tekstów interfejsu w programie Atlas."
 	},
 	"editorFont": {
 		"label": "Czcionka edytora",

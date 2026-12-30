@@ -1,4 +1,4 @@
-use crate::{glyph_paths, io_atomic, paths as safe_paths, utils};
+use crate::{atlas_paths, io_atomic, paths as safe_paths, utils};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -7,8 +7,8 @@ use tauri::{AppHandle, Manager};
 
 const SPACES_MANIFEST_FILE: &str = "spaces.json";
 const MANIFEST_VERSION: u32 = 1;
-const GLYPH_DB_WAL_NAME: &str = "glyph.sqlite-wal";
-const GLYPH_DB_SHM_NAME: &str = "glyph.sqlite-shm";
+const ATLAS_DB_WAL_NAME: &str = "atlas.sqlite-wal";
+const ATLAS_DB_SHM_NAME: &str = "atlas.sqlite-shm";
 
 #[derive(Serialize, Deserialize)]
 struct SpaceManifestEntry {
@@ -154,7 +154,7 @@ pub fn register_space(canonical_root: &Path) -> Result<String, String> {
         .spaces
         .insert(root_key.clone(), SpaceManifestEntry { key: key.clone() });
     save_manifest_unlocked(&mut manifest)?;
-    ensure_index_glyph_dir(&key)?;
+    ensure_index_atlas_dir(&key)?;
     tracing::info!(
         space_root = %root_key,
         index_key = %key,
@@ -175,13 +175,13 @@ pub(crate) fn space_index_key(canonical_root: &Path) -> Result<String, String> {
         .ok_or_else(|| format!("space not registered in index manifest: {root_key}"))
 }
 
-fn index_glyph_dir(key: &str) -> Result<PathBuf, String> {
+fn index_atlas_dir(key: &str) -> Result<PathBuf, String> {
     let space_index_dir = safe_paths::join_under(&index_root_path()?, Path::new(key))?;
-    Ok(space_index_dir.join(glyph_paths::GLYPH_DIR_NAME))
+    Ok(space_index_dir.join(atlas_paths::ATLAS_DIR_NAME))
 }
 
-fn ensure_index_glyph_dir(key: &str) -> Result<PathBuf, String> {
-    let dir = index_glyph_dir(key)?;
+fn ensure_index_atlas_dir(key: &str) -> Result<PathBuf, String> {
+    let dir = index_atlas_dir(key)?;
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     Ok(dir)
 }
@@ -189,25 +189,25 @@ fn ensure_index_glyph_dir(key: &str) -> Result<PathBuf, String> {
 #[cfg(test)]
 pub fn index_db_path(canonical_root: &Path) -> Result<PathBuf, String> {
     let key = space_index_key(canonical_root)?;
-    Ok(index_glyph_dir(&key)?.join(glyph_paths::GLYPH_DB_NAME))
+    Ok(index_atlas_dir(&key)?.join(atlas_paths::ATLAS_DB_NAME))
 }
 
 pub fn ensure_index_dir(canonical_root: &Path) -> Result<PathBuf, String> {
     let key = register_space(canonical_root)?;
-    ensure_index_glyph_dir(&key)
+    ensure_index_atlas_dir(&key)
 }
 
 pub fn remove_stale_in_space_db(space_root: &Path) {
-    let Ok(glyph_dir) = glyph_paths::glyph_dir(space_root) else {
+    let Ok(atlas_dir) = atlas_paths::atlas_dir(space_root) else {
         return;
     };
     let mut removed = 0usize;
     for name in [
-        glyph_paths::GLYPH_DB_NAME,
-        GLYPH_DB_WAL_NAME,
-        GLYPH_DB_SHM_NAME,
+        atlas_paths::ATLAS_DB_NAME,
+        ATLAS_DB_WAL_NAME,
+        ATLAS_DB_SHM_NAME,
     ] {
-        let path = glyph_dir.join(name);
+        let path = atlas_dir.join(name);
         if path.exists() && std::fs::remove_file(&path).is_ok() {
             removed += 1;
         }
@@ -245,7 +245,7 @@ mod tests {
 
     fn temp_index_root() -> PathBuf {
         let id = TEST_COUNTER.fetch_add(1, Ordering::Relaxed);
-        std::env::temp_dir().join(format!("glyph-index-paths-test-{id}"))
+        std::env::temp_dir().join(format!("atlas-index-paths-test-{id}"))
     }
 
     #[test]
@@ -280,22 +280,22 @@ mod tests {
     #[test]
     fn remove_stale_in_space_db_deletes_only_sqlite_sidecars() {
         let space_root = temp_index_root().join("space");
-        let glyph_dir = glyph_paths::ensure_glyph_dir(&space_root).expect("glyph dir should exist");
-        let marker = glyph_dir.join("metadata.json");
+        let atlas_dir = atlas_paths::ensure_atlas_dir(&space_root).expect("atlas dir should exist");
+        let marker = atlas_dir.join("metadata.json");
         std::fs::write(&marker, b"{}").expect("marker should be written");
         for name in [
-            glyph_paths::GLYPH_DB_NAME,
-            GLYPH_DB_WAL_NAME,
-            GLYPH_DB_SHM_NAME,
+            atlas_paths::ATLAS_DB_NAME,
+            ATLAS_DB_WAL_NAME,
+            ATLAS_DB_SHM_NAME,
         ] {
-            std::fs::write(glyph_dir.join(name), b"x").expect("sqlite file should be written");
+            std::fs::write(atlas_dir.join(name), b"x").expect("sqlite file should be written");
         }
 
         remove_stale_in_space_db(&space_root);
 
-        assert!(!glyph_dir.join(glyph_paths::GLYPH_DB_NAME).exists());
-        assert!(!glyph_dir.join(GLYPH_DB_WAL_NAME).exists());
-        assert!(!glyph_dir.join(GLYPH_DB_SHM_NAME).exists());
+        assert!(!atlas_dir.join(atlas_paths::ATLAS_DB_NAME).exists());
+        assert!(!atlas_dir.join(ATLAS_DB_WAL_NAME).exists());
+        assert!(!atlas_dir.join(ATLAS_DB_SHM_NAME).exists());
         assert!(marker.exists());
 
         let _ = std::fs::remove_dir_all(space_root);

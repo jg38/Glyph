@@ -1,4 +1,4 @@
-//! `glyph://` deeplink parse, validation, queue, and dispatch to the app shell.
+//! `atlas-notes://` deeplink parse, validation, queue, and dispatch to the app shell.
 
 mod parse;
 
@@ -26,7 +26,7 @@ const MAX_PENDING: usize = 8;
 pub enum DeeplinkSource {
     /// Delivered by the OS (`on_open_url`, startup `get_current`).
     Os,
-    /// Activated from inside the app, e.g. a `glyph://` link in a note.
+    /// Activated from inside the app, e.g. a `atlas-notes://` link in a note.
     InApp,
 }
 
@@ -178,7 +178,7 @@ fn validate_action(action: DeeplinkAction) -> Result<DeeplinkAction, DeeplinkErr
 }
 
 /// Builds an `OpenNote` action for an in-app request, applying the same path
-/// normalization and filesystem checks as a `glyph://open/note` link.
+/// normalization and filesystem checks as a `atlas-notes://open/note` link.
 pub(crate) fn validated_open_note(space: &Path, path: &str) -> Result<DeeplinkAction, String> {
     let path = parse::normalize_note_rel_path(path).map_err(|error| error.to_string())?;
     validate_action(DeeplinkAction::OpenNote {
@@ -238,7 +238,7 @@ pub fn deeplink_take_pending(state: State<'_, DeeplinkState>) -> PendingDeeplink
     state.take_pending()
 }
 
-/// Frontend entry for in-note `glyph://` activation (same path as OS opens).
+/// Frontend entry for in-note `atlas-notes://` activation (same path as OS opens).
 /// Async so the filesystem validation never runs on the UI thread.
 #[tauri::command]
 pub async fn deeplink_open(app: AppHandle, url: String) -> Result<(), String> {
@@ -258,7 +258,7 @@ pub fn consume_startup_url(app: &AppHandle) {
         return;
     };
     for url in urls {
-        if url.scheme() == "glyph" {
+        if url.scheme() == "atlas-notes" {
             handle_url(app, url.as_str(), DeeplinkSource::Os);
         }
     }
@@ -276,7 +276,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .map(|d| d.as_nanos())
             .unwrap_or(0);
-        let root = std::env::temp_dir().join(format!("glyph-deeplink-test-{nanos}"));
+        let root = std::env::temp_dir().join(format!("atlas-deeplink-test-{nanos}"));
         fs::create_dir_all(&root).unwrap();
         root
     }
@@ -347,10 +347,10 @@ mod tests {
     #[test]
     fn repeated_os_url_is_suppressed_within_the_window() {
         let state = DeeplinkState::default();
-        assert!(!state.is_repeat_os_url("glyph://open/space?space=/tmp"));
-        assert!(state.is_repeat_os_url("glyph://open/space?space=/tmp"));
-        assert!(!state.is_repeat_os_url("glyph://open/space?space=/other"));
+        assert!(!state.is_repeat_os_url("atlas-notes://open/space?space=/tmp"));
+        assert!(state.is_repeat_os_url("atlas-notes://open/space?space=/tmp"));
+        assert!(!state.is_repeat_os_url("atlas-notes://open/space?space=/other"));
         // Earlier URL is still remembered while a second one is recorded.
-        assert!(state.is_repeat_os_url("glyph://open/space?space=/tmp"));
+        assert!(state.is_repeat_os_url("atlas-notes://open/space?space=/tmp"));
     }
 }

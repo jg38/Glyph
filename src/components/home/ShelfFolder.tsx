@@ -1,7 +1,7 @@
 import { type Variants, m } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type FolderSheet, GlyphFolder } from "./GlyphFolder";
+import { type FolderSheet, AtlasFolder } from "./AtlasFolder";
 import { FOLDER, type Spot } from "./homeLayout";
 import type { HomeFolder } from "./homeModel";
 import { SPRING } from "./motion";
@@ -68,7 +68,7 @@ export function ShelfFolder({
 			onFocus={(event) => lift(event.currentTarget.matches(":focus-visible"))}
 			onBlur={() => lift(false)}
 		>
-			<GlyphFolder
+			<AtlasFolder
 				folder={folder}
 				sheets={sheets}
 				scale={scale}

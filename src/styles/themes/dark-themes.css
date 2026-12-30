@@ -59,11 +59,11 @@
 	--scrim: rgb(0 0 0 / 45%);
 }
 
-/* Glyph: the charcoal base with a sky-blue accent (OKLCH hue ~256; pale tints past ~265
+/* Atlas: the charcoal base with a sky-blue accent (OKLCH hue ~256; pale tints past ~265
    read violet). Palette blue is a deeper sky blue and cyan stays true cyan so neither
    reads as the accent. */
 :where(:root, .appearanceThemePreview).dark:not([data-dark-theme]),
-:where(:root, .appearanceThemePreview).dark[data-dark-theme="glyph-default-dark"] {
+:where(:root, .appearanceThemePreview).dark[data-dark-theme="atlas-default-dark"] {
 	--border-focus: rgba(124, 180, 255, 0.6);
 	--interactive-accent: #7cb4ff;
 	--interactive-accent-hover: #a8ccff;

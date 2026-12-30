@@ -9,6 +9,7 @@ pub const DEFAULT_GIT_SYNC_BRANCH: &str = "main";
 pub enum GitSyncRepoMode {
     ManagedNewRepo,
     AdoptedExistingRepo,
+    ParentSpace,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -121,7 +122,16 @@ pub struct GitSyncContext {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct GitSyncPreview {
+    pub files: Vec<String>,
+    pub remote: String,
+    pub branch: String,
+    pub head: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct GitSyncRunRequest {
+    pub approval: Option<GitSyncPreview>,
     pub mode: GitSyncRunMode,
     #[serde(default)]
     pub context: GitSyncContext,
@@ -156,6 +166,7 @@ pub struct GitSyncStatus {
     pub repo_detected: bool,
     pub repo_root_matches_space: bool,
     pub unsupported_parent_repo: bool,
+    pub space_prefix: Option<String>,
     pub repo_mode: Option<GitSyncRepoMode>,
     pub remote_url: Option<String>,
     pub branch: Option<String>,
@@ -190,6 +201,7 @@ impl Default for GitSyncStatus {
             repo_detected: false,
             repo_root_matches_space: false,
             unsupported_parent_repo: false,
+            space_prefix: None,
             repo_mode: None,
             remote_url: None,
             branch: None,

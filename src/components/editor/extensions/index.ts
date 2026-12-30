@@ -25,12 +25,12 @@ import {
 import { CodeBlockCopyControls } from "./codeBlockCopyControls";
 import { SyntaxHighlightedCodeBlock } from "./codeBlockHighlighting";
 import { ColoredText } from "./coloredText";
-import { glyphDetailsExtensions } from "./detailsBlock";
+import { atlasDetailsExtensions } from "./detailsBlock";
 import { editingBehaviorExtensions } from "./editingBehavior";
 import { EditorLink } from "./editorLink";
 import { FocusModeDecorations } from "./focusModeDecorations";
 import { FootnoteDecorations } from "./footnoteDecorations";
-import { GlyphMarkdown } from "./glyphMarkdown";
+import { AtlasMarkdown } from "./atlasMarkdown";
 import { HeadingCollapse } from "./headingCollapse";
 import { HighlightedText } from "./highlightedText";
 import { HtmlCommentBlock, HtmlCommentInline } from "./htmlComment";
@@ -47,7 +47,7 @@ import { NoteSearch } from "./noteSearch";
 import { PersonAutocomplete } from "./personAutocomplete";
 import { TagAutocomplete } from "./tagAutocomplete";
 import { TagDecorations } from "./tagDecorations";
-import { GlyphTaskItem, GlyphTaskList } from "./taskItem";
+import { AtlasTaskItem, AtlasTaskList } from "./taskItem";
 import { WikiLink } from "./wikiLink";
 
 const MARKDOWN_LINK_TEXT_RE = /(?<!!)\[([^\]\n]+)\]\(([^)\n]+)\)/g;
@@ -433,8 +433,8 @@ export function createEditorExtensions(options?: CreateEditorExtensionsOptions) 
 		...markdownFidelityExtensions,
 		HighlightedText,
 		ColoredText,
-		GlyphTaskList,
-		GlyphTaskItem,
+		AtlasTaskList,
+		AtlasTaskItem,
 		SyntaxHighlightedCodeBlock,
 		CodeBlockCopyControls,
 		EditorLink,
@@ -465,7 +465,7 @@ export function createEditorExtensions(options?: CreateEditorExtensionsOptions) 
 					}
 				: false,
 		}),
-		...glyphDetailsExtensions,
+		...atlasDetailsExtensions,
 		HtmlCommentBlock,
 		HtmlCommentInline,
 		...additionalExtensions,
@@ -473,7 +473,7 @@ export function createEditorExtensions(options?: CreateEditorExtensionsOptions) 
 		MermaidPreview,
 		InlineTableOfContents,
 		headingCollapse,
-		GlyphMarkdown.configure({
+		AtlasMarkdown.configure({
 			markedOptions: {
 				gfm: true,
 				breaks: false,

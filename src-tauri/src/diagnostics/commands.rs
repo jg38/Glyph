@@ -3,7 +3,6 @@ use std::sync::mpsc::sync_channel;
 use serde::Deserialize;
 use tauri::WebviewWindow;
 use tauri_plugin_dialog::DialogExt;
-use tauri_plugin_store::StoreExt;
 
 use super::export::{self, BundleInfo};
 use crate::space_fs::read_write::paths::reveal_file_manager_path;
@@ -103,16 +102,8 @@ pub async fn diagnostics_export_logs(
         destination.set_extension("zip");
     }
 
-    let release_channel = app
-        .store("settings.json")
-        .ok()
-        .and_then(|store| store.get("updates.releaseChannel"))
-        .filter(|value| value.as_str() == Some("alpha"))
-        .map_or("stable", |_| "alpha")
-        .to_string();
     let info = BundleInfo {
         app_version: app.package_info().version.to_string(),
-        release_channel,
     };
     tauri::async_runtime::spawn_blocking(move || {
         export::write_bundle(&info, &destination)?;

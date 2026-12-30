@@ -71,9 +71,9 @@ function createBloomAsterisks(view: EditorView, id: string): HTMLElement {
 	bloom.style.pointerEvents = "none";
 
 	const colors = [
-		"var(--glyph-inline-color-orange)",
-		"var(--glyph-inline-color-blue)",
-		"var(--glyph-inline-color-red)",
+		"var(--atlas-inline-color-orange)",
+		"var(--atlas-inline-color-blue)",
+		"var(--atlas-inline-color-red)",
 	];
 	for (const color of colors) {
 		const asterisk = document.createElement("span");

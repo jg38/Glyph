@@ -13,7 +13,7 @@ const HTML_EMBED_CSP = [
 	"form-action 'none'",
 ].join("; ");
 
-const HTML_EMBED_MESSAGE_SOURCE = "glyph-html-embed";
+const HTML_EMBED_MESSAGE_SOURCE = "atlas-html-embed";
 const HTML_EMBED_MIN_HEIGHT = 80;
 const HTML_EMBED_INITIAL_HEIGHT = 240;
 const HTML_EMBED_MAX_HEIGHT = 960;

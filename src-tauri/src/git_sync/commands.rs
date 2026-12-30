@@ -108,9 +108,17 @@ pub async fn git_history_list(
     let space_root = space_state.root_for_window(&window)?;
     tauri::async_runtime::spawn_blocking(move || {
         let rel_path = validate_space_rel_path(&space_root, &path)?;
-        ensure_repo_at_space_root(&space_root)?;
-        let raw = super::git::file_history(&space_root, &rel_path, limit.unwrap_or(30))?;
-        Ok(parse_history_commits(&raw))
+        let (repo, prefix) = history_repo(&space_root)?;
+        let raw = super::git::file_history(&repo, &format!("{prefix}{rel_path}"), limit.unwrap_or(30))?;
+        let mut commits = parse_history_commits(&raw);
+        if !prefix.is_empty() {
+            commits.retain_mut(|commit| {
+                let Some(path) = commit.rel_path.strip_prefix(&prefix) else { return false };
+                commit.rel_path = path.to_string();
+                true
+            });
+        }
+        Ok(commits)
     })
     .await
     .map_err(|error| error.to_string())?
@@ -126,14 +134,14 @@ pub async fn git_history_diff(
     let space_root = space_state.root_for_window(&window)?;
     tauri::async_runtime::spawn_blocking(move || {
         let rel_path = validate_space_rel_path(&space_root, &path)?;
-        ensure_repo_at_space_root(&space_root)?;
+        let (repo, prefix) = history_repo(&space_root)?;
         validate_commit_hash(&commit.hash)?;
         let diff_path = if commit.rel_path.is_empty() {
             rel_path
         } else {
             validate_space_rel_path(&space_root, &commit.rel_path)?
         };
-        let diff = super::git::commit_file_diff(&space_root, &commit.hash, &diff_path)?;
+        let diff = super::git::commit_file_diff(&repo, &commit.hash, &format!("{prefix}{diff_path}"))?;
         Ok(GitCommitDiff { commit, diff })
     })
     .await
@@ -151,35 +159,33 @@ pub async fn git_history_note_text(
     let space_root = space_state.root_for_window(&window)?;
     tauri::async_runtime::spawn_blocking(move || {
         let rel_path = validate_space_rel_path(&space_root, &path)?;
-        ensure_repo_at_space_root(&space_root)?;
+        let (repo, prefix) = history_repo(&space_root)?;
         validate_commit_hash(&commit.hash)?;
         let commit_path = if commit.rel_path.is_empty() {
             rel_path
         } else {
             validate_space_rel_path(&space_root, &commit.rel_path)?
         };
-        super::git::file_at_commit(&space_root, &commit.hash, &commit_path)
+        super::git::file_at_commit(&repo, &commit.hash, &format!("{prefix}{commit_path}"))
     })
     .await
     .map_err(|error| error.to_string())?
 }
 
-fn ensure_repo_at_space_root(space_root: &std::path::Path) -> Result<(), String> {
-    match super::git::inspect_repo(space_root)? {
-        super::git::RepoInspection::AtRoot { .. } => Ok(()),
-        super::git::RepoInspection::Nested { .. } => Err(
-            "git history is only available when the repository is rooted at the opened space"
-                .to_string(),
-        ),
-        super::git::RepoInspection::None => {
-            Err("git history is only available in a Git repository".to_string())
+fn history_repo(root: &std::path::Path) -> Result<(std::path::PathBuf, String), String> {
+    match super::git::inspect_repo(root)? {
+        super::git::RepoInspection::AtRoot { .. } => Ok((root.to_path_buf(), String::new())),
+        super::git::RepoInspection::Nested { .. } => {
+            let config = super::store::load_store(root)?.ok_or("Connect this space first.")?;
+            super::scoped::history(root, &config)
         }
+        super::git::RepoInspection::None => Err("Open a Git repository first.".into()),
     }
 }
 
 fn validate_space_rel_path(space_root: &std::path::Path, path: &str) -> Result<String, String> {
-    crate::paths::join_under(space_root, std::path::Path::new(path))?;
     let rel_path = path.replace('\\', "/");
+    crate::paths::join_under(space_root, std::path::Path::new(&rel_path))?;
     if rel_path.to_lowercase().ends_with(".md") {
         Ok(rel_path)
     } else {
@@ -263,4 +269,66 @@ fn parse_numstat_field(field: &str) -> Option<(u32, u32, &str)> {
     let deleted = parts.next()?.parse::<u32>().ok()?;
     let rel_path = parts.next()?;
     Some((added, deleted, rel_path))
+}
+
+#[tauri::command]
+pub async fn git_sync_setup(
+    app: AppHandle,
+    window: WebviewWindow,
+    space_state: State<'_, SpaceState>,
+    remote: String,
+    name: String,
+    email: String,
+) -> Result<(), String> {
+    let root = space_state.root_for_window(&window)?;
+    let label = window.label().to_string();
+    tauri::async_runtime::spawn_blocking(move || {
+        service::setup(&app, &app.state::<GitSyncState>(), &root, &label, &remote, &name, &email)
+    })
+    .await
+    .map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn git_sync_clone(
+    app: AppHandle,
+    window: WebviewWindow,
+    space_state: State<'_, SpaceState>,
+    remote: String,
+) -> Result<Option<String>, String> {
+    use tauri_plugin_dialog::DialogExt;
+
+    let current = space_state.root_for_window(&window)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(folder) = app.dialog().file().blocking_pick_folder() else {
+            return Ok(None);
+        };
+        let root = folder.into_path().map_err(|error| error.to_string())?
+            .canonicalize().map_err(|error| error.to_string())?;
+        if root.starts_with(current.canonicalize().map_err(|error| error.to_string())?) {
+            return Err("Choose a folder outside this space.".into());
+        }
+        super::setup::clone_into(&root, remote.trim())?;
+        Ok(Some(root.to_string_lossy().to_string()))
+    })
+    .await
+    .map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn git_sync_preview(
+    window: WebviewWindow,
+    space_state: State<'_, SpaceState>,
+    context: super::types::GitSyncContext,
+) -> Result<Option<super::types::GitSyncPreview>, String> {
+    let root = space_state.root_for_window(&window)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let config = super::store::load_store(&root)?.ok_or("Connect Git Sync first.")?;
+        if config.last_success_at_ms.is_some() {
+            return Ok(None);
+        }
+        super::safety::preview(&root, &config, &context).map(Some)
+    })
+    .await
+    .map_err(|error| error.to_string())?
 }

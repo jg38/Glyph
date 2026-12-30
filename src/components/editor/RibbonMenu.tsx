@@ -19,7 +19,7 @@ export function RibbonMenuItem({ item }: { item: RibbonButtonConfig }) {
 	return (
 		<DropdownMenuItem onClick={item.onClick}>
 			<DropdownMenuItemIcon icon={item.icon} />
-			<span className="glyphMenuItemLabel">{item.title}</span>
+			<span className="atlasMenuItemLabel">{item.title}</span>
 			{item.isActive?.() ? <DropdownMenuItemCheck /> : null}
 		</DropdownMenuItem>
 	);

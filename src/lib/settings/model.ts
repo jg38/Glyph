@@ -10,7 +10,6 @@ import type { AiAssistantMode } from "../tauri";
 import type { UiDarkThemeId, UiLightThemeId } from "../uiThemes";
 import type { FolioVisibility } from "./folioVisibility";
 
-export type ReleaseChannel = "stable" | "alpha";
 export type FileTreeSortMode =
 	| "name-asc"
 	| "name-desc"
@@ -19,7 +18,6 @@ export type FileTreeSortMode =
 	| "created-desc"
 	| "created-asc";
 export type ThemeMode = "system" | "light" | "dark";
-export type AutoUpdateCheckInterval = "3h";
 export type AttachmentStorageMode =
 	| "space-root"
 	| "specific-folder"
@@ -230,8 +228,6 @@ export interface AppSettings {
 		aiEnabled: boolean;
 		language: AppLanguage;
 		theme: ThemeMode;
-		autoUpdateCheckInterval: AutoUpdateCheckInterval;
-		releaseChannel: ReleaseChannel;
 		lightThemeId: UiLightThemeId;
 		darkThemeId: UiDarkThemeId;
 		customThemes: CustomTheme[];
@@ -242,7 +238,7 @@ export interface AppSettings {
 		monoFontFamily: UiFontFamily;
 		fontSize: UiFontSize;
 		editorFontSize: UiFontSize;
-		appIcon: "default" | "blue-star" | "blue-glyph" | "confetti-star" | "blueprint";
+		appIcon: "default" | "blue-star" | "blue-atlas" | "confetti-star" | "blueprint";
 		translucentApp: boolean;
 		cornerRadiusStyle: UiCornerRadiusStyle;
 		windowFrame: UiWindowFrame;
@@ -260,7 +256,6 @@ export interface AppSettings {
 		developerMode: boolean;
 		diagnosticLogging: boolean;
 		resumeLastSession: boolean;
-		communityInvite: boolean;
 		aiAssistantMode: AiAssistantMode;
 		dateDisplayFormat: DateDisplayFormat;
 		sidebarVisibility: SidebarVisibility;

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { buildNoteDeeplink, isGlyphDeeplink } from "./deeplink";
+import { buildNoteDeeplink, isAtlasDeeplink } from "./deeplink";
 
 describe("buildNoteDeeplink", () => {
 	it("builds a canonical open/note URL with encoded query values", () => {
 		const url = buildNoteDeeplink("/Users/me/My Vault", "notes/hello world.md");
-		expect(url.startsWith("glyph://open/note?")).toBe(true);
+		expect(url.startsWith("atlas-notes://open/note?")).toBe(true);
 		expect(url).toContain("space=");
 		expect(url).toContain("path=");
 		expect(url).toContain("hello%20world.md");
@@ -22,11 +22,11 @@ describe("buildNoteDeeplink", () => {
 	});
 });
 
-describe("isGlyphDeeplink", () => {
-	it("detects glyph scheme case-insensitively", () => {
-		expect(isGlyphDeeplink("glyph://open/note?space=/x&path=a.md")).toBe(true);
-		expect(isGlyphDeeplink("GLYPH://search?space=/x&q=hi")).toBe(true);
-		expect(isGlyphDeeplink("https://example.com")).toBe(false);
-		expect(isGlyphDeeplink("file:///tmp/a.md")).toBe(false);
+describe("isAtlasDeeplink", () => {
+	it("detects atlas-notes scheme case-insensitively", () => {
+		expect(isAtlasDeeplink("atlas-notes://open/note?space=/x&path=a.md")).toBe(true);
+		expect(isAtlasDeeplink("ATLAS-NOTES://search?space=/x&q=hi")).toBe(true);
+		expect(isAtlasDeeplink("https://example.com")).toBe(false);
+		expect(isAtlasDeeplink("file:///tmp/a.md")).toBe(false);
 	});
 });

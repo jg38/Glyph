@@ -1,4 +1,4 @@
-use crate::glyph_paths;
+use crate::atlas_paths;
 use crate::index::paths;
 use crate::notes::archived_folders;
 use std::collections::HashSet;
@@ -194,7 +194,7 @@ fn migrate_priority_property_kinds(conn: &rusqlite::Connection) -> Result<(), St
 }
 
 pub fn db_path(space_root: &Path) -> Result<PathBuf, String> {
-    Ok(paths::ensure_index_dir(space_root)?.join(glyph_paths::GLYPH_DB_NAME))
+    Ok(paths::ensure_index_dir(space_root)?.join(atlas_paths::ATLAS_DB_NAME))
 }
 
 fn configure_wal(conn: &rusqlite::Connection) -> Result<(), String> {

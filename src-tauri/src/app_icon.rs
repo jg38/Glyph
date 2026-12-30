@@ -14,8 +14,8 @@ pub enum AppIcon {
     Default,
     #[serde(rename = "blue-star")]
     BlueStar,
-    #[serde(rename = "blue-glyph")]
-    BlueGlyph,
+    #[serde(rename = "blue-atlas")]
+    BlueAtlas,
     #[serde(rename = "confetti-star")]
     ConfettiStar,
     Blueprint,
@@ -26,10 +26,10 @@ fn apply(app: &tauri::AppHandle, icon: AppIcon) -> Result<(), String> {
     let mtm = MainThreadMarker::new().ok_or("app icon must be set on the main thread")?;
     let bytes: Option<&[u8]> = match icon {
         // Development runs do not have an installed app bundle to reset to.
-        AppIcon::Default if tauri::is_dev() => Some(include_bytes!("../icons/icon.png")),
+        AppIcon::Default if tauri::is_dev() => Some(include_bytes!("../icons/atlas-dev.png")),
         AppIcon::Default => None,
         AppIcon::BlueStar => Some(include_bytes!("../icons/alternates/blue-star.png")),
-        AppIcon::BlueGlyph => Some(include_bytes!("../icons/alternates/blue-glyph.png")),
+        AppIcon::BlueAtlas => Some(include_bytes!("../icons/alternates/blue-atlas.png")),
         AppIcon::ConfettiStar => Some(include_bytes!("../icons/alternates/confetti-star.png")),
         AppIcon::Blueprint => Some(include_bytes!("../icons/alternates/blueprint.png")),
     };

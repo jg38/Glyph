@@ -69,10 +69,6 @@
 			"menuLabel": "Lista com marcadores",
 			"description": "Alternar uma lista com marcadores."
 		},
-		"buy-glyph-license": {
-			"label": "Comprar licença do Glyph",
-			"description": "Abrir a página de compra do Glyph."
-		},
 		"callout_error": {
 			"label": "Callout de erro",
 			"menuLabel": "Callout de erro",
@@ -301,6 +297,22 @@
 			"label": "Nova tela",
 			"description": "Criar uma tela do Excalidraw na pasta atual."
 		},
+		"delete-note": {
+			"label": "Excluir nota",
+			"description": "Mover para a lixeira a nota em foco em Arquivos ou na lista de notas após confirmação."
+		},
+		"delete-folder": {
+			"label": "Excluir pasta",
+			"description": "Mover para a lixeira a pasta em foco e seu conteúdo após confirmação."
+		},
+		"rename-item": {
+			"label": "Renomear nota ou pasta",
+			"description": "Renomear o item em foco em Arquivos ou na lista de notas."
+		},
+		"toggle-notes-list": {
+			"label": "Alternar lista de notas",
+			"description": "Mostrar ou ocultar a lista de notas no espaço de trabalho."
+		},
 		"new-folder": {
 			"label": "Nova pasta",
 			"description": "Criar uma nova pasta."
@@ -374,10 +386,6 @@
 			"menuLabel": "Abrir configurações do Git Sync",
 			"description": "Abrir a seção Git Sync nas configurações."
 		},
-		"open-license-settings": {
-			"label": "Abrir configurações de licença",
-			"description": "Abrir a seção de licença nas configurações."
-		},
 		"open-local-connections": {
 			"label": "Abrir conexões locais",
 			"description": "Abrir as conexões locais da nota atual."
@@ -446,37 +454,6 @@
 			"label": "Refazer a configuração inicial…",
 			"menuLabel": "Refazer a configuração inicial…",
 			"description": "Fazer novamente a configuração da primeira abertura."
-		},
-		"open-glyph-website": {
-			"label": "Site do Glyph",
-			"menuLabel": "Site do Glyph",
-			"description": "Abrir o site do Glyph."
-		},
-		"open-glyph-changelog": {
-			"label": "Registro de alterações",
-			"menuLabel": "Registro de alterações",
-			"description": "Abrir o registro de alterações publicado do Glyph."
-		},
-		"open-glyph-privacy": {
-			"label": "Política de privacidade",
-			"menuLabel": "Política de privacidade",
-			"description": "Abrir a política de privacidade do Glyph."
-		},
-		"open-glyph-terms": {
-			"label": "Termos de serviço",
-			"menuLabel": "Termos de serviço",
-			"description": "Abrir os termos de serviço do Glyph."
-		},
-		"open-glyph-discord": {
-			"description": "Abrir o Discord da comunidade Glyph."
-		},
-		"open-glyph-github": {
-			"description": "Abrir o repositório do Glyph no GitHub."
-		},
-		"open-glyph-x": {
-			"label": "Seguir no X",
-			"menuLabel": "Seguir no X",
-			"description": "Abrir Karat Sidhu no X."
 		},
 		"split-editor-above": {
 			"label": "Dividir editor acima",

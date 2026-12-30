@@ -4,6 +4,8 @@
 		"skipped": "다음 파일을 읽거나 쓸 수 없습니다. 링크를 직접 업데이트해야 할 수 있습니다:\n{{paths}}"
 	},
 	"sidebar": {
+		"showNotesList": "노트 목록 표시",
+		"hideNotesList": "노트 목록 숨기기",
 		"collapse": "사이드바 접기",
 		"expand": "사이드바 펼치기",
 		"newNote": "새 노트",
@@ -258,7 +260,7 @@
 			"description": "각 상태를 무엇으로 바꿀지 선택하세요. 노트가 바로 업데이트됩니다.",
 			"menuItem": "이전 상태 변경…",
 			"settingsSection": "노트 상태",
-			"settingsDescription_other": "노트 {{count}}개가 Glyph에서 더 이상 제공하지 않는 상태를 사용합니다.",
+			"settingsDescription_other": "노트 {{count}}개가 Atlas에서 더 이상 제공하지 않는 상태를 사용합니다.",
 			"review": "검토…",
 			"noteCount_other": "노트 {{count}}개",
 			"becomes": "{{status}} 변경 대상",
@@ -373,7 +375,7 @@
 			"iconFailed": "태그 아이콘을 옮기지 못했습니다",
 			"reasons": {
 				"unsafe_frontmatter": "속성 형식을 안전하게 편집할 수 없습니다",
-				"tag_outside_editable_text": "다른 속성처럼 Glyph가 다시 쓸 수 없는 위치에도 태그가 있습니다",
+				"tag_outside_editable_text": "다른 속성처럼 Atlas가 다시 쓸 수 없는 위치에도 태그가 있습니다",
 				"changed_since_preview": "미리보기 이후 변경됨",
 				"not_in_preview": "미리보기 이후 태그가 추가됨",
 				"io": "노트를 읽거나 쓸 수 없습니다"
@@ -415,7 +417,7 @@
 	},
 	"deeplink": {
 		"openFailed": "링크를 열 수 없습니다",
-		"malformed": "유효하지 않은 Glyph 링크입니다.",
+		"malformed": "유효하지 않은 Atlas 링크입니다.",
 		"spaceNotFound": "해당 스페이스를 찾을 수 없습니다.",
 		"noteNotFound": "해당 노트를 찾을 수 없습니다.",
 		"noteNotMarkdown": "이 링크는 마크다운 노트를 가리키지 않습니다."
@@ -487,7 +489,7 @@
 			"back": "뒤로",
 			"moveHere": "여기로 이동",
 			"cancel": "취소",
-			"openInGlyph": "Glyph에서 열기",
+			"openInAtlas": "Atlas에서 열기",
 			"dismiss": "닫기"
 		},
 		"groups": {
@@ -661,7 +663,7 @@
 		"zoomLevel": "확대 수준",
 		"resetDefaults": "기본값으로 재설정",
 		"largeGraphTitle": "큰 연결 그래프",
-		"largeGraphBody": "이 스페이스에는 노트가 {{count}}개 있습니다. 전체 그래프를 만드는 데 시간이 걸리고 Glyph가 잠시 느려질 수 있습니다.",
+		"largeGraphBody": "이 스페이스에는 노트가 {{count}}개 있습니다. 전체 그래프를 만드는 데 시간이 걸리고 Atlas가 잠시 느려질 수 있습니다.",
 		"largeGraphContinue": "계속",
 		"legend": {
 			"aria": "범례",
@@ -690,7 +692,7 @@
 	"canvas": {
 		"dropNote": "노트를 놓아 캔버스에 추가",
 		"loadError": "캔버스를 열 수 없습니다: {{message}}",
-		"invalidAgentCanvas": "glyphCanvas 블록에 잘못된 노드나 연결선이 있습니다",
+		"invalidAgentCanvas": "atlasCanvas 블록에 잘못된 노드나 연결선이 있습니다",
 		"saveError": "캔버스를 저장할 수 없습니다: {{message}}"
 	},
 	"tasks": {
@@ -941,8 +943,8 @@
 	"quickSearch": {
 		"title": "빠른 검색",
 		"placeholder": "노트, 태그, 컬렉션 검색…",
-		"noSpace": "검색하려면 Glyph에서 스페이스를 여세요.",
-		"openFailed": "Glyph에서 열 수 없습니다: {{message}}",
+		"noSpace": "검색하려면 Atlas에서 스페이스를 여세요.",
+		"openFailed": "Atlas에서 열 수 없습니다: {{message}}",
 		"hideFailed": "빠른 검색을 닫을 수 없습니다: {{message}}",
 		"noResults": "일치하는 노트, 태그 또는 컬렉션이 없습니다."
 	},
@@ -989,21 +991,38 @@
 		"resetToToday": "오늘의 빠른 메모로 재설정"
 	},
 	"gitSync": {
+		"setup": {
+			"scope": "{{branch}} 브랜치의 {{folder}}만 동기화",
+			"parent": "상위 저장소의 origin과 현재 브랜치를 사용합니다. 기록을 별도로 저장하며 브랜치와 스테이징 영역을 변경하지 않습니다.",
+			"saveFailed": "열린 노트를 모두 저장할 수 없어 동기화를 중지했습니다.",
+			"review": "파일 변경 {{total}}개, .gitignore 및 브랜치 기록을 전송할까요? 최대 12개 경로를 표시합니다.",
+			"title": "Git 설정",
+			"description": "노트 전용 저장소를 연결하거나 빈 폴더에 복제하세요.",
+			"help": "새 노트에는 빈 원격 저장소를 사용하세요. 선택한 작성자 정보는 이 저장소에만 적용됩니다. 연결 시 접근 권한을 확인하고 필요하면 Git을 초기화합니다. 동기화하면 대상 파일과 브랜치 기록을 전송합니다.",
+			"name": "작성자 이름",
+			"email": "작성자 이메일",
+			"init": "로컬 초기화",
+			"clone": "폴더에 복제…",
+			"connect": "공간 연결",
+			"cloned": "{{path}} 경로를 공간으로 열어 연결하세요.",
+			"safety": "양쪽에서 같은 파일을 변경하면 동기화가 중지됩니다. Git에서 충돌을 해결하세요.",
+			"auto": "수동 동기화 성공 후 열 때와 선택한 간격으로 실행됩니다."
+		},
 		"commitTitle": "Git과 동기화",
 		"commitDescription": "이 수동 동기화로 만들어지는 로컬 커밋에 메시지를 추가할 수 있습니다(선택 사항).",
-		"commitMessagePlaceholder": "선택 사항. 기본값: Glyph sync",
+		"commitMessagePlaceholder": "선택 사항. 기본값: Atlas sync",
 		"cancel": "취소",
 		"interval": {
 			"label": "간격",
-			"description": "Glyph가 예약 동기화를 실행하는 주기입니다.",
+			"description": "Atlas가 예약 동기화를 실행하는 주기입니다.",
 			"ariaLabel": "Git 동기화 간격",
 			"minutes_other": "{{count}}분"
 		},
 		"conflict": {
 			"sectionTitle": "충돌 해결",
-			"sectionDescription": "로컬과 원격 변경이 충돌할 때 Glyph가 우선할 쪽을 선택하세요.",
+			"sectionDescription": "로컬과 원격 변경이 충돌할 때 Atlas가 우선할 쪽을 선택하세요.",
 			"label": "정책",
-			"description": "Glyph가 충돌을 자동으로 해결합니다.",
+			"description": "Atlas가 충돌을 자동으로 해결합니다.",
 			"ariaLabel": "충돌 정책",
 			"options": {
 				"local_wins": "로컬 우선",
@@ -1012,7 +1031,7 @@
 		},
 		"sync": "지금 동기화",
 		"manualCommitMessages": "수동 커밋 메시지",
-		"manualCommitMessagesDescription": "수동 동기화할 때마다 메시지를 묻습니다. 끄면 Glyph는 \"Glyph sync\"를 사용합니다.",
+		"manualCommitMessagesDescription": "수동 동기화할 때마다 메시지를 묻습니다. 끄면 Atlas는 \"Atlas sync\"를 사용합니다.",
 		"resumeAutoSync": "자동 동기화 재개",
 		"remote": "원격",
 		"actions": "작업"
@@ -1099,44 +1118,9 @@
 		"kindTask": "작업",
 		"addsTaskTo": "{{path}}에 추가",
 		"addTask": "작업 추가",
-		"noSpace": "작업을 추가하려면 Glyph에서 스페이스를 여세요.",
+		"noSpace": "작업을 추가하려면 Atlas에서 스페이스를 여세요.",
 		"words_other": "{{count}}단어",
 		"characters_other": "{{count}}자"
-	},
-	"community": {
-		"eyebrow": "오픈 소스 · 공개적으로 개발",
-		"title": "Glyph는 커뮤니티와 함께 성장합니다",
-		"description": "Glyph는 오픈 소스입니다. 하루에 자리를 잡았다면, 응원하는 방법을 그대로 보여 드릴게요.",
-		"github": {
-			"title": "GitHub에 스타 누르기",
-			"description": "스타는 더 많은 사람이 Glyph를 발견하도록 돕습니다. 클릭 한 번이면 돼요.",
-			"cta": "저장소에 스타",
-			"doneTitle": "고마워요!",
-			"doneDescription": "Glyph를 조금 더 찾기 쉽게 만들어 주셨어요.",
-			"doneCta": "GitHub 다시 열기"
-		},
-		"discord": {
-			"title": "Discord 참여하기",
-			"description": "아이디어를 나누고, 도움을 받고, 다음 기능에 투표하세요.",
-			"cta": "인사하기",
-			"doneTitle": "환영합니다!",
-			"doneDescription": "무엇을 만드실지 정말 기대돼요.",
-			"doneCta": "Discord 다시 열기"
-		},
-		"later": "나중에",
-		"done": "완료",
-		"dontAskAgain": "다시 묻지 않기",
-		"errors": {
-			"openFailed": "링크를 열 수 없습니다.",
-			"saveFailed": "선택을 저장할 수 없습니다."
-		},
-		"howTo": {
-			"oneClick": "클릭 한 번이면 끝.",
-			"thatsYou": "바로 당신!",
-			"invitedTo": "참여 초대를 받았어요",
-			"accept": "초대 수락하기",
-			"welcome": "환영해요! 피자 가져오셨죠?"
-		}
 	},
 	"pdf": {
 		"loadError": "PDF를 열 수 없습니다: {{message}}",

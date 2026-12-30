@@ -43,7 +43,7 @@ function SwatchSubmenu({ group, icon, clearIcon, paint }: SwatchSubmenuProps) {
 		<DropdownMenuSub>
 			<DropdownMenuSubTrigger>
 				<DropdownMenuItemIcon icon={icon} />
-				<span className="glyphMenuItemLabel">{group.title}</span>
+				<span className="atlasMenuItemLabel">{group.title}</span>
 			</DropdownMenuSubTrigger>
 			<DropdownMenuSubContent finalFocus={false}>
 				{group.options.map((option) => {
@@ -51,13 +51,13 @@ function SwatchSubmenu({ group, icon, clearIcon, paint }: SwatchSubmenuProps) {
 					return (
 						<DropdownMenuItem key={option.id} onClick={option.onSelect}>
 							<span
-								className="ribbonSwatchGlyph"
+								className="ribbonSwatchAtlas"
 								style={paint === "text" ? { color: value } : { background: value }}
 								aria-hidden
 							>
 								A
 							</span>
-							<span className="glyphMenuItemLabel">{option.label}</span>
+							<span className="atlasMenuItemLabel">{option.label}</span>
 							{group.activeId === option.id ? <DropdownMenuItemCheck /> : null}
 						</DropdownMenuItem>
 					);
@@ -65,7 +65,7 @@ function SwatchSubmenu({ group, icon, clearIcon, paint }: SwatchSubmenuProps) {
 				<DropdownMenuSeparator />
 				<DropdownMenuItem onClick={group.onClear}>
 					<DropdownMenuItemIcon icon={clearIcon} />
-					<span className="glyphMenuItemLabel">{group.clearTitle}</span>
+					<span className="atlasMenuItemLabel">{group.clearTitle}</span>
 				</DropdownMenuItem>
 			</DropdownMenuSubContent>
 		</DropdownMenuSub>
@@ -126,7 +126,7 @@ export function RibbonOverflowMenu({
 						<DropdownMenuSeparator />
 						<DropdownMenuItem onClick={onExtractSelectionToNote}>
 							<DropdownMenuItemIcon icon={NoteAddIcon} />
-							<span className="glyphMenuItemLabel">{t("ribbon.extractToNote")}</span>
+							<span className="atlasMenuItemLabel">{t("ribbon.extractToNote")}</span>
 						</DropdownMenuItem>
 					</>
 				) : null}

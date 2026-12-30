@@ -56,7 +56,7 @@ function gitSyncPhaseLabel(status: GitSyncStatus | null): string {
 
 export function getGitSyncRepoStateLabel(status: GitSyncStatus | null): string {
 	if (!status?.git_installed) return "Git not installed";
-	if (status.unsupported_parent_repo) return "Nested repo unsupported";
+	if (status.unsupported_parent_repo) return "Space mapping changed";
 	if (status.configured) return "Git repo detected";
 	if (status.repo_detected) return "Git repo detected";
 	return "No repo at space root";
@@ -75,28 +75,9 @@ export function canShowGitHistory(status: GitSyncStatus | null): boolean {
 	return Boolean(
 		status?.git_installed &&
 		status.repo_detected &&
-		status.repo_root_matches_space &&
+		(status.repo_root_matches_space || status.repo_mode === "parent_space") &&
 		!status.unsupported_parent_repo,
 	);
-}
-
-export function getGitSyncConnectionHelp(
-	status: GitSyncStatus | null,
-	configured: boolean,
-): string {
-	if (!status?.git_installed) {
-		return "Install Git to use Git Sync in repo-backed spaces.";
-	}
-	if (status.unsupported_parent_repo) {
-		return "This space is inside a larger Git repository. Glyph only supports repos rooted exactly at the opened space.";
-	}
-	if (configured) {
-		return "Glyph automatically uses the Git repository found at this space root.";
-	}
-	if (status.repo_detected) {
-		return "Glyph found a repository here, but it still needs an origin remote before sync can start.";
-	}
-	return "Git Sync becomes available automatically when the opened space already contains a .git repository at its root.";
 }
 
 export function getGitSyncPresentation(status: GitSyncStatus | null): GitSyncPresentation {
@@ -126,7 +107,7 @@ export function getGitSyncPresentation(status: GitSyncStatus | null): GitSyncPre
 			tone: "warning",
 			triggerLabel: "Missing",
 			headline: "Install Git to enable sync",
-			supportingCopy: "Glyph uses your system Git install and existing credentials.",
+			supportingCopy: "Atlas uses your system Git install and existing credentials.",
 			statusBadge: "Missing",
 		};
 	}
@@ -136,8 +117,8 @@ export function getGitSyncPresentation(status: GitSyncStatus | null): GitSyncPre
 			...base,
 			tone: "warning",
 			triggerLabel: "Unsupported",
-			headline: "This space sits inside another repo",
-			supportingCopy: "Glyph only supports repositories rooted exactly at the opened space.",
+			headline: "Check the repository mapping",
+			supportingCopy: "The configured repository no longer matches this space.",
 			statusBadge: "Unsupported",
 		};
 	}
@@ -149,7 +130,7 @@ export function getGitSyncPresentation(status: GitSyncStatus | null): GitSyncPre
 			triggerLabel: "Syncing",
 			headline: status.message ?? "Syncing this space",
 			supportingCopy:
-				"Glyph is running Git in the background. You can keep working while it finishes.",
+				"Atlas is running Git in the background. You can keep working while it finishes.",
 			statusBadge: "Syncing",
 			canSyncNow: false,
 		};
@@ -175,9 +156,9 @@ export function getGitSyncPresentation(status: GitSyncStatus | null): GitSyncPre
 			tone: "error",
 			triggerLabel: "Attention",
 			headline: "Git Sync needs attention",
-			supportingCopy: "Glyph found something that needs to be resolved before the next safe sync.",
+			supportingCopy: "Atlas found something that needs to be resolved before the next safe sync.",
 			statusBadge: "Attention",
-			canSyncNow: false,
+			canSyncNow: Boolean(status?.configured && !status.conflict_risk && !status.preflight_issue),
 		};
 	}
 
@@ -201,8 +182,7 @@ export function getGitSyncPresentation(status: GitSyncStatus | null): GitSyncPre
 			tone: "warning",
 			triggerLabel: "Repo found",
 			headline: "Repository detected, but not ready to sync",
-			supportingCopy:
-				"Add an origin remote to this repo and Glyph will start tracking it automatically.",
+			supportingCopy: "Connect this space in Git Sync settings.",
 			statusBadge: "Repo found",
 		};
 	}

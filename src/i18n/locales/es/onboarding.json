@@ -3,13 +3,13 @@
 		"continue": "Continuar",
 		"back": "Atrás",
 		"skip": "Omitir configuración",
-		"open": "Abrir Glyph",
+		"open": "Abrir {{appName}}",
 		"opening": "Abriendo…",
 		"chooseFolder": "Elegir carpeta",
 		"progress": "Paso {{step}} de {{total}} de la configuración"
 	},
 	"welcome": {
-		"title": "Te damos la bienvenida a Glyph",
+		"title": "Te damos la bienvenida a {{appName}}",
 		"body": "Tus notas son simples archivos Markdown en una carpeta tuya."
 	},
 	"colors": {
@@ -55,7 +55,7 @@
 	},
 	"folder": {
 		"title": "¿Dónde guardamos tus notas?",
-		"body": "Glyph trabaja directamente en una carpeta de tu Mac.",
+		"body": "{{appName}} trabaja directamente en una carpeta de tu Mac.",
 		"groupLabel": "Carpeta de notas",
 		"newTitle": "Crear una carpeta nueva",
 		"newBody": "En tus Documentos",
@@ -71,8 +71,8 @@
 		"dailyBody": "Una página nueva cada día, en una carpeta Daily",
 		"nameTaken": "Documentos ya tiene una carpeta «{{name}}» con archivos. Prueba con otro nombre.",
 		"nameInvalid": "Usa un nombre sin barras ni punto inicial.",
-		"failed": "Glyph no pudo abrir esa carpeta. {{message}}",
-		"accessDenied": "Permite que Glyph use la carpeta Documentos en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas e inténtalo de nuevo.",
+		"failed": "{{appName}} no pudo abrir esa carpeta. {{message}}",
+		"accessDenied": "Permite que {{appName}} use la carpeta Documentos en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas e inténtalo de nuevo.",
 		"busy": "Todavía se está abriendo otra carpeta.",
 		"dailyFailed": "No se pudo guardar el ajuste de la nota diaria",
 		"inboxFailed": "No se pudo configurar la carpeta de la bandeja de entrada"

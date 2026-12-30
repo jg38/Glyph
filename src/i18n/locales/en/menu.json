@@ -1,6 +1,7 @@
 {
 	"app": {
-		"about": "About Glyph",
+		"name": "{{appName}}",
+		"about": "About {{appName}}",
 		"settings": "Settings…",
 		"devBadge": "DEV"
 	},

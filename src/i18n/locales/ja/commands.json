@@ -69,10 +69,6 @@
 			"menuLabel": "箇条書きリスト",
 			"description": "箇条書きリストを切り替えます。"
 		},
-		"buy-glyph-license": {
-			"label": "Glyph ライセンスを購入",
-			"description": "Glyph の購入ページを開きます。"
-		},
 		"callout_error": {
 			"label": "エラーコールアウト",
 			"menuLabel": "エラーコールアウト",
@@ -301,6 +297,22 @@
 			"label": "新しいキャンバス",
 			"description": "現在のフォルダに Excalidraw キャンバスを作成します。"
 		},
+		"delete-note": {
+			"label": "ノートを削除",
+			"description": "確認後、ファイルまたはノート一覧で選択中のノートをゴミ箱に移動します。"
+		},
+		"delete-folder": {
+			"label": "フォルダを削除",
+			"description": "確認後、選択中のフォルダとその内容をゴミ箱に移動します。"
+		},
+		"rename-item": {
+			"label": "ノートまたはフォルダの名前を変更",
+			"description": "ファイルまたはノート一覧で選択中の項目の名前を変更します。"
+		},
+		"toggle-notes-list": {
+			"label": "ノート一覧を切り替え",
+			"description": "ワークスペースでノート一覧を表示または非表示にします。"
+		},
 		"new-folder": {
 			"label": "新規フォルダ",
 			"description": "新しいフォルダを作成します。"
@@ -374,10 +386,6 @@
 			"menuLabel": "Git Sync 設定を開く",
 			"description": "設定の Git Sync セクションを開きます。"
 		},
-		"open-license-settings": {
-			"label": "ライセンス設定を開く",
-			"description": "設定のライセンスセクションを開きます。"
-		},
 		"open-local-connections": {
 			"label": "ローカル接続を開く",
 			"description": "現在のノートのローカル接続を開きます。"
@@ -446,37 +454,6 @@
 			"label": "初期設定をやり直す…",
 			"menuLabel": "初期設定をやり直す…",
 			"description": "初回起動時の設定をもう一度行います。"
-		},
-		"open-glyph-website": {
-			"label": "Glyph ウェブサイト",
-			"menuLabel": "Glyph ウェブサイト",
-			"description": "Glyph のウェブサイトを開きます。"
-		},
-		"open-glyph-changelog": {
-			"label": "変更履歴",
-			"menuLabel": "変更履歴",
-			"description": "公開されている Glyph の変更履歴を開きます。"
-		},
-		"open-glyph-privacy": {
-			"label": "プライバシーポリシー",
-			"menuLabel": "プライバシーポリシー",
-			"description": "Glyph のプライバシーポリシーを開きます。"
-		},
-		"open-glyph-terms": {
-			"label": "利用規約",
-			"menuLabel": "利用規約",
-			"description": "Glyph の利用規約を開きます。"
-		},
-		"open-glyph-discord": {
-			"description": "Glyph コミュニティの Discord を開きます。"
-		},
-		"open-glyph-github": {
-			"description": "GitHub 上の Glyph リポジトリを開きます。"
-		},
-		"open-glyph-x": {
-			"label": "X でフォロー",
-			"menuLabel": "X でフォロー",
-			"description": "X で Karat Sidhu を開きます。"
 		},
 		"split-editor-above": {
 			"label": "エディターを上に分割",

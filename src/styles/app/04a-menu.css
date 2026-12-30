@@ -21,12 +21,12 @@
 		0 16px 40px rgb(0 0 0 / 44%);
 }
 
-.glyphMenuPositioner {
+.atlasMenuPositioner {
 	z-index: 50;
 	outline: none;
 }
 
-.glyphMenuPopup {
+.atlasMenuPopup {
 	min-width: 180px;
 	max-width: 320px;
 	max-height: var(--available-height);
@@ -42,7 +42,7 @@
 	user-select: none;
 }
 
-.glyphMenuItem {
+.atlasMenuItem {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -53,37 +53,37 @@
 	cursor: default;
 }
 
-.glyphMenuItem[data-highlighted] {
+.atlasMenuItem[data-highlighted] {
 	background: var(--bg-hover);
 }
 
-.glyphMenuItem[data-disabled] {
+.atlasMenuItem[data-disabled] {
 	opacity: 0.45;
 }
 
-.glyphMenuItemIcon {
+.atlasMenuItemIcon {
 	flex: 0 0 auto;
 	color: var(--text-secondary);
 }
 
-.fileTreeSortMenu .glyphMenuItemIcon {
+.fileTreeSortMenu .atlasMenuItemIcon {
 	color: var(--text-tertiary);
 }
 
 /* Call sites pass their own icon sizes; menus share one so rows line up. */
-svg.glyphMenuItemIcon {
+svg.atlasMenuItemIcon {
 	width: var(--icon-md);
 	height: var(--icon-md);
 }
 
-.glyphMenuItemLabel {
+.atlasMenuItemLabel {
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.glyphMenuItemTrailing {
+.atlasMenuItemTrailing {
 	flex: 0 0 auto;
 	margin-left: auto;
 	padding-left: 12px;
@@ -92,18 +92,18 @@ svg.glyphMenuItemIcon {
 	font-variant-numeric: tabular-nums;
 }
 
-.glyphMenuItemCheck {
+.atlasMenuItemCheck {
 	flex: 0 0 auto;
 	margin-left: auto;
 	color: var(--text-primary);
 }
 
-.glyphMenuItem[data-variant="destructive"][data-highlighted],
-.glyphMenuItem[data-variant="destructive"][data-highlighted] .glyphMenuItemIcon {
+.atlasMenuItem[data-variant="destructive"][data-highlighted],
+.atlasMenuItem[data-variant="destructive"][data-highlighted] .atlasMenuItemIcon {
 	color: var(--text-error);
 }
 
-.glyphMenuLabel {
+.atlasMenuLabel {
 	padding: 8px 8px 4px;
 	font-size: var(--text-2xs);
 	font-weight: var(--font-semibold);
@@ -111,11 +111,11 @@ svg.glyphMenuItemIcon {
 	color: var(--text-tertiary);
 }
 
-.glyphMenuLabel:first-child {
+.atlasMenuLabel:first-child {
 	padding-top: 4px;
 }
 
-.glyphMenuSeparator {
+.atlasMenuSeparator {
 	height: 1px;
 	margin: 4px 8px;
 	background: var(--border-light);
@@ -171,11 +171,11 @@ svg.glyphMenuItemIcon {
 
 /* Gliding highlight (components/ui/shadcn/highlight.tsx): these rules only anchor the
    surface; each call site paints it with its own class. */
-.glyphHighlightItem {
+.atlasHighlightItem {
 	position: relative;
 }
 
-.glyphHighlight {
+.atlasHighlight {
 	inset: 0;
 	pointer-events: none;
 }
@@ -183,7 +183,7 @@ svg.glyphMenuItemIcon {
 /* Select (components/ui/shadcn/select.tsx). The trigger is the filled secondary control,
    the same recipe as the search field beside it; call sites resize or restyle it. The popup is
    the shared menu surface. */
-.glyphSelectTrigger {
+.atlasSelectTrigger {
 	display: inline-flex;
 	align-items: center;
 	justify-content: flex-start;
@@ -207,28 +207,28 @@ svg.glyphMenuItemIcon {
 		box-shadow 140ms ease;
 }
 
-.glyphSelectTrigger:not([data-disabled]):hover,
-.glyphSelectTrigger[data-popup-open] {
+.atlasSelectTrigger:not([data-disabled]):hover,
+.atlasSelectTrigger[data-popup-open] {
 	background: var(--bg-active);
 	color: var(--text-primary);
 }
 
-.glyphSelectTrigger:focus-visible {
+.atlasSelectTrigger:focus-visible {
 	box-shadow: 0 0 0 2px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
-.glyphSelectTrigger[data-disabled] {
+.atlasSelectTrigger[data-disabled] {
 	opacity: 0.5;
 }
 
-/* Matches .glyphMenuItemIcon so the trigger echoes the selected row. */
-.glyphSelectIcon {
+/* Matches .atlasMenuItemIcon so the trigger echoes the selected row. */
+.atlasSelectIcon {
 	display: inline-flex;
 	flex: 0 0 auto;
 	color: var(--text-secondary);
 }
 
-.glyphSelectValue {
+.atlasSelectValue {
 	flex: 1 1 auto;
 	min-width: 0;
 	overflow: hidden;
@@ -236,7 +236,7 @@ svg.glyphMenuItemIcon {
 	white-space: nowrap;
 }
 
-.glyphSelectChevron {
+.atlasSelectChevron {
 	display: inline-flex;
 	flex: 0 0 auto;
 	margin-left: auto;
@@ -244,30 +244,30 @@ svg.glyphMenuItemIcon {
 	transition: color var(--transition-base);
 }
 
-.glyphSelectTrigger[data-popup-open] .glyphSelectChevron,
-.glyphSelectTrigger:focus-visible .glyphSelectChevron {
+.atlasSelectTrigger[data-popup-open] .atlasSelectChevron,
+.atlasSelectTrigger:focus-visible .atlasSelectChevron {
 	color: var(--text-secondary);
 }
 
-.glyphSelectPopup {
+.atlasSelectPopup {
 	min-width: max(160px, var(--anchor-width));
 	max-width: max(320px, var(--anchor-width));
 }
 
-.glyphTooltipPositioner {
+.atlasTooltipPositioner {
 	z-index: 60;
 	pointer-events: none;
 }
 
-.glyphTooltip {
-	--glyph-tooltip-ink: color-mix(in srgb, var(--text-primary) 94%, var(--bg-primary));
+.atlasTooltip {
+	--atlas-tooltip-ink: color-mix(in srgb, var(--text-primary) 94%, var(--bg-primary));
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
 	height: 24px;
 	padding: 0 8px;
 	border-radius: var(--radius-md);
-	background: var(--glyph-tooltip-ink);
+	background: var(--atlas-tooltip-ink);
 	color: var(--bg-primary);
 	box-shadow: var(--floating-surface-shadow);
 	font-size: var(--text-xs);
@@ -281,21 +281,21 @@ svg.glyphMenuItemIcon {
 		transform 100ms ease-out;
 }
 
-.glyphTooltip[data-starting-style] {
+.atlasTooltip[data-starting-style] {
 	opacity: 0;
 	transform: scale(0.97);
 }
 
-.glyphTooltip[data-ending-style] {
+.atlasTooltip[data-ending-style] {
 	opacity: 0;
 	transition: opacity 60ms linear;
 }
 
-.glyphTooltipPositioner[data-anchor-hidden] {
+.atlasTooltipPositioner[data-anchor-hidden] {
 	visibility: hidden;
 }
 
-.glyphTooltip[data-keycaps="true"] {
+.atlasTooltip[data-keycaps="true"] {
 	height: 20px;
 	padding: 0 2px;
 	border-radius: var(--radius-4);
@@ -304,31 +304,31 @@ svg.glyphMenuItemIcon {
 	transition: opacity 140ms ease;
 }
 
-.glyphTooltip[data-keycaps="true"] .glyphTooltipKeys {
+.atlasTooltip[data-keycaps="true"] .atlasTooltipKeys {
 	margin-right: 0;
 }
 
-.glyphTooltip[data-keycaps="true"] .glyphTooltipKey {
+.atlasTooltip[data-keycaps="true"] .atlasTooltipKey {
 	border-color: var(--border-default);
 	box-shadow: 0 1.5px 0 var(--border-strong);
 	color: var(--text-secondary);
 }
 
-.glyphTooltip[data-keycaps="true"][data-starting-style] {
+.atlasTooltip[data-keycaps="true"][data-starting-style] {
 	transform: none;
 }
 
-.glyphTooltip[data-instant] {
+.atlasTooltip[data-instant] {
 	transition: none;
 }
 
-.glyphTooltipKeys {
+.atlasTooltipKeys {
 	display: inline-flex;
 	gap: 2px;
 	margin-right: -4px;
 }
 
-.glyphTooltipKey {
+.atlasTooltipKey {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -345,7 +345,7 @@ svg.glyphMenuItemIcon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.glyphTooltip {
+	.atlasTooltip {
 		transition: none;
 	}
 }

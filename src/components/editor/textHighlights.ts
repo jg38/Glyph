@@ -14,25 +14,25 @@ export const EDITOR_TEXT_HIGHLIGHTS = [
 	{
 		id: "yellow",
 		label: "Yellow",
-		backgroundCssVar: "--glyph-inline-highlight-yellow",
+		backgroundCssVar: "--atlas-inline-highlight-yellow",
 		backgroundFallback: "rgba(240, 180, 41, 0.26)",
 	},
 	{
 		id: "blue",
 		label: "Blue",
-		backgroundCssVar: "--glyph-inline-highlight-blue",
+		backgroundCssVar: "--atlas-inline-highlight-blue",
 		backgroundFallback: "rgba(59, 155, 220, 0.22)",
 	},
 	{
 		id: "green",
 		label: "Green",
-		backgroundCssVar: "--glyph-inline-highlight-green",
+		backgroundCssVar: "--atlas-inline-highlight-green",
 		backgroundFallback: "rgba(60, 207, 142, 0.24)",
 	},
 	{
 		id: "red",
 		label: "Red",
-		backgroundCssVar: "--glyph-inline-highlight-red",
+		backgroundCssVar: "--atlas-inline-highlight-red",
 		backgroundFallback: "rgba(249, 112, 102, 0.2)",
 	},
 ] as const satisfies readonly EditorTextHighlightOption[];
@@ -61,14 +61,14 @@ export function getEditorTextHighlightStyle(highlight: EditorTextHighlight) {
 }
 
 export function getEditorTextHighlightMarkdownOpenTag(highlight: EditorTextHighlight) {
-	return `<mark data-glyph-highlight="${highlight}" style="${getEditorTextHighlightStyle(highlight)}">`;
+	return `<mark data-atlas-highlight="${highlight}" style="${getEditorTextHighlightStyle(highlight)}">`;
 }
 
 export function getEditorTextHighlightBridgeOpenToken(highlight: EditorTextHighlight) {
-	return `{{glyph-highlight:${highlight}}}`;
+	return `{{atlas-highlight:${highlight}}}`;
 }
 
-export const EDITOR_TEXT_HIGHLIGHT_BRIDGE_CLOSE_TOKEN = "{{/glyph-highlight}}";
+export const EDITOR_TEXT_HIGHLIGHT_BRIDGE_CLOSE_TOKEN = "{{/atlas-highlight}}";
 
 // `==text==` carries no color, so it always means yellow.
 export const EQUALS_HIGHLIGHT_COLOR: EditorTextHighlight = "yellow";

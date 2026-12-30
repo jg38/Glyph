@@ -8,7 +8,7 @@ interface PriorityPropertyPillProps {
 	className?: string;
 }
 
-/** A priority value with the board's bar glyph, shared by the table, picker and inspector. */
+/** A priority value with the board's bar symbol, shared by the table, picker and inspector. */
 export function PriorityPropertyPill({ value, className }: PriorityPropertyPillProps) {
 	const { t } = useTranslation("shell");
 	const label = priorityDisplayLabel(value, t);

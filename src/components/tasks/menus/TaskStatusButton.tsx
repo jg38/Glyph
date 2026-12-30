@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/shadcn/dropdown-menu";
 import { TASK_STATUS_CHAR, TASK_STATUS_KINDS } from "@/lib/taskFields/taskStatus";
 import type { TaskRecord, TaskStatusKind } from "@/lib/tauri";
-import { TaskStatusGlyph } from "../row/TaskStatusGlyph";
+import { TaskStatusSymbol } from "../row/TaskStatusSymbol";
 import { useTasks } from "../TasksContext";
 
 export function TaskStatusOptionContent({
@@ -21,8 +21,8 @@ export function TaskStatusOptionContent({
 	const { t } = useTranslation("shell");
 	return (
 		<>
-			<TaskStatusGlyph status={kind} className="glyphMenuItemIcon" />
-			<span className="glyphMenuItemLabel">{t(`tasks.status.${kind}`)}</span>
+			<TaskStatusSymbol status={kind} className="atlasMenuItemIcon" />
+			<span className="atlasMenuItemLabel">{t(`tasks.status.${kind}`)}</span>
 			{selected ? <DropdownMenuItemCheck /> : null}
 		</>
 	);
@@ -43,7 +43,7 @@ export function TaskStatusButton({ record }: { record: TaskRecord }) {
 					/>
 				}
 			>
-				<TaskStatusGlyph status={record.status_kind} />
+				<TaskStatusSymbol status={record.status_kind} />
 				<span>{label}</span>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start" sideOffset={6}>

@@ -285,11 +285,7 @@ function uiReducer(state: UIState, action: UIAction): UIState {
 		case "setZenMode":
 			return { ...state, zenMode: action.value };
 		case "setFolioMode":
-			return {
-				...state,
-				folioMode: action.value,
-				folioScope: action.value ? DEFAULT_FOLIO_SCOPE : state.folioScope,
-			};
+			return { ...state, folioMode: action.value };
 		case "setFolioScope":
 			return { ...state, folioScope: action.value };
 		case "setFolioSortMode":

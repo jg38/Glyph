@@ -41,7 +41,7 @@ export function TaskTagPicker({
 			items={options.map(({ tag }) => ({
 				id: tag,
 				label: tag,
-				icon: <Hash className="glyphMenuItemIcon" aria-hidden="true" />,
+				icon: <Hash className="atlasMenuItemIcon" aria-hidden="true" />,
 			}))}
 			onSelect={onPick}
 			create={

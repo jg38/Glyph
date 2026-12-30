@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from "react";
 import type { UseFileTreeResult } from "../../hooks/useFileTree";
-import { isGlyphDeeplink } from "../../lib/deeplink";
+import { isAtlasDeeplink } from "../../lib/deeplink";
 import { openDeeplink } from "../../lib/deeplinkOpen";
 import { pdfPageFromAnchor, requestPdfPage } from "../../lib/pdfDocument";
 import { invoke } from "../../lib/tauri";
@@ -178,7 +178,7 @@ export function useWorkspaceLinkEvents({
 			if (!detail?.href) return;
 			void (async () => {
 				try {
-					if (isGlyphDeeplink(detail.href)) {
+					if (isAtlasDeeplink(detail.href)) {
 						await openDeeplink(detail.href);
 						return;
 					}

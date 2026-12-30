@@ -189,16 +189,6 @@
 			"commandPalette": true,
 			"menuId": "editor.bullet_list"
 		},
-		"buy-glyph-license": {
-			"id": "buy-glyph-license",
-			"label": "Buy Glyph License",
-			"description": "Open the purchase page for Glyph.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": true
-		},
 		"callout_error": {
 			"id": "callout_error",
 			"label": "Error Callout",
@@ -792,6 +782,46 @@
 			"allowInEditable": false,
 			"commandPalette": true
 		},
+		"delete-note": {
+			"id": "delete-note",
+			"label": "Delete note",
+			"description": "Move the focused note in Files or the notes list to Trash after confirmation.",
+			"category": "file",
+			"context": "space",
+			"defaultBinding": null,
+			"allowInEditable": false,
+			"commandPalette": false
+		},
+		"delete-folder": {
+			"id": "delete-folder",
+			"label": "Delete folder",
+			"description": "Move the focused folder and its contents to Trash after confirmation.",
+			"category": "file",
+			"context": "space",
+			"defaultBinding": null,
+			"allowInEditable": false,
+			"commandPalette": false
+		},
+		"rename-item": {
+			"id": "rename-item",
+			"label": "Rename note or folder",
+			"description": "Rename the focused item in Files or the notes list.",
+			"category": "file",
+			"context": "space",
+			"defaultBinding": null,
+			"allowInEditable": false,
+			"commandPalette": false
+		},
+		"toggle-notes-list": {
+			"id": "toggle-notes-list",
+			"label": "Toggle notes list",
+			"description": "Show or hide the notes list in the workspace.",
+			"category": "workspace",
+			"context": "space",
+			"defaultBinding": null,
+			"allowInEditable": false,
+			"commandPalette": true
+		},
 		"new-folder": {
 			"id": "new-folder",
 			"label": "New Folder",
@@ -987,16 +1017,6 @@
 			"allowInEditable": false,
 			"commandPalette": true,
 			"menuId": "space.git_settings"
-		},
-		"open-license-settings": {
-			"id": "open-license-settings",
-			"label": "Open License Settings",
-			"description": "Open the license section in settings.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": true
 		},
 		"open-local-connections": {
 			"id": "open-local-connections",
@@ -1215,83 +1235,6 @@
 			"allowInEditable": false,
 			"commandPalette": false,
 			"menuId": "help.onboarding"
-		},
-		"open-glyph-website": {
-			"id": "open-glyph-website",
-			"label": "Glyph Website",
-			"description": "Open the Glyph website.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": false,
-			"menuId": "help.website"
-		},
-		"open-glyph-changelog": {
-			"id": "open-glyph-changelog",
-			"label": "Changelog",
-			"description": "Open the published Glyph changelog.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": false,
-			"menuId": "help.changelog"
-		},
-		"open-glyph-privacy": {
-			"id": "open-glyph-privacy",
-			"label": "Privacy Policy",
-			"description": "Open the Glyph privacy policy.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": false,
-			"menuId": "help.privacy"
-		},
-		"open-glyph-terms": {
-			"id": "open-glyph-terms",
-			"label": "Terms of Service",
-			"description": "Open the Glyph terms of service.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": false,
-			"menuId": "help.terms"
-		},
-		"open-glyph-discord": {
-			"id": "open-glyph-discord",
-			"label": "Discord",
-			"description": "Open the Glyph community Discord.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": false,
-			"menuId": "help.discord"
-		},
-		"open-glyph-github": {
-			"id": "open-glyph-github",
-			"label": "GitHub",
-			"description": "Open the Glyph repository on GitHub.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": false,
-			"menuId": "help.github"
-		},
-		"open-glyph-x": {
-			"id": "open-glyph-x",
-			"label": "Follow on X",
-			"description": "Open Karat Sidhu on X.",
-			"category": "settings",
-			"context": "global",
-			"defaultBinding": null,
-			"allowInEditable": false,
-			"commandPalette": false,
-			"menuId": "help.x"
 		},
 		"split-editor-above": {
 			"id": "split-editor-above",

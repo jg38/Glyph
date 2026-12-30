@@ -18,7 +18,6 @@ import {
 	Layout01Icon,
 	LayoutAlignRightIcon,
 	ListViewIcon,
-	Megaphone01Icon,
 	Moon02Icon,
 	RefreshIcon,
 	Robot01Icon,
@@ -77,7 +76,6 @@ const SETTING_ICONS: Record<string, SettingIcon> = {
 	"general-file-tree-folder-counts": Folder01Icon,
 	"space-show-non-markdown-files": File01Icon,
 	"general-file-tree-sort": SortByUp01Icon,
-	"about-alpha-releases": Megaphone01Icon,
 };
 
 export function getPaletteSettingIcon(settingId: string | undefined) {

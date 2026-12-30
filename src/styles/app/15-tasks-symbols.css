@@ -1,0 +1,118 @@
+.tasksPriorityIcon {
+	display: inline-flex;
+	width: 14px;
+	height: 14px;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	color: var(--text-tertiary);
+}
+
+.tasksPriorityIcon .databasePriorityBars {
+	width: 14px;
+	height: 14px;
+}
+
+.tasksPriorityIcon[data-level="low"] .databasePriorityBar[data-active="true"] {
+	fill: var(--palette-blue);
+}
+
+.tasksPriorityIcon[data-level="medium"] .databasePriorityBar[data-active="true"] {
+	fill: var(--palette-yellow);
+}
+
+.tasksPriorityIcon[data-level="high"] .databasePriorityBar[data-active="true"] {
+	fill: var(--palette-orange);
+}
+
+.tasksPriorityIcon[data-level="urgent"] .databasePriorityBars rect {
+	fill: var(--palette-red);
+}
+
+.tasksStatusButton {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.tasksStatusButton:hover .tasksStatusSymbolRing {
+	stroke: var(--text-secondary);
+}
+
+.tasksStatusSymbol {
+	width: 16px;
+	height: 16px;
+	flex: 0 0 auto;
+	overflow: visible;
+}
+
+.tasksStatusSymbolRing {
+	fill: none;
+	stroke: var(--text-tertiary);
+	stroke-width: 1.5;
+	transition: stroke var(--transition-fast);
+}
+
+.tasksStatusSymbol[data-status="in_progress"] .tasksStatusSymbolRing {
+	stroke: var(--palette-yellow);
+}
+
+.tasksStatusSymbolPie {
+	fill: var(--palette-yellow);
+}
+
+.tasksStatusSymbolDisc {
+	fill: var(--interactive-accent);
+	transform-origin: 8px 8px;
+}
+
+.tasksStatusSymbol[data-status="cancelled"] .tasksStatusSymbolDisc {
+	fill: var(--text-quaternary);
+}
+
+.tasksStatusSymbolMark {
+	fill: none;
+	stroke: var(--bg-primary);
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.tasksStatusSymbol.is-filling .tasksStatusSymbolDisc {
+	animation: tasksCircleFill 120ms linear;
+}
+
+.tasksStatusSymbol.is-filling .tasksStatusSymbolMark {
+	stroke-dasharray: 12;
+	animation: tasksCircleMark 180ms ease-out 40ms backwards;
+}
+
+@keyframes tasksCircleFill {
+	from {
+		transform: scale(0.45);
+		opacity: 0.4;
+	}
+}
+
+@keyframes tasksCircleMark {
+	from {
+		stroke-dashoffset: 12;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tasksRowCollapse,
+	.tasksStatusSymbol.is-filling :is(.tasksStatusSymbolDisc, .tasksStatusSymbolMark) {
+		transition: none;
+		animation: none;
+	}
+}
